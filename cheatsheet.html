@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>计算与 PV 速查 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="cheatsheet">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link is-active" href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">计算与 PV 速查</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose wide">
+      
+<div class="ch-head">
+  <div class="kicker">CHEATSHEET · 20 张高密度速查卡 · 支持一键打印 PDF</div>
+  <h1>计算公式、PV 模板与考纲速查</h1>
+  <p>把期末 9 大考纲里所有可能出现在 <strong>判断改错（10 分）</strong> 和 <strong>综合大题（90 分）</strong> 中的公式、伪代码和避坑口径浓缩成 20 张卡片。</p>
+  <div class="btn-row" style="margin-top:16px;margin-bottom:8px;">
+    <a class="btn btn-primary" href="bigq.html">去练机试大题</a>
+    <button class="btn btn-secondary" onclick="window.print()">打印 / 导出 PDF</button>
+  </div>
+</div>
+
+<div class="sheet-grid">
+  <article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">01</span>
+        <h3>多道批处理与分时公式</h3>
+      </div>
+      <div class="fx-line">单道总时间 = Σ(计算 + I/O)
+分时最大时间片 Δt ≤ 响应时间 T / 进程数 n</div>
+      <ul><li>单 CPU 同一时刻只能算 1 个作业，但 CPU 与 I/O 可重叠。</li><li>MOOC 作业 P1/P2 最少时间为 220ms（不是 240ms）。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">02</span>
+        <h3>OS 多阶段引导 4 步</h3>
+      </div>
+      <div class="fx-line">ROM 引导程序 → 磁盘引导程序(MBR) → 分区引导程序(PBR) → OS 初始化程序</div>
+      <ul><li>最终 OS 内核加载到 RAM 内存中。</li><li>用户态→内核态唯一途径是中断/异常/陷入。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">03</span>
+        <h3>系统调用 6 步流程</h3>
+      </div>
+      <div class="fx-line">调用号→EAX | 参数→EBX | 执行 int 0x80 | 切内核态存现场 | 查表跑服务例程 | 返回用户态</div>
+      <ul><li>Linux 陷阱中断号：int 0x80；Windows：int 0x2E。</li><li>原语常驻内存、系统态执行、任何情况不可被中断。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">04</span>
+        <h3>进程状态转换与队列极值</h3>
+      </div>
+      <div class="fx-line">单核 n 个进程：就绪队列最多 n-1 个，等待队列最多 n 个</div>
+      <ul><li>唯一仅由进程自身决定的转换：执行 → 阻塞。</li><li>绝不可能：阻塞 → 执行、就绪 → 阻塞。</li><li>执行挂起 → 静止就绪；静止阻塞激活 → 活动阻塞！</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">05</span>
+        <h3>处理机调度 3 个小学公式</h3>
+      </div>
+      <div class="fx-line">周转 T = 完成 - 到达
+带权周转 W = T / 服务 S (≥1)
+响应比 R = 1 + 已等待 / 服务</div>
+      <ul><li>非抢占调度每跑完一个，务必核对当前时钟已到达哪些作业！</li><li>本课课件口径：HRRN 仅用于作业调度。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">06</span>
+        <h3>记录型信号量 P/V 物理含义</h3>
+      </div>
+      <div class="fx-line">wait(S): S--; if (S < 0) block()
+signal(S): S++; if (S ≤ 0) wakeup()</div>
+      <ul><li>S > 0 可用资源数；S < 0 阻塞进程数 = |S|。</li><li>signal 唤醒进程 ⇒ 执行前 S ≤ -1，执行后 S ≤ 0！</li><li>5 哲学家每根筷子信号量范围：1 ~ -1。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">07</span>
+        <h3>PV 模板①：前趋图与互斥</h3>
+      </div>
+      <div class="fx-line">前趋 A→B：设 s=0；A后 signal(s)，B前 wait(s)
+互斥：设 mutex=1；进前 wait(mutex)，出后 signal(mutex)</div>
+      <ul><li>核心评分第一条：必须先写出所有信号量初值及含义！</li><li>互斥是间接制约，同步是直接制约。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">08</span>
+        <h3>PV 模板②：生产者-消费者</h3>
+      </div>
+      <div class="fx-line">mutex=1, empty=n, full=0
+生产：wait(empty) → wait(mutex) → 放 → sig(mutex) → sig(full)
+消费：wait(full)  → wait(mutex) → 取 → sig(mutex) → sig(empty)</div>
+      <ul><li>铁律：先 P 同步（empty/full），后 P 互斥（mutex）！</li><li>颠倒两个 wait 的顺序在满/空时会发生死锁。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">09</span>
+        <h3>PV 模板③：爸妈放吃水果</h3>
+      </div>
+      <div class="fx-line">plate=1, apple=0, orange=0
+父/母：wait(plate) → 放 → sig(apple/orange)
+女/子：wait(apple/orange) → 取 → sig(plate)</div>
+      <ul><li>经典高频同步大题母题，务必熟练默写！</li><li>盘子容量为 1 时 plate=1 已兼作互斥锁。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">10</span>
+        <h3>PV 模板④：读者-写者（读优先）</h3>
+      </div>
+      <div class="fx-line">wmutex=1, rmutex=1, readcount=0
+读入：wait(rmutex); if(rc==0) wait(wmutex); rc++; sig(rmutex)
+读出：wait(rmutex); rc--; if(rc==0) sig(wmutex); sig(rmutex)</div>
+      <ul><li>readcount 是读进程间共享变量，必须加 rmutex 保护！</li><li>写者前后仅需 wait(wmutex) / signal(wmutex)。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">11</span>
+        <h3>不死锁最少资源数公式</h3>
+      </div>
+      <div class="fx-line">不同需求：M_min = Σ(k_i - 1) + 1
+相同需求：M_min = n(k - 1) + 1</div>
+      <ul><li>反求每进程最多请求数：n(k-1)+1 ≤ M。</li><li>求最少请求几资源可能死锁：使 n(k-1)+1 > M 的最小 k！</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">12</span>
+        <h3>银行家算法与死锁定理</h3>
+      </div>
+      <div class="fx-line">Need = Max - Allocation
+安全检查：Work = Available，找 Need ≤ Work → Work += Alloc</div>
+      <ul><li>先验 Req≤Need，再验 Req≤Avail，再试分配跑安全性检查。</li><li>安全 ⇒ 绝不死锁；不安全 ⇒ 可能死锁（非已死锁）。</li><li>死锁定理：资源分配图不可完全简化 ⇔ 死锁。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">13</span>
+        <h3>动态分区切割阈值 Δ 与回收</h3>
+      </div>
+      <div class="fx-line">若 m.size - u.size ≤ Δ：整块分配不切割
+回收 4 种：仅上邻 / 仅下邻 / 上下双邻三合一 / 无邻新增</div>
+      <ul><li>FF 按地址增、BF 按容量增（小碎片多）、WF 按容量减。</li><li>伙伴系统属连续分配，块长 2^k，仅伙伴空闲时合并。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">14</span>
+        <h3>分页地址变换与快表 EAT</h3>
+      </div>
+      <div class="fx-line">P = ⌊A / L⌋，W = A mod L（先查 P ≥ M 越界！）
+物理地址 = 块号 b × L + W
+EAT = λ + (2 - a)t</div>
+      <ul><li>无快表一级分页访存 2 次，两级分页 3 次，段页式 3 次。</li><li>快表 TLB 在 CPU/MMU 中，不在内存！</li><li>分段两次越界检查：S ≥ 段表长，W ≥ 段长；物理地址 = 基址 + W。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">15</span>
+        <h3>请求分页内存分配与置换策略</h3>
+      </div>
+      <div class="fx-line">① 固定分配局部置换
+② 可变分配全局置换
+③ 可变分配局部置换（按缺页率动态增减）</div>
+      <ul><li>不存在“固定分配全局置换”！</li><li>三大物理块分配算法：平均分配、按比例分配、考虑优先权。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">16</span>
+        <h3>FIFO、LRU 与改进时钟算法</h3>
+      </div>
+      <div class="fx-line">FIFO：唯一出现 Belady 异常
+LRU：栈顶最新、淘汰栈底（向左边找最远）
+改进 Clock：1轮(0,0)不改A → 2轮(0,1)置A=0 → 3轮(0,0) → 4轮(0,1)</div>
+      <ul><li>缺页中断在指令执行中间响应，一条指令可多次缺页。</li><li>换出页 M=1 必须写回外存，M=0 直接覆盖。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">17</span>
+        <h3>★ 教材 P242–243 缓冲计算</h3>
+      </div>
+      <div class="fx-line">单缓冲每块处理时间 = max(C, T) + M
+双缓冲每块处理时间 = max(C + M, T)</div>
+      <ul><li>T：磁盘→缓冲区；M：缓冲区→用户区；C：CPU 处理。</li><li>单缓冲 max(C,T) 在外加 M；双缓冲 C+M 在括号内与 T 取 max！</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">18</span>
+        <h3>引入 inode 前后目录访盘</h3>
+      </div>
+      <div class="fx-line">每块目录项 m = ⌊B / e⌋，占块 K = ⌈M / m⌉
+引入前：(K + 1) / 2
+引入后：查目录 (K' + 1) / 2 + 1（读磁盘 inode）</div>
+      <ul><li>open 复制目录项到内存打开文件表；read 参数为 fd 不含文件名。</li><li>当前工作目录用于相对路径，加快文件检索速度。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">19</span>
+        <h3>混合索引与二级索引最大长度</h3>
+      </div>
+      <div class="fx-line">每索引块项数 k = ⌊盘块 B / 地址项 d⌋
+两级索引 = k² × B
+UNIX 混合(10,1,1,1) = (10 + k + k² + k³) × B</div>
+      <ul><li>连续分配 FCB 存首块号+长度（CD-ROM 最佳）。</li><li>显式链接 FAT 常驻内存，不占数据块空间，查任意块访盘 1 次。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">20</span>
+        <h3>位示图双公式与成组链接法</h3>
+      </div>
+      <div class="fx-line">1起算：i=⌊(b-1)/n⌋+1, j=((b-1) mod n)+1, b=n(i-1)+j
+0起算：i=⌊b/n⌋, j=b mod n, b=n·i+j</div>
+      <ul><li>大题首句先声明起算编号（0 或 1），双保险满分！</li><li>成组链接：分最后1块前先读下组入栈；栈满回收先写栈入新块再清栈压新块。</li></ul>
+    </article>
+</div>
+
+      
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

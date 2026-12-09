@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>大题与判断改错专练 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="bigq">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link is-active" href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">大题与判断改错专练</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">MACHINE EXAM WORKSPACE · 判断改错 2×5分 + 综合题 6 道 90分</div>
+  <h1>机试大题与判断改错专练</h1>
+  <p>完全仿照期末机试网页答题框打造：包含 <strong>12 道高频判断改错母题</strong> + <strong>16 道覆盖 9 大考纲与 MOOC 作业纠错的综合大题</strong>。你可以在输入框里练习打字作答（自动保存在本地，刷新不丢），再展开核对标准步骤和采分点。</p>
+</div>
+
+<div class="bank-bar">
+  <div class="chip-row">
+    <button class="chip is-active" data-bigq-ch="all">全部大题 <span class="cnt">28</span></button>
+    <button class="chip" data-bigq-ch="jc">判断改错专项 <span class="cnt">12</span></button>
+    <button class="chip" data-bigq-ch="ch01">01 引论</button>
+    <button class="chip" data-bigq-ch="ch02">02 进程</button>
+    <button class="chip" data-bigq-ch="ch03">03 调度</button>
+    <button class="chip" data-bigq-ch="ch04">04 PV/死锁</button>
+    <button class="chip" data-bigq-ch="ch05">05 存储</button>
+    <button class="chip" data-bigq-ch="ch06">06 虚存</button>
+    <button class="chip" data-bigq-ch="ch07">07 缓冲</button>
+    <button class="chip" data-bigq-ch="ch08">08 目录</button>
+    <button class="chip" data-bigq-ch="ch09">09 磁盘文件</button>
+  </div>
+  <div class="chip-row">
+    <button class="chip" data-bigq-ch="fix">只看原草稿纠错 / 高频坑</button>
+    <button class="chip" data-bigq-ch="todo">只看未掌握</button>
+  </div>
+  <div class="bank-meta">
+    <span id="bigq-meta-text">加载中...</span>
+    <button class="btn btn-secondary" id="bigq-reset" style="padding:5px 12px;font-size:12px;">清空草稿与掌握进度</button>
+  </div>
+</div>
+
+<article class="qcard bigq-card" data-id="jc01" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">01</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 01</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】对处于静止阻塞态的进程执行激活原语（active）后，该进程会直接转为执行态获得 CPU 资源。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>对处于静止阻塞态的进程执行激活原语后，该进程仅从外存调入内存并转为<strong>活动阻塞态</strong>（等待的事件尚未发生），不能直接转为执行态。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc02" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">02</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 02</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】临界区是指一次仅允许一个进程使用的独占资源，进程访问临界区应遵循空闲让进、忙则等待、有限等待、让权等待原则。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>一次仅允许一个进程使用的独占资源称为<strong>临界资源</strong>；而<strong>临界区</strong>是指每个进程内部<strong>访问临界资源的那段程序代码</strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc03" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">03</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 03</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】死锁预防可以通过破坏死锁四个必要条件中的任意一个来实现；只要系统进入不安全状态，就说明系统已经发生了死锁。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>① 互斥条件由临界资源固有属性决定，一般<strong>不能破坏</strong>，死锁预防只能破坏请求和保持、不可抢占、循环等待三个条件之一；② 系统进入不安全状态仅表示<strong>可能</strong>发生死锁，并不代表已经发生死锁。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc04" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">04</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 04</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】一个进程在互斥信号量 S 上执行 signal(S) 操作并唤醒了另一个阻塞进程，则执行 signal(S) 操作后，信号量 S 的值一定大于 0。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>唤醒了阻塞进程说明执行前等待队列非空（<code>S ≤ -1</code>），执行 <code>S = S + 1</code> 后信号量的值应<strong>小于等于 0（S ≤ 0）</strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc05" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">05</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 05</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】在 5 位哲学家进餐问题中，因为共有 5 位哲学家，所以每根筷子对应的互斥信号量取值范围是 1 ~ -4。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>每根筷子仅放在相邻的 <strong>2 位</strong>哲学家之间，最多被 2 人争用，因此其信号量取值范围为 <strong>1 ~ -1</strong>（即 1, 0, -1）。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc06" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">06</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 06</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】分页存储管理中，逻辑地址由页号和页内位移构成，因此程序员编写程序时必须显式给出页号和页内地址；分段存储管理的逻辑地址空间是一维的。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>刚好说反了！<strong>分页</strong>的逻辑地址是<strong>一维</strong>的，由硬件自动拆分，对程序员透明；<strong>分段</strong>的逻辑地址才是<strong>二维</strong>的，需显式给出段号和段内地址。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc07" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">07</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 07</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】请求分页中的缺页中断与普通外中断一样，都是在当前指令执行结束后才响应，且一条指令执行期间最多只能发生一次缺页中断。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>缺页中断属于内中断（陷阱），是在<strong>指令执行期间（中间）</strong>立即响应并处理的，且<strong>一条指令执行期间可能发生多次缺页中断</strong>（指令或操作数跨页）。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc08" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">08</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 08</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】在 LRU 页面置换算法中，若使用栈结构记录页面访问情况，置换时应选择栈顶的页面换出；且 FIFO 与 LRU 算法都会产生 Belady 异常。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>① 栈实现 LRU 时每次访问将页面移至栈顶，故置换应淘汰<strong>栈底</strong>（最久未访问）的页面；② <strong>只有 FIFO</strong> 会产生 Belady 异常，LRU 属于栈式算法绝不会出现 Belady 异常。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc09" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">09</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 09</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】进程可以从阻塞态直接转换为执行态；进程阻塞后可以通过自身调用唤醒原语将自己唤醒。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>① 阻塞态进程不能直接转为执行态，必须先转为<strong>就绪态</strong>再经进程调度进入执行态；② 阻塞态进程不占 CPU，无法唤醒自己，只能由<strong>其他相关进程或操作系统中断处理程序</strong>调用唤醒原语唤醒。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc10" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">10</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 10</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】单缓冲处理每块数据的平均时间为 max(C+M, T)，双缓冲处理每块数据的平均时间为 max(C, T) + M。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>公式颠倒！<strong>单缓冲</strong>每块平均处理时间为 <strong><code>max(C, T) + M</code></strong>，<strong>双缓冲</strong>每块平均处理时间为 <strong><code>max(C + M, T)</code></strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc11" data-ch="jc" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">11</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 11</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】用户进程调用 read 系统调用读磁盘文件时，参数必须包含文件名；打开文件（open）操作的主要工作是把整个文件的数据复制到内存。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>① <code>read</code> 系统调用的参数是<strong>文件描述符（fd）</strong>而非文件名（文件名是 <code>open</code> 的参数）；② <code>open</code> 操作的主要工作是把文件的<strong>目录项（FCB/inode）</strong>复制到内存打开文件表，而不是把整个文件数据读入内存。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc12" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">12</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">判断改错 · 高频 12</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【判断改错】原语在紧急中断到来时可以暂停执行；在多级反馈队列调度中，未在非最低级队列时间片内完成的进程应回到本队列队尾且绝不会出现饥饿。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>① 原语具有原子性，<strong>任何情况下都不可被中断</strong>；② 非最低级队列未执行完应<strong>降入下一级低优先级队列队尾</strong>，且若持续有短进程进入高优先级队列，低优先级队列中的长进程<strong>会出现饥饿</strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq01" data-ch="ch01" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">13</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 1 章作业 2/3</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">多道批处理系统中仅有 P1、P2 两作业，P2 比 P1 晚 5ms 到达。P1：计算 50ms，I/O 70ms，计算 20ms；P2：计算 80ms，I/O 40ms，计算 50ms。不计切换开销，求完成两作业的最少时间并描述并发执行过程。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>最少总时间 = 220ms</strong>（原草稿 240ms 错误）。</p><p><code>0~50ms</code> P1 计算(50) → <code>50~120ms</code> P1 做 I/O(70) 同时 <code>50~130ms</code> P2 计算(80) → <code>130~170ms</code> P2 做 I/O(40) 同时 <code>130~150ms</code> P1 完成最后计算(20) 结束 → <code>170~220ms</code> P2 完成最后计算(50) 结束。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq02" data-ch="ch01" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">14</span>
+          <span class="qtype">综合简答</span>
+          <span class="qsrc">第 1 章作业 + PPT 综合</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 写出硬盘多阶段引导中 OS 初始化程序、分区引导程序、ROM 引导程序、磁盘引导程序的执行顺序；(2) 简述用户程序发起系统调用到返回结果的完整执行过程。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) <strong>ROM 中的引导程序 → 磁盘引导程序 → 分区引导程序 → OS 的初始化程序</strong>。</p><p>(2) 系统调用号入 EAX → 参数入 EBX → 执行自陷指令（如 int 0x80）→ 硬件切内核态并保存现场 → 查表执行对应内核服务例程 → 返回用户态恢复原进程或调度新进程。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq03" data-ch="ch02" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">15</span>
+          <span class="qtype">综合分析</span>
+          <span class="qsrc">第 2 章作业 + PPT 综合</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 画出或描述进程三基本状态（及引入挂起后的七态）转换关系，指出哪类转换仅由进程自身决定；(2) 创建一个进程时 OS 需完成哪 4 项主要工作？</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) 三态：就绪↔执行、执行→阻塞→就绪；其中<strong>仅由进程自身决定的是「执行态 → 阻塞态」</strong>（主动 I/O 或 wait）。七态关键转换：执行→静止就绪，静止阻塞激活→活动阻塞，静止阻塞 I/O 完成→静止就绪。</p><p>(2) ① 申请空白 PCB 并分配唯一 PID；② 分配必要资源（内存/文件/外设，不含 CPU）；③ 初始化 PCB 并置就绪态；④ 插入就绪队列。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq04" data-ch="ch03" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">16</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 3 章作业 Q01</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">作业 A(8:00, 60m)、B(8:20, 30m)、C(8:30, 20m)、D(8:50, 20m)，9:00 调度（一次调 6 道）。求：(1) 9:00 各作业响应比；(2) 按 HRRN 调度后的就绪队列；(3) q=10m 时间片轮转次序及完成时刻；(4) 平均带权周转时间。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) <code>R_A=2.0</code>、<code>R_B=1+40/30=2.33</code>（原草稿错算为 2）、<code>R_C=2.5</code>、<code>R_D=1.5</code>。</p><p>(2) 就绪队列：<strong>C → B → A → D</strong>。</p><p>(3) RR 轮转完成时刻：<strong>C 9:50、D 10:20、B 10:30、A 11:10</strong>。</p><p>(4) <code>W_A=19/6, W_B=13/3, W_C=4, W_D=4.5</code> → 平均带权周转时间 = <code>(19/6 + 13/3 + 4 + 4.5) / 4 = <strong>4.0</strong></code>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq05" data-ch="ch03" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">17</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 3 章作业 Q02</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">单道批处理，4 作业：A(2:00, 40m)、B(2:20, 60m)、C(3:00, 50m)、D(3:30, 10m)。分别按 FCFS 和 SJF 写出调度顺序与完成时刻。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>FCFS</strong>：<code>A → B → C → D</code>，完成时刻：A 2:40、B 3:40、C 4:30、D 4:40。</p><p><strong>SJF</strong>：<code>A → B → D → C</code>（3:40 时 C、D 均到达选短作业 D），完成时刻：A 2:40、B 3:40、D 3:50、C 4:40。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq06" data-ch="ch04" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">18</span>
+          <span class="qtype">PV 伪代码</span>
+          <span class="qsrc">MOOC 第 4 章作业 Q01</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">利用信号量机制使并发进程先执行 B(s)，再执行 A(s)，最后执行 C(s)，写出完整伪代码（含信号量初值）。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><pre><code>semaphore s1 = 0, s2 = 0;
+PB() { B(s); signal(s1); }
+PA() { wait(s1); A(s); signal(s2); }
+PC() { wait(s2); C(s); }</code></pre><p>⚠️ 原草稿写成了 A、B 并发再 C，未保证先 B 后 A！</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq07" data-ch="ch04" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">19</span>
+          <span class="qtype">PV 伪代码</span>
+          <span class="qsrc">经典 PV 同步母题</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">桌上有一个空盘子，最多放 1 个水果。爸爸专放苹果，妈妈专放橘子；女儿专吃苹果，儿子专吃橘子。请用信号量与 wait/signal 写出四个进程的同步互斥伪代码。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><pre><code>semaphore plate = 1;   // 空盘数（初值1，兼作互斥）
+semaphore apple = 0;   // 同步：爸爸→女儿
+semaphore orange = 0;  // 同步：妈妈→儿子
+Father()   { while(1){ 备苹果; wait(plate); 放苹果; signal(apple); } }
+Mother()   { while(1){ 备橘子; wait(plate); 放橘子; signal(orange); } }
+Daughter() { while(1){ wait(apple);  取苹果; signal(plate); 吃苹果; } }
+Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</code></pre></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq08" data-ch="ch04" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">20</span>
+          <span class="qtype">PV 伪代码</span>
+          <span class="qsrc">经典 PV 必背母题</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">分别写出：(1) n 个缓冲区的生产者-消费者问题 PV 伪代码，并说明为什么不能颠倒两个 wait 的顺序；(2) 读者优先的读者-写者问题 PV 伪代码。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) <code>mutex=1, empty=n, full=0</code>；生产者 <code>wait(empty) → wait(mutex) → 放入 → signal(mutex) → signal(full)</code>；消费者 <code>wait(full) → wait(mutex) → 取出 → signal(mutex) → signal(empty)</code>。若先 <code>wait(mutex)</code> 再 <code>wait(empty)</code>，缓冲区满时生产者占锁阻塞，消费者无法进临界区取走产品，引发<strong>死锁</strong>！</p><p>(2) <code>wmutex=1, rmutex=1, readcount=0</code>；读者先 <code>wait(rmutex)</code>，若 <code>readcount==0</code> 则 <code>wait(wmutex)</code>，<code>readcount++</code>，<code>signal(rmutex)</code>，读文件，退出时减 1 为 0 则 <code>signal(wmutex)</code>；写者前后加 <code>wait/signal(wmutex)</code>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq09" data-ch="ch04" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">21</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">死锁判定（MOOC Q03/Q04 + 银行家）</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 3 进程需同类互斥设备 2、3、4 台，不死锁最少设备数？(2) 3 进程共享 5 同类资源，每进程最多请求几个绝无死锁？最少请求几个可能死锁？(3) 简述如何用银行家算法和资源分配图（死锁定理）判定死锁。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) <code>(2-1)+(3-1)+(4-1)+1 = <strong>7 台</strong></code>。</p><p>(2) <code>3(k-1)+1 ≤ 5 ⇒ k ≤ 2</code>，最多请求 <strong>2 个</strong>绝无死锁；最少请求 <strong>3 个</strong>可能死锁（原草稿错写 2 个）。</p><p>(3) 银行家：先验 <code>Req≤Need</code> 和 <code>Req≤Avail</code>，试探分配后找 <code>Need≤Work</code> 的安全序列；资源分配图：反复找既不阻塞又非孤立进程消去相连边，<strong>不可完全简化 ⇔ 死锁</strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq10" data-ch="ch05" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">22</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 5 章作业 Q02</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">动态分区不可切割阈值 4KB，空闲区：区1(100K,34KB)、区2(20K,65KB)、区3(200K,30KB)、区4(500K,24KB)、区5(300K,90KB)。按最佳适应算法为 25KB 进程分配，写出分配后的空闲分区链。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>按容量升序查得区 3(200K, 30KB) 满足；余 <code>30-25=5KB &gt; 4KB</code> 切割为 <code>(225K, 5KB)</code>。分配后按容量递增的空闲链：<strong><code>(225K, 5KB) → (500K, 24KB) → (100K, 34KB) → (20K, 65KB) → (300K, 90KB)</code></strong>（原草稿全算错）。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq11" data-ch="ch05" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">23</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 5 章作业 Q03 + Q04</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 32 位分页高 20 位页号、低 12 位页内偏移，PA 长 32KB，页 2→块 40，求页面大小、页表长度及逻辑地址 10000 的物理地址；(2) 32 位分段高 16 位段号、低 16 位位移，段 3(长 10K, 基址 150K)，求 <code>0000,0000,0000,0011,0000,0100,0000,0000</code> 的物理地址。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) 页面 <strong>4KB</strong>，页表长度 <strong>8</strong>；<code>10000 = 2×4096 + 1808</code> → 页 2 块 40 → 物理地址 <code>40×4096 + 1808 = <strong>165648</strong></code>（原草稿 26696 错误）。</p><p>(2) 段号 <code>S=3</code>，位移 <code>W=2^10=1K &lt; 10K</code>，物理地址 = <code>150K + 1K = <strong>151K（154624）</strong></code>，二进制 <code>0000,0000,0000,0010,0101,1100,0000,0000</code>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq12" data-ch="ch06" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">24</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 6 章作业 17 分压轴题</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">请求分页逻辑地址 16 位（4 位页号），进程长 32KB，固定分配 3 个物理块。(1) 页表长度？(2) 第 0,1,2 页在块 11,20,23，求逻辑地址 5000 和 36800 的物理地址；(3) 逻辑地址 12288 在页表[页0块100(1,1,1), 页1块200(1,1,0), 页2块300(1,1,1), 页3 P=0(ad3)]下用改进时钟算法的变换过程；(4) 页号改 6 位对缺页率影响？</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>页面 <code>L = 2^12 = 4KB</code>。(1) 页表长度 <strong>8</strong>；(2) 5000→页1偏904→<code>20×4096+904=<strong>82824</strong></code>；36800→页号8≥8，<strong>越界中断</strong>！(3) 12288→页3偏0缺页，改进Clock第3轮淘汰页1(块200, M=0无需写回)，调入ad3进块200→物理地址 <code>200×4096=<strong>819200</strong></code>；(4) 页面变1KB，3块仅3KB，<strong>缺页率升高</strong>。（原草稿把4KB当1KB前三问全错！）</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq13" data-ch="ch06" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">25</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">考纲点名：FIFO vs LRU 置换大题</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">某进程分配 3 个物理块（初始为空），页面访问序列为 <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code>（共 20 次）。分别用 FIFO 和 LRU 算法计算缺页次数、置换次数和缺页率，并简述请求分页中 3 种内存分配与置换策略。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>FIFO</strong>：缺页 <strong>15 次</strong>（含初始装入 3 次），置换 <strong>12 次</strong>，缺页率 <strong>75%</strong>。</p><p><strong>LRU</strong>：缺页 <strong>12 次</strong>（含初始装入 3 次），置换 <strong>9 次</strong>，缺页率 <strong>60%</strong>。</p><p><strong>3 种分配与置换策略</strong>：① 固定分配局部置换；② 可变分配全局置换；③ 可变分配局部置换（缺页率高增分、低回收）。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq14" data-ch="ch07" data-fix="0">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">26</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">考纲精确点名：教材 P242-243 缓冲计算</span>
+          
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">从磁盘读一块数据到缓冲区需 T=100μs，缓冲区传到用户区需 M=50μs，CPU 计算处理该块需 C=50μs。(1) 求单缓冲、双缓冲每块平均处理时间及处理 10 块的总时间；(2) 简述缓冲区引入作用与缓冲池的 3 个队列。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) <strong>单缓冲</strong>：每块 <code>max(C,T)+M = 100+50 = <strong>150μs</strong></code>；10 块总时间 = <code>9×150 + (100+50+50) = <strong>1550μs</strong></code>。<br><strong>双缓冲</strong>：每块 <code>max(C+M,T) = max(100,100) = <strong>100μs</strong></code>；10 块总时间 = <code>10×100 + 50 + 50 = <strong>1100μs</strong></code>。</p><p>(2) 作用：缓和 CPU 与 I/O 速度矛盾、降中断频率、解粒度不匹配、提并行度。缓冲池 3 队列：空缓冲队列 <code>emq</code>、输入队列 <code>inq</code>、输出队列 <code>outq</code>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq15" data-ch="ch08" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">27</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 7 章作业 Q03 + Q04</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 盘块 512B，FCB 64B（文件名 8B），inode 编号 2B，256 个目录项，分别算引入 inode 前后找到文件 FCB/inode 的平均启动磁盘次数；(2) 目录项 64B（4B inode号 + 60B 小写字母文件名），最大文件数量上限？</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) 引入前：每块 8 个 FCB，占 32 块，平均 <code>(1+32)/2 = <strong>16.5 次</strong></code>；引入后：目录项 10B，每块 51 项，占 6 块，查目录平均 <code>771/256 ≈ 3.01</code> 次（或块均 3.5 次）<strong>+ 1 次读磁盘 inode = 约 4.01 次</strong>（或 4.5 次，原草稿 2.5/1.5 全错！）。</p><p>(2) 受 4B=32位 inode 编号限制，上限为 <strong><code>2^32</code> 个</strong>。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="bq16" data-ch="ch09" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">28</span>
+          <span class="qtype">综合计算</span>
+          <span class="qsrc">MOOC 第 7 章作业 Q01 + Q02 + 混合索引</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">(1) 盘块 512B，128B 定长记录 100 条（编号 0~99），求连续、显式链接、索引（项长 4B）各需几块？显式链接与索引读编号 32 记录各访盘几次？(2) 简述 UNIX 成组链接法分配组长块和栈满回收盘块的步骤。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p>(1) 每块 4 条，数据占 <strong>25 块</strong>：连续 <strong>25 块</strong>、显式链接 <strong>25 块</strong>、索引 <code>25+1 = <strong>26 块</strong></code>（原草稿错写 100 块）。编号 32 在第 8 逻辑块：显式链接 FAT 在内存仅访盘 <strong>1 次</strong>，索引方式 1 次索引块 + 1 次数据块 = <strong>2 次</strong>。</p><p>(2) 成组链接：① 分配最后 1 块（组长块）前，先将该块记录的下一组信息读入内存栈，再分配该块；② 栈满回收新块时，先把当前栈中全部块号和计数写入新回收块，再清空栈将新块号压入栈底（计数置 1）。</p></div>
+      </details>
+    </article>
+
+      
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

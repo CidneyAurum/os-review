@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08 文件系统 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch08">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link is-active" href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">考纲重点：文件目录与 FCB / inode 结构</a>
+<a class="nav-link toc-link" href="#s2">考纲重点：单级、二级与多级树形目录</a>
+<a class="nav-link toc-link" href="#s3">文件操作与文件共享（硬链接 vs 软链接）</a>
+<a class="nav-link toc-link" href="#s4">本章必考大题与 MOOC 作业纠错</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">08 文件系统</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 08 · 文件系统 · 考纲点名：文件目录及组织方式</div>
+  <h1>文件系统（文件目录与组织方式）</h1>
+  <blockquote><strong>一句话抓手：</strong>考纲把文件系统聚焦在<strong>「文件目录及组织方式」</strong>！必拿分计算题就是<strong>引入索引节点（inode）前后目录查找平均访盘次数</strong>、<strong>文件数上限计算</strong>，以及<strong>多级目录按路径查找步骤（<code>/usr/ast/mbox</code>）</strong>。</blockquote>
+</div>
+
+<h2 id="s1">文件目录的两种形式：FCB vs 索引节点（inode）</h2>
+<p>文件目录本身以<strong>目录文件</strong>的形式存放在外存上，用于实现<strong>按名存取</strong>、提高检索速度、支持文件共享并允许文件重名。</p>
+<ul>
+  <li><strong>基于文件控制块（FCB）的目录</strong>：每个目录项就是一个完整的 FCB（含基本信息、存取控制信息、使用信息；常占 64B）。缺点：目录项太大，单个磁盘块装不了几个目录项，目录占用盘块极多，查找文件启动磁盘次数极高！</li>
+  <li><strong>基于索引节点（inode，UNIX/Linux）的目录</strong>：把文件名和文件描述信息分离——<strong>目录项只存「文件名 + 索引节点编号」</strong>（如 10B 或 16B），其余全部属性与混合索引地址项放入<strong>磁盘索引节点（inode）</strong>中。文件名匹配成功后，只需额外访问 1 次磁盘读出对应的磁盘 inode 即可！</li>
+</ul>
+
+<div class="formula">
+  <div class="fx">每块可存目录项数 m = ⌊盘块大小 B / 目录项大小 e⌋ &nbsp;|&nbsp; 目录总盘块数 K = ⌈总目录项数 M / m⌉<br>引入 inode 前平均访盘 = (K + 1) / 2<br>引入 inode 后平均访盘 = 查目录平均次数 (K' + 1) / 2 + 1（读磁盘 inode）</div>
+  <div class="fx-note">课件 Slide 50 &amp; 54 原例：16000 项、1KB 块，64B FCB 需 1000 块平均 500.5 次；16B 目录项仅需 250 块平均 125.5 次（+1 读 inode）！</div>
+</div>
+
+<h2 id="s2">文件目录的三种组织方式</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>目录结构</th><th>核心组织方式</th><th>优缺点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>单级目录</strong></td><td>全系统仅建一张目录表</td><td>实现简单；但<strong>查找慢、不允许重名、不便于共享</strong></td></tr>
+      <tr><td><strong>二级目录</strong></td><td>主文件目录（MFD）+ 各用户文件目录（UFD），系统名 <code>用户名/文件名</code></td><td>解决<strong>不同用户间重名</strong>、提高检索速度与安全性；但同一用户内部仍不能建子目录分组</td></tr>
+      <tr><td><strong>多级树形目录</strong></td><td>根目录出发的树状层次（现代 UNIX/Linux/Windows 通用）</td><td>层次清晰、彻底解决重名、查找极快；支持<strong>绝对路径</strong>（从根目录开始）与<strong>相对路径</strong>（从<strong>当前工作目录</strong>开始，目的是<strong>加快文件检索速度</strong>）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>多级目录按路径查找步骤（课件第 63 页 <code>/usr/ast/mbox</code> 模板）</h3>
+<ol class="steps">
+  <li>从内存根目录（或根目录 inode 1）读根目录数据块，查找 <code>usr</code>，获得其索引节点号 <code>6</code>；</li>
+  <li>读磁盘 <code>6</code> 号索引节点，获得 <code>/usr</code> 目录文件所在数据块号（如块 <code>132</code>）；</li>
+  <li>读 <code>132</code> 号盘块（<code>/usr</code> 目录内容），查找 <code>ast</code>，获得其索引节点号 <code>26</code>；</li>
+  <li>读磁盘 <code>26</code> 号索引节点，获得 <code>/usr/ast</code> 目录文件所在数据块号（如块 <code>496</code>）；</li>
+  <li>读 <code>496</code> 号盘块（<code>/usr/ast</code> 目录内容），查找 <code>mbox</code>，获得目标文件的索引节点号 <code>60</code>（打开文件时再读 <code>60</code> 号 inode 入内存打开文件表）。</li>
+</ol>
+
+<h2 id="s3">文件操作与文件共享</h2>
+<ul>
+  <li><strong><code>open</code> 打开操作</strong>：查目录找到目标文件 FCB/inode，将其<strong>复制到内存系统打开文件表</strong>并返回文件描述符 <code>fd</code>。</li>
+  <li><strong><code>read</code> 系统调用</strong>：参数是 <strong><code>fd</code>（不含文件名！）</strong>，触发用户态→内核态切换，若数据不在内存则进程睡眠等待磁盘 I/O。</li>
+  <li><strong>两种共享方式</strong>：① <strong>基于索引节点（硬链接）</strong>：多用户目录项指向同一 inode，<code>count++</code>，删除时 <code>count--</code> 至 0 才真删数据；② <strong>符号链（软链接）</strong>：新建 <code>LINK</code> 文件存放目标路径字符串，支持跨文件系统/网络，但每次需重新解析路径，原文件删除后失效。</li>
+</ul>
+
+<h2 id="s4">本章必考大题与 MOOC 作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">核心计算大题</span>
+    <span class="exam-badge fix">原作业草稿误写为 2.5 次 / 1.5 次</span>
+    <span class="exam-src">MOOC 第 7 章作业 Q03 原题</span>
+  </div>
+  <div class="exam-q">某文件系统盘块 512B，FCB 占 64B（其中文件名占 8B），索引节点编号占 2B。磁盘上某目录有 256 个目录项，分别计算<strong>引入索引节点前后</strong>，为找到某个文件的 FCB（磁盘索引节点）而<strong>平均启动磁盘的次数</strong>。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p><strong>1. 引入索引节点前</strong>：每盘块可存 <code>512 / 64 = 8</code> 个 FCB，256 项共占 <code>256 / 8 = 32</code> 块 → 平均启动磁盘次数 = <code>(1 + 32) / 2 = <strong>16.5 次</strong></code>。</p>
+      <p><strong>2. 引入索引节点后</strong>：每个目录项仅占 <code>8B + 2B = 10B</code>；每块最多存 <code>⌊512 / 10⌋ = 51</code> 项，256 项占 <code>⌈256 / 51⌉ = 6</code> 块（前 5 块各 51 项，第 6 块 1 项）。查找目录项平均访盘 <code>[51×(1+2+3+4+5) + 1×6] / 256 = 771/256 ≈ 3.01</code> 次（或按块等权写 <code>(1+6)/2 = 3.5</code> 次；若允许跨块紧凑 5 块则为 3 次），<strong>再加上读取目标文件磁盘 inode 的 1 次访盘</strong> → 引入后平均启动磁盘 <strong>约 4.01 次</strong>（或 4.5 / 4 次）！</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">目录计算</span><span class="exam-src">MOOC 第 7 章作业 Q04 原题</span></div>
+  <div class="exam-q">文件系统的目录项长 64B，其中 4B 存索引节点编号，60B 存小写英文字母文件名，则该文件系统能创建的文件数量上限为多少？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>索引节点编号占 <code>4B = 32 bit</code>，可唯一标识 <code>2^32</code> 个索引节点；60B 小写字母文件名组合数远超 <code>2^32</code>。受较小者限制，文件数量上限为 <strong><code>2^32</code> 个</strong>。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch07.html"><span class="cn-dir">← 上一章</span><span class="cn-title">07 输入/输出系统</span></a><a class="next" href="ch09.html"><span class="cn-dir">下一章 →</span><span class="cn-title">09 磁盘存储器管理</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

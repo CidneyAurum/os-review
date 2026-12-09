@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02 进程管理 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch02">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link is-active" href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">前趋图与程序并发</a>
+<a class="nav-link toc-link" href="#s2">进程定义、PCB 与组织方式</a>
+<a class="nav-link toc-link" href="#s3">三态、五态与七态挂起模型</a>
+<a class="nav-link toc-link" href="#s4">进程控制原语与通信 IPC</a>
+<a class="nav-link toc-link" href="#s5">线程与进程对比</a>
+<a class="nav-link toc-link" href="#s6">本章必考大题与作业精讲</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">02 进程管理</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 02 · 进程管理 · 41 道真题 + 4 道必考大题</div>
+  <h1>进程管理</h1>
+  <blockquote><strong>一句话抓手：</strong>进程 = 程序段 + 数据段 + PCB，<strong>PCB 是进程存在的唯一标志</strong>。本章最爱考：状态转换条件（特别小心“静止阻塞激活→活动阻塞”）、创建/终止原语步骤、进程与线程差异。</blockquote>
+</div>
+
+<h2 id="s1">前趋图与程序的并发执行</h2>
+<ul>
+  <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
+  <li><strong>顺序执行三大特征</strong>：<strong>顺序性</strong>、<strong>封闭性</strong>（独占全机资源不受外界干扰）、<strong>可再现性</strong>（环境与初始条件相同则结果必相同）。</li>
+  <li><strong>并发执行三大特征</strong>：<strong>间断性</strong>（共享资源引起走走停停）、<strong>失去封闭性</strong>（共享变量被多个程序并发读写）、<strong>不可再现性</strong>（如生产者/消费者无同步并发执行 <code>counter++</code> 和 <code>counter--</code> 导致与时间有关的错误）。</li>
+</ul>
+
+<h2 id="s2">进程定义、PCB 与组织方式</h2>
+<ul>
+  <li><strong>进程实体（进程映像）</strong>由三部分构成：<strong>程序段 + 相关数据段 + 进程控制块（PCB）</strong>。</li>
+  <li><strong>PCB 是进程存在的唯一标志</strong>（系统通过 PCB 感知进程存在）；系统最大进程数主要受<strong>内存大小</strong>限制。</li>
+  <li><strong>PCB 四大类信息</strong>：① 进程标识符（PID/外部名）；② 处理机状态（通用寄存器、PC、PSW、用户栈指针——注意<strong>全局变量不属于 PCB</strong>）；③ 调度信息（状态、优先级、阻塞事件）；④ 控制信息（程序/数据地址、同步通信机制、资源清单、链接指针）。</li>
+  <li><strong>PCB 三种组织方式</strong>：线性表、<strong>链接方式</strong>（最常用，按状态链成就绪队列和若干阻塞子队列）、索引方式。</li>
+</ul>
+
+<h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>转换路径</th><th>触发事件</th><th>谁决定 / 是否必触发调度</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>就绪 → 执行</strong></td><td>进程调度程序选中分派 CPU</td><td>调度程序决定（调度结果）</td></tr>
+      <tr><td><strong>执行 → 就绪</strong></td><td>时间片用完、被更高优先级进程抢占</td><td>操作系统决定</td></tr>
+      <tr><td><strong>执行 → 阻塞</strong></td><td>请求 I/O、申请资源失败、调用 <code>wait(S)</code> / <code>block</code></td><td><strong>仅由进程自身决定；必定触发进程调度</strong></td></tr>
+      <tr><td><strong>阻塞 → 就绪</strong></td><td>等待的 I/O 完成、合作进程调用 <code>wakeup</code> / <code>signal</code></td><td>外部事件或合作进程唤醒（不可自己唤醒自己）</td></tr>
+      <tr><td><strong>执行 → 静止就绪</strong></td><td>对运行态进程执行挂起原语 <code>suspend</code></td><td>注意不是静止阻塞！</td></tr>
+      <tr><td><strong>静止阻塞 → 活动阻塞</strong></td><td>对静止阻塞进程执行激活原语 <code>active</code></td><td>调入内存但事件未到，<strong>绝不直接进执行态</strong></td></tr>
+      <tr><td><strong>静止阻塞 → 静止就绪</strong></td><td>进程在外存挂起期间所等待的 I/O 事件完成</td><td>仍在外存，需再激活才能参与调度</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout-warn">
+  <div class="callout-title">高频必避三大铁坑</div>
+  <ul>
+    <li><strong>绝对不可能直接发生的转换</strong>：<code>阻塞 → 执行</code>、<code>就绪 → 阻塞</code>！</li>
+    <li><strong>静止阻塞执行激活原语后</strong>：转为<strong>活动阻塞态</strong>（雨课堂第 2 章 Q12 曾误选“直接转执行态”）。</li>
+    <li><strong>单处理机有 n 个进程</strong>：就绪队列最多 <code>n - 1</code> 个进程（只要有人就绪必有 1 个在运行），等待队列最多 <code>n</code> 个进程。</li>
+  </ul>
+</div>
+
+<h2 id="s4">进程控制原语与进程通信（IPC）</h2>
+<h3>1. 四组核心控制原语</h3>
+<ul>
+  <li><strong>创建原语（fork）触发四事件</strong>：用户登录、作业调度、提供服务、应用请求（注意：进程调度、设备分配<strong>不创建</strong>新进程）。<br>
+      <strong>创建 4 步骤</strong>：① 申请空白 PCB 并分配唯一 PID → ② 分配必要资源（内存/文件/外设，<strong>不分配 CPU</strong>）→ ③ 初始化 PCB（置就绪态）→ ④ 插入就绪队列。</li>
+  <li><strong>终止原语 4 步骤</strong>：① 检索 PCB（若正在执行则立即停止并置重调度标志）→ ② <strong>先终止其所有子孙进程</strong> → ③ 归还全部资源给父进程或系统 → ④ 将 PCB 从队列移出待收集信息后回收。</li>
+  <li><strong>阻塞（block）与唤醒（wakeup）</strong>：<strong>必须成对出现</strong>，否则进程将永久阻塞。</li>
+  <li><strong>挂起（suspend）与激活（active）</strong>：挂起调出到外存变为静止态；激活调入内存变为对应活动态（变为活动就绪后不一定立刻获 CPU）。</li>
+</ul>
+
+<h3>2. 高级进程通信（IPC）三种方式</h3>
+<ol>
+  <li><strong>共享存储区</strong>：多个进程读写同一块共享内存（速度最快，但各进程不能直接互访对方私有地址空间）。</li>
+  <li><strong>消息传递</strong>：分直接消息传递（消息缓冲队列）与间接消息传递（<strong>信箱/邮箱机制</strong>，由邮箱头和邮箱体构成）。</li>
+  <li><strong>管道通信（Pipe）</strong>：连接读写进程的一个<strong>共享文件（pipe 文件）</strong>，以字符/比特流方式半双工 FIFO 传输，须保证互斥、同步及确认对方存在。</li>
+</ol>
+
+<h2 id="s5">线程（轻量级进程）</h2>
+<p>引入线程的目的是<strong>降低进程并发创建与切换的系统开销，提高系统并发度</strong>。<strong>进程是系统资源分配的基本单位，线程是 CPU 调度的基本单位</strong>。线程不拥有独立地址空间，仅持有少量必需资源（TCB、PC、寄存器、栈）。</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>类型</th><th>管理主体</th><th>切换开销</th><th>致命优缺点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>用户级线程（ULT）</strong></td><td>用户空间线程库</td><td>极小（不陷入内核）</td><td>一线程系统调用阻塞会导致<strong>整个进程阻塞</strong>；不能利用多核并行</td></tr>
+      <tr><td><strong>内核级线程（KLT）</strong></td><td>OS 内核</td><td>大于 ULT、远小于进程</td><td>一线程阻塞不影响同进程其他线程；可调度到<strong>多 CPU 真正并行</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="s6">本章必考大题与作业精讲</h2>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">简答题</span><span class="exam-src">第 2 章作业 Q01 原题</span></div>
+  <div class="exam-q">在多道程序设计中为什么要引入进程？它会产生什么样的影响？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p><strong>引入原因</strong>：多道程序并发执行时失去了封闭性和可再现性，静态的“程序”无法刻画动态运行过程与资源占有关系。为使多道程序正确并发执行并对动态运行过程进行描述、控制和资源分配，引入了进程。</p>
+      <p><strong>产生的影响</strong>：① <strong>正面</strong>：实现多道程序宏观并发，大幅提高 CPU/外设资源利用率与系统吞吐量；② <strong>代价</strong>：增加了空间开销（为每个进程维护 PCB 等数据结构）和时间开销（进程创建/撤销/上下文切换及同步互斥管理开销）。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">简答题</span><span class="exam-src">第 2 章作业 Q02 原题</span></div>
+  <div class="exam-q">创建一个进程时，操作系统需要完成的主要工作是什么？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <ol>
+        <li>申请空白 PCB，为新进程分配唯一进程标识符（PID）；</li>
+        <li>为新进程分配运行所需的全部必要资源（内存空间、文件、I/O 设备等，不包括 CPU）；</li>
+        <li>初始化 PCB（填入标识符、处理机现场初始值、调度信息并将进程状态置为就绪态）；</li>
+        <li>若就绪队列能够接纳，将新进程 PCB 插入就绪队列。</li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">综合分析题</span><span class="exam-src">第 2 章 PPT 第 50 页原题</span></div>
+  <div class="exam-q">描述进程的三个基本状态及转换条件；试分析并发环境下，一个进程在哪两种状态间转换时会引起另一个进程发生什么状态转换？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p><strong>三态及转换</strong>：就绪（万事俱备只欠 CPU）、执行（占用 CPU）、阻塞（等待某事件）。转换：就绪→执行（进程调度）、执行→就绪（时间片到/被抢占）、执行→阻塞（I/O 请求/等资源）、阻塞→就绪（I/O 完成/被唤醒）。</p>
+      <p><strong>联动转换</strong>：① 进程 A 由<strong>执行态 → 阻塞态</strong>（或执行态 → 就绪态 / 终止态）释放 CPU 时，会触发调度使就绪队列中的进程 B 由<strong>就绪态 → 执行态</strong>；② 进程 A 在执行中执行 <code>signal</code>/释放资源唤醒等待进程 B，使 B 由<strong>阻塞态 → 就绪态</strong>（若为抢占优先级且 B 优先级高于 A，还会引发 A 由执行态 → 就绪态、B 由就绪态 → 执行态）。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch01.html"><span class="cn-dir">← 上一章</span><span class="cn-title">01 操作系统引论</span></a><a class="next" href="ch03.html"><span class="cn-dir">下一章 →</span><span class="cn-title">03 处理机调度</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

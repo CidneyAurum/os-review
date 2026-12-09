@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课程总览 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="index">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link is-active" href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">课程总览与考纲</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose wide">
+      
+<section class="hero">
+  <div class="kicker">OPERATING SYSTEMS · 操作系统期末考纲定制版</div>
+  <h1>操作系统<em>期末机试大题</em>讲义</h1>
+  <p class="hero-lead">严格对齐期末划定的 <strong>9 大考试要点</strong>、<strong>判断改错 2 道（10 分）+ 综合题 6 道（90 分）</strong> 题型结构，以及全套课程作业与真题精解。按这 9 章 + 28 道核心大题（12 道判断改错 + 16 道综合题）直接高效通关。</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="ch01.html">从第一章开始复习 →</a>
+    <a class="btn btn-amber" href="bigq.html">直奔大题与判断改错</a>
+    <a class="btn btn-secondary" href="cheatsheet.html">20 张公式 &amp; PV 速查</a>
+    <a class="btn btn-secondary" href="bank.html">刷 207 道客观真题</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong>9</strong><span>考纲专题（1–9）</span></div>
+    <div class="stat"><strong>2 × 5分</strong><span>判断改错题（10分）</span></div>
+    <div class="stat"><strong>6 道</strong><span>综合大题（共 90分）</span></div>
+    <div class="stat"><strong>207</strong><span>核验真题自测</span></div>
+  </div>
+</section>
+
+<div class="callout callout-key">
+  <div class="callout-title">期末考试要点与题型结构总览</div>
+  <ul>
+    <li><strong>题型结构</strong>：<strong>判断改错题 2 道（各 5 分 = 10 分）</strong>；<strong>综合题 6 道（共 90 分）</strong>；<strong>另：适当参考 MOOC 上的作业！</strong></li>
+    <li><strong>9 大范围</strong>：① 引论（多道/分时/特征/系统调用）；② 进程（前趋图/状态转换）；③ 调度（FCFS/SJF/RR/HRRN）；④ 同步与死锁（信号量/同步互斥实现/死锁判定）；⑤ 存储（动态分区/基本分页/<strong>会地址变换</strong>）；⑥ 虚存（局部性/请求分页硬件/<strong>内存分配与回收</strong>/FIFO/LRU）；⑦ I/O（<strong>缓冲区管理 P242–243</strong>）；⑧ 文件系统（文件目录及组织方式）；⑨ 磁盘管理（文件物理结构/存储空间管理）。</li>
+  </ul>
+</div>
+
+<h2 class="sec-heading">九章考纲复习地图</h2>
+<div class="card-grid">
+  <a class="card" href="ch01.html">
+      <div class="card-num">CH 01</div>
+      <h3>操作系统引论</h3>
+      <p>多道批处理并发时间线、分时系统、四大特征（并发共享最基本）、硬盘引导与系统调用 6 步。</p>
+      <div class="tag-row">
+        <span class="tag">多道/分时/系统调用</span>
+        <span class="tag amber">20 题</span>
+      </div>
+    </a>
+<a class="card" href="ch02.html">
+      <div class="card-num">CH 02</div>
+      <h3>进程的描述与控制</h3>
+      <p>前趋图（DAG）、三态/五态/七态挂起激活转换、PCB 组织方式、创建/终止原语与线程对比。</p>
+      <div class="tag-row">
+        <span class="tag">前趋图/状态转换</span>
+        <span class="tag amber">41 题</span>
+      </div>
+    </a>
+<a class="card" href="ch03.html">
+      <div class="card-num">CH 03</div>
+      <h3>处理机调度</h3>
+      <p>FCFS、SJF/SPF、RR 时间片轮转、HRRN 高响应比优先、多级反馈队列，算周转与带权周转。</p>
+      <div class="tag-row">
+        <span class="tag">4 大调度算法</span>
+        <span class="tag amber">26 题</span>
+      </div>
+    </a>
+<a class="card" href="ch04.html">
+      <div class="card-num">CH 04</div>
+      <h3>进程同步与死锁</h3>
+      <p>记录型信号量、四大 PV 伪代码模板（含吃水果母题）、死锁判定（死锁定理 + 银行家 + 最少资源）。</p>
+      <div class="tag-row">
+        <span class="tag">PV 伪代码/死锁判定</span>
+        <span class="tag amber">33 题</span>
+      </div>
+    </a>
+<a class="card" href="ch05.html">
+      <div class="card-num">CH 05</div>
+      <h3>存储器管理</h3>
+      <p>动态分区 FF/BF/WF 切割（阈值 Δ）与 4 类合并、基本分页地址变换、越界检查、快表 EAT。</p>
+      <div class="tag-row">
+        <span class="tag">动态分区/会地址变换</span>
+        <span class="tag amber">20 题</span>
+      </div>
+    </a>
+<a class="card" href="ch06.html">
+      <div class="card-num">CH 06</div>
+      <h3>虚拟存储器</h3>
+      <p>局部性原理、请求分页硬件支持、3 种内存分配置换策略、FIFO、LRU 与改进时钟置换。</p>
+      <div class="tag-row">
+        <span class="tag">分配回收/FIFO/LRU</span>
+        <span class="tag amber">21 题</span>
+      </div>
+    </a>
+<a class="card" href="ch07.html">
+      <div class="card-num">CH 07</div>
+      <h3>输入 / 输出系统</h3>
+      <p>考纲精确点名教材 P242–243 缓冲区管理：单缓冲 max(C,T)+M、双缓冲 max(C+M,T)、循环缓冲与缓冲池。</p>
+      <div class="tag-row">
+        <span class="tag">P242-243 缓冲计算</span>
+        <span class="tag amber">核心必背</span>
+      </div>
+    </a>
+<a class="card" href="ch08.html">
+      <div class="card-num">CH 08</div>
+      <h3>文件系统</h3>
+      <p>文件目录及组织方式：FCB vs 索引节点 inode 目录查找平均访盘次数、多级树形目录与路径解析。</p>
+      <div class="tag-row">
+        <span class="tag">文件目录/inode 访盘</span>
+        <span class="tag amber">16 题</span>
+      </div>
+    </a>
+<a class="card" href="ch09.html">
+      <div class="card-num">CH 09</div>
+      <h3>磁盘存储器管理</h3>
+      <p>文件物理结构（连续/显式链接/混合索引最大长度）、外存空间管理（位示图 0&1 双口径/成组链接法）。</p>
+      <div class="tag-row">
+        <span class="tag">物理结构/位示图/成组</span>
+        <span class="tag amber">压轴计算</span>
+      </div>
+    </a>
+</div>
+
+<h2 class="sec-heading">考前高效 5 步通关路线</h2>
+<ol class="steps">
+  <li><strong>先拿下最稳的计算送分题（第 3、4、5 章）</strong>：处理机调度（FCFS/SJF/RR/HRRN）、银行家与死锁判定、动态分区与分页地址变换——纯小学加减乘除，占综合题半壁江山。</li>
+  <li><strong>啃透 PV 信号量 4 大万能伪代码模板（第 4 章）</strong>：前趋图、互斥、生产者-消费者、爸爸妈妈吃水果（核心评分点：先写初值 → 先 P 同步后 P 互斥）。</li>
+  <li><strong>吃透虚存 + P242–243 缓冲 + 文件三大计算（第 6、7、8、9 章）</strong>：FIFO/LRU 缺页率、单缓冲 <code>max(C,T)+M</code> 与双缓冲 <code>max(C+M,T)</code>、混合索引最大长度、位示图、成组链接法、引入 <code>inode</code> 前后平均访盘次数。</li>
+  <li><strong>专项突击「判断改错 10 分」（进大题专练页）</strong>：背熟 12 句高频改错陷阱，拿满这 10 分极轻松！</li>
+  <li><strong>考前打印或通览《20 张计算与 PV 速查》</strong>：并把 MOOC 作业里原本算错的 8 道大题亲手在 <code>bigq.html</code> 输入框里演练一遍。</li>
+</ol>
+
+<div class="callout callout-warn">
+  <div class="callout-title">重大避坑提醒：MOOC 作业截图里有 8 道大题原草稿算错了！</div>
+  <p>之前压缩包里的学习通作业截图草稿存在多处严重计算错误（如第 1 章多道并发错算 240ms 实为 <strong>220ms</strong>、第 3 章响应比 R_B 算错、第 5 章分页 10000 错算成 26696 实为 <strong>165648</strong>、第 6 章把 4KB 页当成 1KB 算导致前三问全错、第 7 章访盘次数错写成 2.5/1.5 实为 <strong>16.5 / 4.01</strong> 等）。本站所有章节与 <code>bigq.html</code> 中的解答均已独立精算纠正，请放心按本站标准答案复习！</p>
+</div>
+
+      
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

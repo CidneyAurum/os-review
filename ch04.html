@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>04 进程同步与死锁 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch04">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link is-active" href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">临界区四准则与记录型信号量</a>
+<a class="nav-link toc-link" href="#s2">四大必背 PV 伪代码模板</a>
+<a class="nav-link toc-link" href="#s3">死锁必要条件与最少资源公式</a>
+<a class="nav-link toc-link" href="#s4">银行家算法 4 步填表法</a>
+<a class="nav-link toc-link" href="#s5">本章必考大题与作业纠错精讲</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">04 进程同步与死锁</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 04 · 进程同步与死锁 · 33 道真题 + 6 道压轴大题</div>
+  <h1>进程同步与死锁</h1>
+  <blockquote><strong>一句话抓手：</strong>全书分值最高的一章！机试必考两道大题：一道 <strong>PV 信号量伪代码</strong>（背熟下面 4 个模板 + 先写初值），一道 <strong>死锁公式 / 银行家算法</strong>（纯减法加减表）。</blockquote>
+</div>
+
+<h2 id="s1">临界区四准则与记录型信号量</h2>
+<ul>
+  <li><strong>临界资源</strong>：一段时间内只允许一个进程访问的独占资源；<strong>临界区</strong>：每个进程内部<strong>访问临界资源的那段代码</strong>（不要把资源和代码搞混！）。</li>
+  <li><strong>进程互斥</strong>是竞争临界资源的<strong>间接制约关系</strong>；<strong>进程同步</strong>是合作进程在关键点互相等待的<strong>直接制约关系</strong>。</li>
+  <li><strong>临界区访问四准则</strong>：① <strong>空闲让进</strong>；② <strong>忙则等待</strong>；③ <strong>有限等待</strong>（避免死等）；④ <strong>让权等待</strong>（进不去时立刻释放 CPU，防止忙等；普通自旋锁/TSL 违背让权等待，记录型信号量满足让权等待）。</li>
+</ul>
+
+<div class="formula">
+  <div class="fx">wait(S) / P(S): S.value--; if (S.value &lt; 0) block(S.L);<br>signal(S) / V(S): S.value++; if (S.value ≤ 0) wakeup(S.L);</div>
+  <div class="fx-note">S &gt; 0：尚有 S 个可用资源 &nbsp;|&nbsp; S = 0：资源恰好分完无等待 &nbsp;|&nbsp; S &lt; 0：有 |S| 个进程阻塞等待</div>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">信号量高频计算口诀</div>
+  <ul>
+    <li>执行 <code>signal(S)</code> 唤醒了另一个阻塞进程 → 说明执行前 <code>S ≤ -1</code>，执行后 <strong><code>S ≤ 0</code></strong>！</li>
+    <li>5 位哲学家每根筷子只被左右相邻 2 人争用 → 每根筷子信号量取值范围是 <strong><code>1 ~ -1</code></strong>（绝非 <code>1 ~ -4</code>）。</li>
+  </ul>
+</div>
+
+<h2 id="s2">四大必背 PV 信号量伪代码模板（机试直接套写）</h2>
+
+<div class="callout callout-key">
+  <div class="callout-title">PV 综合大题核心评分采分点</div>
+  <p>写 PV 大题务必按这两步走：<strong>① 第一行先写出所有信号量的初值及物理含义</strong>（互斥锁初值 <code>1</code>、同步前趋初值 <code>0</code>、空缓冲区初值 <code>n</code>）；<strong>② 严格遵守铁律：先 P 同步信号量，后 P 互斥信号量</strong>（颠倒必死锁！V 操作顺序可互换）。</p>
+</div>
+
+<h3>模板 1：前趋图转 PV（每条边 <code>A → B</code> 设一个初值为 <code>0</code> 的信号量）</h3>
+<pre><code>semaphore s1 = 0, s2 = 0;   // 控制执行顺序：先 B(s) → 再 A(s) → 最后 C(s)
+process PB() { B(s); signal(s1); }
+process PA() { wait(s1); A(s); signal(s2); }
+process PC() { wait(s2); C(s); }</code></pre>
+
+<h3>模板 2：生产者 - 消费者问题（n 个缓冲区）</h3>
+<pre><code>semaphore mutex = 1;  // 互斥访问缓冲池
+semaphore empty = n;  // 空缓冲区数量，初值 n
+semaphore full  = 0;  // 满缓冲区数量，初值 0
+
+void producer() {
+    while (true) {
+        生产产品 nextp;
+        wait(empty);       // ★ 先 P 同步，再 P 互斥！
+        wait(mutex);
+        buffer[in] = nextp;
+        in = (in + 1) % n;
+        signal(mutex);
+        signal(full);
+    }
+}
+void consumer() {
+    while (true) {
+        wait(full);        // ★ 先 P 同步，再 P 互斥！
+        wait(mutex);
+        nextc = buffer[out];
+        out = (out + 1) % n;
+        signal(mutex);
+        signal(empty);
+        消费产品 nextc;
+    }
+}</code></pre>
+
+<h3>模板 3：爸爸妈妈放水果、女儿儿子吃水果（经典高频同步母题）</h3>
+<pre><code>// 盘子每次最多放 1 个水果：爸爸放苹果给女儿吃，妈妈放橘子给儿子吃
+semaphore plate  = 1;  // 盘子空位数（容量为 1 时兼作互斥锁）
+semaphore apple  = 0;  // 同步：爸爸 → 女儿
+semaphore orange = 0;  // 同步：妈妈 → 儿子
+
+Father()   { while(1){ 削苹果; wait(plate); 放苹果入盘; signal(apple);  } }
+Mother()   { while(1){ 剥橘子; wait(plate); 放橘子入盘; signal(orange); } }
+Daughter() { while(1){ wait(apple);  取苹果; signal(plate); 吃苹果; } }
+Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</code></pre>
+
+<h3>模板 4：读者 - 写者问题（读者优先）</h3>
+<pre><code>semaphore wmutex = 1;  // 读写互斥、写写互斥
+semaphore rmutex = 1;  // 多个读进程互斥修改 readcount
+int readcount = 0;
+
+void reader() {
+    wait(rmutex);
+    if (readcount == 0) wait(wmutex);  // 首个读者锁住写者
+    readcount++;
+    signal(rmutex);
+    // 执行读文件操作
+    wait(rmutex);
+    readcount--;
+    if (readcount == 0) signal(wmutex);// 最后离开的读者放行写者
+    signal(rmutex);
+}
+void writer() {
+    wait(wmutex);
+    // 执行写文件操作
+    signal(wmutex);
+}</code></pre>
+
+<h2 id="s3">死锁必要条件、处理策略与最少资源公式</h2>
+<ul>
+  <li><strong>四个必要条件</strong>：① <strong>互斥条件</strong>（资源固有属性，<strong>不可破坏</strong>）；② <strong>请求和保持</strong>（预防：一次性预先分配全部资源）；③ <strong>不可抢占</strong>（预防：新请求受阻时主动释放已占资源）；④ <strong>环路等待</strong>（预防：按资源编号递增有序申请）。</li>
+  <li><strong>重要辨析</strong>：竞争<strong>可抢占资源（如 CPU）不会引发死锁</strong>；参与死锁的进程都正在等待资源，且<strong>至少有 2 个进程</strong>占有不可抢占资源（并非所有死锁进程都占有资源）。</li>
+  <li><strong>死锁定理</strong>：状态 S 死锁 ⇔ <strong>资源分配图不可完全简化</strong>（循环找既不阻塞又非孤立的进程消去所有相连边）。解除方法：<strong>抢占资源</strong>或<strong>终止进程</strong>。</li>
+</ul>
+
+<div class="formula">
+  <div class="fx">绝不发生死锁的最少同类资源数：M_min = Σ(k_i - 1) + 1<br>同需求 n 个进程各需 k 个：M_min = n(k - 1) + 1</div>
+  <div class="fx-note">反求每进程最多请求数：n(k - 1) + 1 ≤ M &nbsp;·&nbsp; 至少需要几资源才“可能”死锁：使 n(k - 1) + 1 &gt; M 的最小 k</div>
+</div>
+
+<h2 id="s4">银行家算法 4 步填表法（必考送分）</h2>
+<p><strong>安全状态 ⇒ 一定无死锁</strong>；<strong>不安全状态 ⇒ 可能死锁（并非已经死锁）</strong>；<strong>死锁 ⇒ 必不安全</strong>。</p>
+<ol class="steps">
+  <li>先算需求矩阵：<code>Need[i] = Max[i] - Allocation[i]</code>。</li>
+  <li>收到请求 <code>Request_i</code> 先做两道检查：① <code>Request_i ≤ Need[i]</code>（否则报错超最大需求）；② <code>Request_i ≤ Available</code>（否则阻塞等待）。</li>
+  <li><strong>试探性分配</strong>：<code>Available -= Request_i</code>，<code>Allocation[i] += Request_i</code>，<code>Need[i] -= Request_i</code>。</li>
+  <li><strong>安全性检查</strong>：令 <code>Work = Available</code>，不断找尚未完成且 <code>Need[j] ≤ Work</code> 的进程 <code>Pj</code>，令其运行完毕回收资源 <code>Work += Allocation[j]</code>。若所有进程都能完成即得<strong>安全序列</strong>，同意分配；否则撤销试探分配让 <code>Pi</code> 等待！</li>
+</ol>
+
+<h2 id="s5">本章必考大题与作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">PV 伪代码</span>
+    <span class="exam-badge fix">原作业草稿写错成 A、B 并发</span>
+    <span class="exam-src">第 4 章作业 Q01 原题</span>
+  </div>
+  <div class="exam-q">利用信号量机制使程序 P 在并发执行时，<strong>先执行 B(s)，再执行 A(s)，最后执行 C(s)</strong>，写出对应伪代码。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>设同步信号量 <code>s1 = 0</code>（B → A）、<code>s2 = 0</code>（A → C）：<code>PB: B(s); signal(s1);</code>，<code>PA: wait(s1); A(s); signal(s2);</code>，<code>PC: wait(s2); C(s);</code>（完整代码见本页模板 1）。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">PV 伪代码</span><span class="exam-src">第 4 章作业 Q02 原题</span></div>
+  <div class="exam-q">车铺只有一台轮胎充气泵，当有同学使用时其他同学须等待。(1) 存在什么并发控制关系？(2) 用信号量协调充气过程。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>(1) <strong>进程互斥关系（间接制约关系）</strong>，充气泵为临界资源。</p>
+      <p>(2) 设 <code>semaphore mutex = 1;</code>；每位同学：<code>wait(mutex); 使用充气泵充气; signal(mutex);</code>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">死锁计算</span>
+    <span class="exam-badge fix">Q04 原草稿第(2)问错写 2 个</span>
+    <span class="exam-src">第 4 章作业 Q03 &amp; Q04 原题</span>
+  </div>
+  <div class="exam-q"><strong>Q03</strong>：3 个并发进程分别需要同类互斥设备 2、3、4 台，确保不死锁的设备最少为多少台？<br><strong>Q04</strong>：3 个进程共享 5 个同类资源，(1) 每个进程最多请求多少个时仍无死锁？(2) 每个进程最少请求多少个时可能出现死锁？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p><strong>Q03</strong>：<code>M_min = (2-1) + (3-1) + (4-1) + 1 = 1 + 2 + 3 + 1 = <strong>7 台</strong></code>。</p>
+      <p><strong>Q04</strong>：(1) 由 <code>3(k-1) + 1 ≤ 5</code> 得 <code>k ≤ 2</code>，故最多请求 <strong>2 个</strong>时绝无死锁；(2) 要可能出现死锁须 <code>3(k-1) + 1 &gt; 5</code>，解得 <code>k ≥ 3</code>，故最少请求 <strong>3 个</strong>时可能出现死锁（原截图写 2 个自相矛盾！）。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">银行家算法</span><span class="exam-src">第 4 章 PPT 第 53–56 页母题</span></div>
+  <div class="exam-q">T0 时刻 Available=(3,3,2)，五进程 Max/Alloc 为：P0(7,5,3 / 0,1,0)、P1(3,2,2 / 2,0,0)、P2(9,0,2 / 3,0,2)、P3(2,2,2 / 2,1,1)、P4(4,3,3 / 0,0,2)。依次检验：(1) T0 是否安全？(2) T1 时 P1 请求 (1,0,2) 能否分配？(3) 接着 T2 时 P4 请求 (3,3,0) 及 T3 时 P0 请求 (0,2,0) 能否分配？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>先算 <strong>Need</strong>：<code>P0(7,4,3)</code>、<code>P1(1,2,2)</code>、<code>P2(6,0,0)</code>、<code>P3(0,1,1)</code>、<code>P4(4,3,1)</code>。</p>
+      <ol>
+        <li><strong>T0 安全</strong>：Work=(3,3,2) → P1(+2,0,0→5,3,2) → P3(+2,1,1→7,4,3) → P4(+0,0,2→7,4,5) → P2(+3,0,2→10,4,7) → P0(+0,1,0→10,5,7)，安全序列 <code>&lt;P1,P3,P4,P2,P0&gt;</code>（不唯一）。</li>
+        <li><strong>T1：P1 请求 (1,0,2) 同意分配</strong>：试分配后 Available=(2,3,0)、Alloc1=(3,0,2)、Need1=(0,2,0)。Work=(2,3,0) → P1(5,3,2) → P3(7,4,3) → P4(7,4,5) → P0(7,5,5) → P2(10,5,7)，存在安全序列，<strong>同意</strong>！</li>
+        <li><strong>T2：P4 请求 (3,3,0)</strong>：因 <code>(3,3,0) &gt; Available(2,3,0)</code>，资源不足，<strong>让 P4 等待</strong>。</li>
+        <li><strong>T3：P0 请求 (0,2,0)</strong>：试分配后 <code>Available=(2,1,0)</code>，但所有进程 Need 均不满足 ≤ (2,1,0)（P1 需 (0,2,0) B 不够，P3 需 (0,1,1) C 不够），进入<strong>不安全状态，拒绝分配并撤回试探</strong>！</li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch03.html"><span class="cn-dir">← 上一章</span><span class="cn-title">03 处理机调度</span></a><a class="next" href="ch05.html"><span class="cn-dir">下一章 →</span><span class="cn-title">05 存储器管理</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

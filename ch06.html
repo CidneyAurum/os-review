@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>06 虚拟存储器 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch06">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link is-active" href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">局部性原理与虚拟存储器特征</a>
+<a class="nav-link toc-link" href="#s2">考纲重点：请求分页硬件支持与缺页中断</a>
+<a class="nav-link toc-link" href="#s3">考纲重点：请求分页的内存分配与回收策略</a>
+<a class="nav-link toc-link" href="#s4">考纲点名：FIFO、LRU 与改进时钟置换</a>
+<a class="nav-link toc-link" href="#s5">本章必考综合大题与 MOOC 作业纠错</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">06 虚拟存储器</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 06 · 虚拟存储器 · 考纲点名：局部性原理、请求分页硬件支持、内存分配与回收、FIFO、LRU</div>
+  <h1>虚拟存储器</h1>
+  <blockquote><strong>一句话抓手：</strong>考纲把这章的 5 个考点写得清清楚楚！除 <strong>FIFO / LRU</strong> 画表算缺页率外，专门补齐考纲点名的<strong>「请求分页中的内存分配与回收（3 种分配置换策略 + 3 种物理块分配算法）」</strong>和 MOOC 17 分压轴大题！</blockquote>
+</div>
+
+<h2 id="s1">程序的局部性原理与虚拟存储器特征</h2>
+<ul>
+  <li><strong>传统存储两大弊端</strong>：<strong>一次性</strong>（全部装入内存）与<strong>驻留性</strong>（常驻直到运行结束）。</li>
+  <li><strong>理论基础 —— 程序的局部性原理</strong>：
+    <ul>
+      <li><strong>时间局部性</strong>：一条指令执行后不久可能再次执行、某数据被访问后不久可能再次访问；典型原因：程序中存在大量<strong>循环结构</strong>和子程序反复调用。</li>
+      <li><strong>空间局部性</strong>：一旦访问某个存储单元，不久后其附近存储单元也将被访问；典型原因：<strong>程序的顺序执行、数组顺序遍历</strong>。</li>
+    </ul>
+  </li>
+  <li><strong>虚拟存储器三大特征</strong>：<strong>多次性</strong>（最重要特征）、<strong>对换性</strong>、<strong>虚拟性</strong>（程序大小不再受物理内存容量限制）。</li>
+</ul>
+
+<div class="callout callout-note">
+  <div class="callout-title">本课容量双口径（雨课堂第 6 章 Q01）</div>
+  <p>32 位系统、物理内存 4GB、外存 500GB：<strong>系统实际最大逻辑容量 = 内存 + 外存 = 504GB</strong>；<strong>用户视角感知到的虚拟内存容量 = 2^32 B = 4GB</strong>。</p>
+</div>
+
+<h2 id="s2">请求分页的硬件支持与缺页中断</h2>
+<p>请求分页需要三大硬件支持：<strong>① 请求分页页表机制；② 缺页中断机构；③ 地址变换机构</strong>。</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>请求页表 6 字段</th><th>作用与高频考点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>页号 / 物理块号</strong></td><td>建立逻辑页到物理页框的映射</td></tr>
+      <tr><td><strong>状态位 P（存在位）</strong></td><td>指示该页是否已调入内存（0 不在内存 → 触发缺页中断）</td></tr>
+      <tr><td><strong>访问字段 A</strong></td><td>记录一段时间内被访问次数或最近未访问时间，供置换算法参考</td></tr>
+      <tr><td><strong>修改位 M（脏位）</strong></td><td>指示页面调入内存后是否被修改；<code>M=1</code> 换出时<strong>必须写回外存</strong>，<code>M=0</code> 直接覆盖（⚠️学习通第 6 章 T3 标答：选择页面换出时参考<strong>修改位</strong>）</td></tr>
+      <tr><td><strong>外存地址</strong></td><td>记录该页在磁盘外存上的物理块地址，供缺页调入时寻址</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><strong>缺页中断两大特点</strong>：① 在<strong>指令执行期间（中间）</strong>产生和处理；② <strong>一条指令执行期间可产生多次缺页中断</strong>（如 <code>copy var1 to var2</code> 指令与两操作数各跨 2 页全缺页 → 共 <code>2+2+2 = 6</code> 次缺页）。处理完毕后返回<strong>重新执行被中断的指令</strong>。</li>
+  <li><strong>缺页且无空闲块、淘汰页 M=1 的 5 步顺序</strong>：<code>产生缺页中断 → 换出页写回外存 → 调入所缺页面 → 修改页表状态位等信息 → 重新计算物理地址完成变换</code>。</li>
+</ul>
+
+<h2 id="s3">请求分页中的内存分配与回收（考纲特别点名！）</h2>
+<h3>1. 最小物理块数</h3>
+<p>保证进程正常运行所需的最小物理块数取决于<strong>计算机硬件体系结构</strong>（指令格式、功能和寻址方式），必须至少能装下<strong>单条指令本身及其涉及的全部操作数/间接地址</strong>所在页面。</p>
+
+<h3>2. 三种内存分配与置换策略（必背对比！）</h3>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>策略组合</th><th>核心含义</th><th>优缺点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>固定分配局部置换</strong></td><td>运行前为每个进程分配固定数目的物理块，运行期间不变；缺页时<strong>只能从本进程已分配的物理块中</strong>选一页换出</td><td>实现简单，但难以确定合理块数（太少易抖动，太多浪费内存）</td></tr>
+      <tr><td><strong>可变分配全局置换</strong></td><td>先分一定数量物理块，系统保留空闲块池；缺页时先分空闲块，空闲块用完则<strong>从系统所有进程的任意物理块中</strong>选一页换出</td><td>最易实现、灵活性高；但被盲目抢走页框的其他进程缺页率可能暴涨</td></tr>
+      <tr><td><strong>可变分配局部置换</strong></td><td>先分一定块数；缺页时仅在本进程内局部置换，但系统动态监测其缺页率：<strong>缺页率过高就增分物理块，过低就回收多余物理块</strong></td><td>既保持低缺页率又不牵连其他进程，代价是监控与实现较复杂</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>注：<strong>不存在“固定分配全局置换”</strong>（全局置换必然会改变进程所占物理块数目，与固定分配矛盾！）。</p>
+
+<h3>3. 物理块分配算法与回收时机</h3>
+<ul>
+  <li><strong>三大分配算法</strong>：① <strong>平均分配算法</strong>（所有进程平分可用块，浪费小进程、饿死大进程）；② <strong>按比例分配算法</strong>（按进程大小比例分配 <code>b_i = (s_i / Σs_j) × m</code>）；③ <strong>考虑优先权的分配算法</strong>（一部分按比例分，另一部分按进程优先权分，兼顾紧迫与实时作业）。</li>
+  <li><strong>物理块回收</strong>：① 进程正常/异常终止时回收全部所占物理块归还空闲块链表；② 可变分配局部置换中若某进程缺页率极低（内存过剩），系统主动回收其部分物理块；③ 发生<strong>抖动（Thrashing）</strong>时（物理块数小于进程<strong>工作集</strong>），通过挂起部分低优先级进程回收物理块分给其余进程。</li>
+</ul>
+
+<h2 id="s4">考纲点名置换算法：FIFO、LRU 与改进时钟</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>置换算法</th><th>淘汰规则</th><th>必考特性与硬件支持</th></tr></thead>
+    <tbody>
+      <tr><td><strong>OPT（最佳）</strong></td><td>淘汰<strong>以后永不访问或未来最长时间不再访问</strong>的页</td><td>理论最优、无法实际实现</td></tr>
+      <tr><td><strong>FIFO（先进先出）</strong></td><td>淘汰<strong>最先进入内存（驻留最久）</strong>的页</td><td>实现最简单（队列）；<strong>唯一会出现 Belady 异常</strong>（块数增多缺页反增）</td></tr>
+      <tr><td><strong>LRU（最近最久未使用）</strong></td><td>淘汰<strong>过去最长时间未被访问</strong>的页</td><td>硬件支持：<strong>移位寄存器</strong>（每访问最高位置 1、周期右移，淘汰最小值）或<strong>栈</strong>（访问移至栈顶，淘汰<strong>栈底</strong>）；无 Belady 异常</td></tr>
+      <tr><td><strong>改进型 Clock</strong></td><td>按 <code>(A,M)</code> 四轮扫描：1轮找 <code>(0,0)</code> 不改 A → 2轮找 <code>(0,1)</code> 并置 A=0 → 3轮找 <code>(0,0)</code> → 4轮找 <code>(0,1)</code></td><td>优先淘汰未访问未修改页以减少磁盘写 I/O</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout-tip">
+  <div class="callout-title">机试画 FIFO / LRU 表格零失误口诀</div>
+  <p>访问序列 <code>7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1</code>（经典 20 次访问，3 个物理块，<strong>初始空块装入算缺页</strong>）：</p>
+  <ul>
+    <li><strong>FIFO</strong>：按入队先后顺序轮换（命中不改顺序！），20 次访问共<strong>缺页 15 次</strong>（置换 12 次），缺页率 <code>15/20 = 75%</code>。</li>
+    <li><strong>LRU</strong>：每次缺页往<strong>左边（过去）</strong>倒推，找当前内存 3 页中“最后一次出现位置最靠左”的那一页换出！20 次访问共<strong>缺页 12 次</strong>（置换 9 次），缺页率 <code>12/20 = 60%</code>。</li>
+    <li><strong>OPT</strong>：每次缺页往<strong>右边（未来）</strong>看，找当前内存 3 页中“下一次出现最靠右（或不再出现）”的那一页换出！20 次访问共<strong>缺页 9 次</strong>（置换 6 次），缺页率 <code>9/20 = 45%</code>。</li>
+  </ul>
+  <p>⚠️ 答题务必同时写明<strong>“缺页次数（含初始调入 3 次）= X 次，页面置换次数 = X - 3 次，缺页率 = X / 总访问次数”</strong>，无论老师按哪种口径给分都能拿全分！</p>
+</div>
+
+<h2 id="s5">本章必考综合大题与 MOOC 作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">17 分压轴综合大题</span>
+    <span class="exam-badge fix">原作业草稿把 4KB 错算成 1KB，前三问全错</span>
+    <span class="exam-src">MOOC 第 6 章作业 Q01 原题</span>
+  </div>
+  <div class="exam-q">请求分页系统逻辑地址长 <strong>16 位</strong>，其中 <strong>4 位表示页号</strong>。某进程长 <strong>32KB</strong>，固定分配局部置换分配了 <strong>3 个物理块</strong>。<br>
+  (1) 该进程页表长度是多少？<br>
+  (2) 假设第 0、1、2 页依次存放在物理块 11、20、23 中，逻辑地址 <code>5000</code> 和 <code>36800</code> 对应的物理地址分别是多少？<br>
+  (3) 某时刻要执行指令逻辑地址 <code>12288</code>，页表：页0(块100, P=1, A=1, M=1, ad0)、页1(块200, P=1, A=1, M=0, ad1)、页2(块300, P=1, A=1, M=1, ad2)、页3(W4, P=0, ad3)、页4(W5, P=0, ad4)。采用<strong>改进时钟算法</strong>，写出地址变换全过程。<br>
+  (4) 若逻辑地址中有 6 位表示页号，对缺页率有何影响？</div>
+  <details>
+    <summary>展开核验标准满分解答</summary>
+    <div class="details-body">
+      <p><strong>前置推导</strong>：16 位地址中 4 位页号 ⇒ 低 12 位页内偏移 ⇒ <strong>页面大小 L = 2^12 B = 4KB = 4096B</strong>。</p>
+      <ol>
+        <li><strong>页表长度</strong>：<code>32KB / 4KB = <strong>8</strong></code>（合法页号 <code>0 ~ 7</code>）。</li>
+        <li><strong>逻辑地址转换</strong>：
+          <ul>
+            <li><code>5000</code>：<code>P = ⌊5000/4096⌋ = 1</code>（合法），<code>W = 5000 mod 4096 = 904</code>；页 1 在块 20 ⇒ 物理地址 = <code>20 × 4096 + 904 = <strong>82824</strong></code>。</li>
+            <li><code>36800</code>：<code>P = ⌊36800/4096⌋ = 8 ≥ 8</code>，<strong>触发地址越界中断</strong>，无物理地址！</li>
+          </ul>
+        </li>
+        <li><strong>12288 地址变换（改进时钟）</strong>：<code>P = 12288/4096 = 3</code>，<code>W = 0</code>；第 3 页 <code>P=0</code> 触发缺页中断 → 第 1 轮找 <code>(0,0)</code> 无；第 2 轮找 <code>(0,1)</code> 并将 A 置 0 得页0(0,1)、页1(0,0)、页2(0,1)；第 3 轮命中<strong>页 1(0,0)（块 200）淘汰</strong>！页 1 的 <code>M=0</code> 无需写回外存，直接从 <code>ad3</code> 调入第 3 页进块 200，修改页表，重新执行指令得物理地址 = <code>200 × 4096 + 0 = <strong>819200</strong></code>！</li>
+        <li><strong>页号变 6 位</strong>：页面缩为 <code>1KB</code>，固定 3 块驻留容量从 <code>12KB</code> 骤减为 <code>3KB</code>，工作集装不下，<strong>缺页率显著升高</strong>。</li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch05.html"><span class="cn-dir">← 上一章</span><span class="cn-title">05 存储器管理</span></a><a class="next" href="ch07.html"><span class="cn-dir">下一章 →</span><span class="cn-title">07 输入/输出系统</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

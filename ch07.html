@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07 输入/输出系统 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch07">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link is-active" href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">考纲核心：缓冲区管理（教材 242–243 页！）</a>
+<a class="nav-link toc-link" href="#s2">单缓冲与双缓冲处理时间计算公式</a>
+<a class="nav-link toc-link" href="#s3">循环缓冲与缓冲池管理</a>
+<a class="nav-link toc-link" href="#s4">四种 I/O 控制方式与中断/陷阱精要</a>
+<a class="nav-link toc-link" href="#s5">本章必考计算与简答大题</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">07 输入/输出系统</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 07 · 输入/输出系统 · 考纲精确划重点：缓冲区管理（教材 P242–243）</div>
+  <h1>输入 / 输出系统</h1>
+  <blockquote><strong>一句话抓手：</strong>考纲精确点名了教材页码<strong>「缓冲区管理（242–243）」</strong>！这两页在教材中讲的正是<strong>单缓冲、双缓冲（含时间计算公式！）、循环缓冲与缓冲池</strong>——请务必把下面两个 <code>max()</code> 公式刻进 DNA！</blockquote>
+</div>
+
+<h2 id="s1">缓冲区引入目的与分类（教材 P242–243 核心）</h2>
+<p><strong>引入缓冲区的 4 大目的</strong>：</p>
+<ol>
+  <li><strong>缓和 CPU 与 I/O 设备间速度不匹配的矛盾</strong>；</li>
+  <li><strong>减少对 CPU 的中断频率</strong>，放宽对 CPU 中断响应时间的限制；</li>
+  <li>解决数据粒度不匹配的问题（如字节流设备与块设备之间）；</li>
+  <li><strong>提高 CPU 与 I/O 设备之间的并行性</strong>。</li>
+</ol>
+
+<h2 id="s2">单缓冲与双缓冲每块处理时间公式（⭐ 教材 P242–243 必考计算！）</h2>
+<p>设从磁盘把一块数据输入到缓冲区所需时间为 <strong><code>T</code></strong>，操作系统把该块数据从缓冲区传送到用户工作区所需时间为 <strong><code>M</code></strong>，CPU 对该块数据进行计算处理的时间为 <strong><code>C</code></strong>：</p>
+
+<div class="formula">
+  <div class="fx">【单缓冲】每块平均处理时间 = max(C, T) + M<br>【双缓冲】每块平均处理时间 = max(C + M, T)</div>
+  <div class="fx-note">⚠️ 极易写反！单缓冲是 max(C, T) 在外加 M；双缓冲是 C+M 在括号里面和 T 取 max！</div>
+</div>
+
+<h3>为什么是这两个公式？（30 秒秒懂不死背）</h3>
+<ul>
+  <li><strong>单缓冲（只有 1 个缓冲区，属于临界资源）</strong>：
+    <ul>
+      <li>必须等磁盘读完（<code>T</code>）→ 立刻把缓冲区内容拷到用户工作区（<code>M</code>）；</li>
+      <li>拷完 <code>M</code> 以后，缓冲区空出来了，于是<strong>磁盘读下一块（<code>T</code>）</strong>和 <strong>CPU 处理当前用户区这块（<code>C</code>）可以同时并行</strong>！</li>
+      <li>必须等 <code>T</code> 和 <code>C</code> <strong>两者都做完</strong>（耗时 <code>max(C, T)</code>），才能启动下一次传送 <code>M</code>。所以每块周期 = <strong><code>max(C, T) + M</code></strong>！</li>
+      <li><em>n 块总时间精算</em>：第 1 块须先读再传 <code>T + M</code>，中间 <code>n-1</code> 轮周期每轮 <code>max(C, T) + M</code>（最后一步 CPU 处理第 n 块 <code>C</code>），若题目问“处理一块数据的平均时间”直接答 <code>max(C, T) + M</code>；若问处理 n 块总时间，按顺序画出流水线（一般为 <code>T + (n-1)max(C,T) + n·M + C</code> 或当 <code>T≥C</code> 时 <code>nT + M + C</code>，视是否等最后一块算完而定）。</li>
+    </ul>
+  </li>
+  <li><strong>双缓冲（设置 2 个缓冲区 Buf1、Buf2）</strong>：
+    <ul>
+      <li>当磁盘向 <code>Buf2</code> 写入下一块数据（耗时 <code>T</code>）时，同时把已装满的 <code>Buf1</code> 拷到用户区并交由 CPU 计算（耗时 <code>M + C</code>），两条线完全并行！</li>
+      <li>因此每块数据平均处理时间 = <strong><code>max(C + M, T)</code></strong>！</li>
+      <li><strong>双缓冲另一作用</strong>：两台机器之间采用双缓冲可实现<strong>双向同时数据传输</strong>（单缓冲只能单向半双工）。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="s3">循环缓冲与缓冲池（教材 P243–245）</h2>
+<ul>
+  <li><strong>循环缓冲（多缓冲）</strong>：将多个大小相同的缓冲区链接成循环队列，包含 3 种缓冲区状态（空缓冲区 <code>R</code>、装满输入数据的缓冲区 <code>G</code>、正在使用的现行工作缓冲区 <code>C</code>）和 3 个指针（<code>Nexti</code> 指向下一个可用空缓冲区、<code>Nextg</code> 指向下一个已满数据缓冲区、<code>Current</code> 指向当前工作缓冲区），配合 <code>Getbuf</code> 和 <code>Releasebuf</code> 使用。</li>
+  <li><strong>缓冲池（Buffer Pool）</strong>：把多个缓冲区统一管理，<strong>既可用于输入又可用于输出</strong>（提高利用率）：
+    <ul>
+      <li><strong>3 个队列</strong>：空缓冲队列 <code>emq</code>、输入队列 <code>inq</code>、输出队列 <code>outq</code>；</li>
+      <li><strong>4 种工作缓冲区</strong>：收容输入数据 <code>hin</code>、提取输入数据 <code>sin</code>、收容输出数据 <code>hout</code>、提取输出数据 <code>sout</code>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="s4">四种 I/O 控制方式与中断/陷阱精要（配合课件）</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>I/O 方式</th><th>传输单位</th><th>CPU 干预频率</th><th>核心特点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>程序直接控制</strong></td><td>字 / 字节</td><td>全程轮询忙等</td><td>查状态寄存器 <code>Done</code> 位，CPU 与外设串行</td></tr>
+      <tr><td><strong>中断驱动</strong></td><td>字 / 字节</td><td>每字中断一次</td><td>CPU 与外设并行，但高速设备中断过于频繁</td></tr>
+      <tr><td><strong>DMA 方式</strong></td><td><strong>数据块</strong></td><td><strong>仅块起止干预</strong></td><td>4 寄存器：控制状态 CR、内存地址 MAR(+1)、数据缓冲 DR、字节计数 DC(-1 至 0 发中断)</td></tr>
+      <tr><td><strong>通道方式</strong></td><td><strong>通道程序（多块）</strong></td><td><strong>整段程序完干预</strong></td><td>独立于 CPU 的 I/O 专用处理机，一通道管多台设备</td></tr>
+    </tbody>
+  </table>
+</div>
+<ul>
+  <li><strong>外中断 vs 陷阱（内中断）4 区别</strong>：① 陷阱由现行指令引起，外中断与现行指令无关；② 陷阱为当前进程服务，外中断不是；③ 陷阱可在指令执行中间响应，外中断在指令结束后响应；④ 上下文不同。</li>
+</ul>
+
+<h2 id="s5">本章必考计算与简答大题</h2>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">P242-243 必考计算</span><span class="exam-src">缓冲区管理经典计算大题</span></div>
+  <div class="exam-q">某系统从磁盘向缓冲区输入一块数据需 <code>T = 100μs</code>，从缓冲区传到用户工作区需 <code>M = 50μs</code>，CPU 计算处理该块数据需 <code>C = 50μs</code>。(1) 采用单缓冲时，系统处理每块数据的平均时间是多少？处理 10 块数据的总时间是多少？(2) 采用双缓冲时，每块平均处理时间及 10 块总时间分别是多少？(3) 简述引入缓冲区的主要作用。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p><strong>(1) 单缓冲</strong>：</p>
+      <ul>
+        <li>每块平均处理时间 = <code>max(C, T) + M = max(50, 100) + 50 = <strong>150μs</strong></code>。</li>
+        <li>10 块总时间：由于 <code>T = 100 &gt; C = 50</code>，前 9 块每块推进 <code>150μs</code> 后启动第 10 块读入，第 10 块需 <code>T + M + C = 200μs</code> → 总时间 = <code>9 × 150 + (100 + 50 + 50) = 1350 + 200 = <strong>1550μs</strong></code>（注：即 <code>10 × 150 + C = 1550μs</code>！验证：第 1 块 0~100 读、100~150 传、150~200 算；第 2 块 150~250 读、250~300 传、300~350 算……第 10 块 1350~1450 读、1450~1500 传、1500~1550 算完毕！）。</li>
+      </ul>
+      <p><strong>(2) 双缓冲</strong>：</p>
+      <ul>
+        <li>每块平均处理时间 = <code>max(C + M, T) = max(50 + 50, 100) = <strong>100μs</strong></code>。</li>
+        <li>10 块总时间：第 1 块 0~100 读 Buf1、100~150 传、150~200 算；同时第 2 块 100~200 读 Buf2……第 10 块 900~1000 读完、1000~1050 传完、1050~1100 算完 → 总时间 = <code>10 × 100 + M + C = 1000 + 100 = <strong>1100μs</strong></code>！</li>
+      </ul>
+      <p><strong>(3) 缓冲区作用</strong>：缓和 CPU 与 I/O 速度不匹配、降低中断频率、解决数据粒度不匹配、提高 CPU 与外设并行性。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch06.html"><span class="cn-dir">← 上一章</span><span class="cn-title">06 虚拟存储器</span></a><a class="next" href="ch08.html"><span class="cn-dir">下一章 →</span><span class="cn-title">08 文件系统</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

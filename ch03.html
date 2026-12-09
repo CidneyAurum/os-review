@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>03 处理机调度 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch03">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link is-active" href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">三级调度与调度指标公式</a>
+<a class="nav-link toc-link" href="#s2">六大经典调度算法速览</a>
+<a class="nav-link toc-link" href="#s3">本课程专属口径与易错点</a>
+<a class="nav-link toc-link" href="#s4">本章必考大题与作业纠错精讲</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">03 处理机调度</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 03 · 处理机调度 · 26 道真题 + 3 道必考计算大题</div>
+  <h1>处理机调度</h1>
+  <blockquote><strong>一句话抓手：</strong>全卷最稳送分计算题！只要算准“每道作业何时到达、何时开始、何时完成”，套进<strong>周转时间 / 带权周转时间 / 响应比</strong> 3 个小学公式，必拿满分。</blockquote>
+</div>
+
+<h2 id="s1">三级调度与核心计算公式</h2>
+<ul>
+  <li><strong>高级调度（作业调度 / 长程）</strong>：外存后备队列 → 内存（建进程、分资源；频率<strong>最低</strong>；仅批处理系统有，<strong>分时系统与实时系统无作业调度</strong>；<strong>作业存在唯一标志 = 作业控制块 JCB</strong>；作业调度<strong>不能用时间片轮转法</strong>）。</li>
+  <li><strong>中级调度（内存/交换调度）</strong>：外存挂起 ↔ 内存（静止态 ↔ 活动态，提高内存利用率与吞吐量）。</li>
+  <li><strong>低级调度（进程调度 / 短程）</strong>：就绪队列 → CPU（频率<strong>最高</strong>，毫秒级，算法须简洁）。</li>
+  <li><strong>评价指标区分</strong>：批处理系统看<strong>周转时间、系统吞吐量、处理机利用率</strong>（不看响应时间）；分时系统核心指标是<strong>响应时间</strong>与均衡性；实时系统核心指标是<strong>截止时间</strong>。</li>
+</ul>
+
+<div class="formula">
+  <div class="fx">周转时间 T = 完成时刻 - 到达时刻 &nbsp;|&nbsp; 带权周转时间 W = T / 服务时间 S (≥ 1)<br>响应比 R = (已等待时间 W_wait + 要求服务时间 S) / S = 1 + W_wait / S</div>
+  <div class="fx-note">平均周转时间 = (ΣT_i) / n &nbsp;·&nbsp; 平均带权周转时间 = (ΣW_i) / n</div>
+</div>
+
+<h2 id="s2">经典调度算法全对比</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>调度算法</th><th>本课课件对象</th><th>是否抢占</th><th>核心优点</th><th>主要缺陷 / 饥饿</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>FCFS（先来先服务）</strong></td><td>作业 / 进程</td><td>非抢占</td><td>实现简单、无饥饿、利于长作业</td><td>不利于短作业（护航效应）</td></tr>
+      <tr><td><strong>SJF / SPF（短作业优先）</strong></td><td>作业 / 进程</td><td>默认非抢占</td><td><strong>平均周转时间最短</strong>、吞吐量高</td><td>需预估时间；<strong>长作业饥饿</strong></td></tr>
+      <tr><td><strong>PSA（优先级调度）</strong></td><td>作业 / 进程</td><td>分抢占/非抢占</td><td>照顾紧迫任务（抢占式实时性好）</td><td><strong>低优先级可能饥饿</strong>（老化解决）</td></tr>
+      <tr><td><strong>HRRN（高响应比优先）</strong></td><td><strong>仅作业（本课口径）</strong></td><td>非抢占</td><td>折中 FCFS 与 SJF，<strong>不饥饿</strong></td><td>每次调度均需重算所有响应比</td></tr>
+      <tr><td><strong>RR（时间片轮转）</strong></td><td>仅进程</td><td>抢占（时间片）</td><td>公平、适合分时交互；q→∞ 退化为 FCFS</td><td>q 过小切换开销大；无法响应紧急任务</td></tr>
+      <tr><td><strong>MFQ（多级反馈队列）</strong></td><td>仅进程</td><td>抢占</td><td><strong>无需预估时间</strong>，兼顾短/长/交互作业</td><td>持续来短进程时低级队列长进程<strong>会饥饿</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3>多级反馈队列（MFQ）4 条必背规则</h3>
+<ol class="steps">
+  <li>设置多级队列 <code>Q1, Q2, ..., Qn</code>，<strong>优先级逐级降低，时间片逐级变长</strong>（如 <code>S1 &lt; S2 &lt; S3</code>）。</li>
+  <li>新进程进入内存后一律挂入最高级 <code>Q1</code> 队尾。</li>
+  <li>仅当所有更高优先级队列均为空时，才调度低优先级队列（运行中若更高队列来新进程则抢占）。</li>
+  <li>在<strong>非最低级队列</strong>用完时间片未完成时，<strong>降入下一级队列末尾</strong>；在<strong>最低级队列</strong>未完成时按 RR 轮转回本队末尾。</li>
+</ol>
+
+<h2 id="s3">本课程专属判分口径与易错警示</h2>
+<div class="callout callout-warn">
+  <div class="callout-title">两处必看本课口径（已按平台批改结果核实）</div>
+  <ul>
+    <li><strong>HRRN 调度对象</strong>：雨课堂第 3 章 Q05 问“HRRN 既可用于作业调度也可用于进程调度”，按本课程课件第 36 页总结表判<strong>错误（仅用于作业调度）</strong>！</li>
+    <li><strong>时间片轮转（RR）与 SJF 做题铁律</strong>：非抢占调度每算完一个作业，必须抬头看<strong>当前时钟几点</strong>，只从<strong>已经到达</strong>的作业里挑选！</li>
+  </ul>
+</div>
+
+<h2 id="s4">本章必考大题与作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">压轴计算大题</span>
+    <span class="exam-badge fix">原作业草稿 R_B 与时间片全算错</span>
+    <span class="exam-src">第 3 章作业 Q01 原题（HRRN + RR 综合）</span>
+  </div>
+  <div class="exam-q">4 个作业 A、B、C、D 依次在 8:00、8:20、8:30、8:50 到达，运行时间分别为 60、30、20、20 分钟。系统在 9:00 进行作业调度（一次可调 6 道）。求：(1) 9:00 时各作业响应比；(2) 按 HRRN 调度入内存后的就绪队列；(3) 时间片 q = 10 分钟的 RR 轮转次序及各进程完成时刻；(4) 系统平均带权周转时间。</div>
+  <details>
+    <summary>展开完整核验标准解答（纠正原截图错解）</summary>
+    <div class="details-body">
+      <p><strong>(1) 9:00 时各作业响应比</strong>（<code>R = 1 + 等待/运行</code>）：</p>
+      <ul>
+        <li>A：等 60m → <code>R_A = 1 + 60/60 = 2.0</code></li>
+        <li>B：等 40m → <code>R_B = 1 + 40/30 = 7/3 ≈ 2.33</code>（⚠️原截图误算为 2！）</li>
+        <li>C：等 30m → <code>R_C = 1 + 30/20 = 2.5</code></li>
+        <li>D：等 10m → <code>R_D = 1 + 10/20 = 1.5</code></li>
+      </ul>
+      <p><strong>(2) 9:00 就绪队列顺序（按 R 降序）</strong>：<strong><code>C → B → A → D</code></strong>。</p>
+      <p><strong>(3) RR 轮转过程（q = 10 分钟）</strong>：</p>
+      <ul>
+        <li>第 1 轮：<code>C(9:00-9:10, 剩10)</code> → <code>B(9:10-9:20, 剩20)</code> → <code>A(9:20-9:30, 剩50)</code> → <code>D(9:30-9:40, 剩10)</code></li>
+        <li>第 2 轮：<code>C(9:40-9:50, 完)</code> → <code>B(9:50-10:00, 剩10)</code> → <code>A(10:00-10:10, 剩40)</code> → <code>D(10:10-10:20, 完)</code></li>
+        <li>第 3 轮：<code>B(10:20-10:30, 完)</code> → <code>A(10:30-10:40, 剩30)</code></li>
+        <li>第 4~6 轮：<code>A(10:40-11:10, 完)</code></li>
+        <li><strong>完成时刻</strong>：C = <strong>9:50</strong>，D = <strong>10:20</strong>，B = <strong>10:30</strong>，A = <strong>11:10</strong>。</li>
+      </ul>
+      <p><strong>(4) 平均带权周转时间</strong>：</p>
+      <ul>
+        <li><code>W_A = (11:10 - 8:00)/60 = 190/60 = 19/6 ≈ 3.17</code></li>
+        <li><code>W_B = (10:30 - 8:20)/30 = 130/30 = 13/3 ≈ 4.33</code></li>
+        <li><code>W_C = (9:50 - 8:30)/20 = 80/20 = 4.00</code></li>
+        <li><code>W_D = (10:20 - 8:50)/20 = 90/20 = 4.50</code></li>
+        <li><strong>平均带权周转时间</strong> = <code>(19/6 + 13/3 + 4 + 4.5) / 4 = 16 / 4 = <strong>4.0</strong></code>！</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">计算大题</span><span class="exam-src">第 3 章作业 Q02 原题（FCFS vs SJF）</span></div>
+  <div class="exam-q">4 道作业：A(2:00 到, 40m)、B(2:20 到, 60m)、C(3:00 到, 50m)、D(3:30 到, 10m)，单道批处理系统。分别用 FCFS 和 SJF 写出调度顺序与完成时刻。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p><strong>1. FCFS</strong>：顺序 <code>A → B → C → D</code>；完成时刻：A <code>2:40</code>、B <code>3:40</code>、C <code>4:30</code>、D <code>4:40</code>。</p>
+      <p><strong>2. SJF</strong>：2:00 仅 A 到→跑 A 至 2:40；2:40 仅 B 到→跑 B 至 3:40；3:40 时 C(50m) 与 D(10m) 均已到，选短作业 D 跑至 3:50，最后跑 C 至 4:40。顺序 <code>A → B → D → C</code>；完成时刻：A <code>2:40</code>、B <code>3:40</code>、D <code>3:50</code>、C <code>4:40</code>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">计算大题</span><span class="exam-src">第 3 章 PPT 第 22–23 页原例</span></div>
+  <div class="exam-q">HRRN 作业调度，作业序列：J1(0到, 8)、J2(2到, 4)、J3(3到, 1)、J4(6到, 3)。求 J2 的带权周转时间。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>① 0 时刻仅 J1 到 → 运行 J1 至 8 结束；② 8 时刻响应比：<code>J2=(6+4)/4=2.5</code>，<code>J3=(5+1)/1=6</code>，<code>J4=(2+3)/3≈1.67</code> → 调度 J3 运行至 9 结束；③ 9 时刻：<code>J2=(7+4)/4=2.75</code> &gt; <code>J4=(3+3)/3=2</code> → 调度 J2 运行至 13 结束；④ J2 周转时间 = <code>13 - 2 = 11</code>，带权周转时间 = <code>11 / 4 = <strong>2.75</strong></code>。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch02.html"><span class="cn-dir">← 上一章</span><span class="cn-title">02 进程的描述与控制</span></a><a class="next" href="ch04.html"><span class="cn-dir">下一章 →</span><span class="cn-title">04 进程同步与死锁</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05 存储器管理 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch05">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link is-active" href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">考纲聚焦：动态分区分配与回收</a>
+<a class="nav-link toc-link" href="#s2">考纲聚焦：基本分页与地址变换机构</a>
+<a class="nav-link toc-link" href="#s3">快表 EAT、两级页表与分段补充</a>
+<a class="nav-link toc-link" href="#s4">本章必考大题与 MOOC 作业纠错</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">05 存储器管理</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 05 · 存储器管理 · 考纲点名：动态分区分配、分页存储基本方法、地址变换机构（会地址变换）</div>
+  <h1>存储器管理</h1>
+  <blockquote><strong>一句话抓手：</strong>考纲明确批注了<strong>“会地址变换”</strong>！本章大题必练两手绝活：<strong>① 动态分区 FF/BF/WF 切割（注意阈值 Δ）与 4 种邻接合并</strong>；<strong>② 分页地址变换（整除求页号 P → 先做越界检查 P ≥ M → 块号 × L + 页内偏移 W）</strong>。</blockquote>
+</div>
+
+<h2 id="s1">动态分区分配、回收与算法对比</h2>
+<ul>
+  <li><strong>三种装入与重定位</strong>：绝对装入（编译定死）；可重定位装入/静态重定位（装入时一次改完，<strong>装入后不可移动</strong>）；<strong>动态运行时装入</strong>（指令执行访存时由硬件<strong>重定位寄存器 = 基址 + 逻辑地址</strong>转换，<strong>支持紧凑移动</strong>）。</li>
+  <li><strong>三种链接</strong>：静态链接；装入时动态链接（利于更新共享）；运行时动态链接（推迟到<strong>执行</strong>时链接，省内存）。</li>
+  <li><strong>动态分区分配流程</strong>：查空闲分区表/链找满足 <code>m.size ≥ u.size</code> 的空闲块；若剩余 <code>m.size - u.size ≤ Δ</code>（不可切割阈值，如 4KB），则整块分出不切割；否则从始址划出 <code>u.size</code>，剩余部分修改表项继续留在空闲链。</li>
+  <li><strong>动态分区回收 4 种邻接合并</strong>：① 仅上邻空闲 → 合并到上区（改 1 项大小）；② 仅下邻空闲 → 用回收区始址作新始址，大小相加；③ <strong>上下双邻都空闲 → 三合一，改上区大小并删下区表项</strong>；④ 均不邻 → 新增 1 个表项。</li>
+  <li><strong>动态可重定位分区分配（紧凑）</strong>：单个空闲分区不够但所有空闲总和 ≥ 进程需求时，移动内存中进程把离散小碎片拼接成大分区（需重定位寄存器支持）。</li>
+</ul>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>动态分区算法</th><th>空闲链排序规则</th><th>核心优缺点</th></tr></thead>
+    <tbody>
+      <tr><td><strong>首次适应（FF）</strong></td><td>按<strong>起始地址递增</strong></td><td>优先用低址，<strong>保留高址大分区</strong>；低址碎片多、查头开销大</td></tr>
+      <tr><td><strong>循环首次适应（NF）</strong></td><td>按地址递增，从上次处循环找</td><td>空闲分布均匀、查找快；但<strong>缺乏大空闲分区</strong></td></tr>
+      <tr><td><strong>最佳适应（BF）</strong></td><td>按<strong>分区容量从小到大</strong></td><td>总切最小可用区，<strong>产生大量难以利用的微小外部碎片</strong></td></tr>
+      <tr><td><strong>最坏适应（WF）</strong></td><td>按<strong>分区容量从大到小</strong></td><td>不易留微小碎片；但<strong>迅速消灭大空闲区</strong>，不利于大作业</td></tr>
+      <tr><td><strong>快速适应（QF）</strong></td><td>按常用大小建多条链，不切割</td><td>查找极快、无碎片；归还合并复杂、利用率偏低</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout-note">
+  <div class="callout-title">补充考点：伙伴系统（雨课堂第 5 章高频）</div>
+  <p>属于<strong>连续分配</strong>，分配块大小必为 <code>2^k</code>（满足 <code>2^(k-1) &lt; 请求 ≤ 2^k</code>）；回收时<strong>仅当对应伙伴分区也空闲</strong>才合并。</p>
+</div>
+
+<h2 id="s2">基本分页存储与地址变换机构（必考大题！）</h2>
+<p>分页把物理内存等分为<strong>物理块（页框）</strong>，把进程等分为同样大小的<strong>页面（Page）</strong>，允许离散装入内存，<strong>无外部碎片</strong>（仅最后一页有页内碎片）。分页的逻辑地址空间是<strong>一维</strong>的，页号与页内偏移由硬件自动拆分，对程序员完全透明。</p>
+
+<div class="formula">
+  <div class="fx">页号 P = ⌊逻辑地址 A / 页面大小 L⌋ &nbsp;|&nbsp; 页内位移 W = A mod L<br>越界检查：若 P ≥ 页表长度 M → 产生越界中断！<br>物理地址 = 查页表所得物理块号 b × 页面大小 L + 页内位移 W</div>
+  <div class="fx-note">二进制速算：页面大小 2^k B ⇒ 低 k 位直接是页内偏移 W，高位是页号 P，把页号位替换成块号 b 拼接即可！</div>
+</div>
+
+<h3>基本分页地址变换 4 步流程（简答 + 计算必背）</h3>
+<ol class="steps">
+  <li>由硬件地址结构将逻辑地址 <code>A</code> 拆分为<strong>页号 P</strong> 和<strong>页内位移 W</strong>；</li>
+  <li><strong>越界检查</strong>：从<strong>页表寄存器（PTR，存页表始址和页表长度 M）</strong>取出页表长度，比较 <code>P ≥ M</code>？若是则触发<strong>越界中断</strong>；</li>
+  <li><strong>查找页表（第 1 次访存）</strong>：按 <code>页表始址 + P × 页表项长度</code> 访问内存页表，读出该页对应的<strong>物理块号 b</strong>；</li>
+  <li><strong>拼接访存（第 2 次访存）</strong>：计算物理地址 <code>b × L + W</code>，访问目标物理内存单元取指令或数据。</li>
+</ol>
+
+<h2 id="s3">快表（TLB）EAT、两级页表与分段补充</h2>
+<ul>
+  <li><strong>快表（TLB）</strong>是位于 CPU/MMU 内的专用<strong>高速联想寄存器（不在内存中！）</strong>，基于局部性原理存放最常用页表项。快表命中仅需 <strong>1 次访存</strong>，未命中需 <strong>2 次访存</strong>。
+    <div class="formula">
+      <div class="fx">有效访问时间 EAT = a(λ + t) + (1 - a)(λ + 2t) = λ + (2 - a)t</div>
+      <div class="fx-note">a 为快表命中率，λ 为查快表时间（若题干忽略则 λ=0），t 为内存访问周期</div>
+    </div>
+  </li>
+  <li><strong>两级页表</strong>：32 位系统 4KB 页面划分为 <code>10位外层页号 P1 + 10位外层页内地址 P2 + 12位页内偏移 d</code>，无快表需 <strong>3 次访存</strong>。</li>
+  <li><strong>基本分段（作业原题补充）</strong>：二维逻辑地址 <code>(段号 S, 段内位移 W)</code>，须做<strong>两次越界检查</strong>（① <code>S ≥ 段表长度</code>；② <code>W ≥ 段长</code>），物理地址 = <strong><code>段基址 + W</code></strong>；段页式无快表需 <strong>3 次访存</strong>。</li>
+</ul>
+
+<h2 id="s4">本章必考大题与 MOOC 作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">动态分区大题</span>
+    <span class="exam-badge fix">原作业草稿全算错</span>
+    <span class="exam-src">MOOC 第 5 章作业 Q02 原题</span>
+  </div>
+  <div class="exam-q">动态分区以 <strong>4KB</strong> 为不可切割阈值，初始 5 个空闲分区：区1(100K, 34KB)、区2(20K, 65KB)、区3(200K, 30KB)、区4(500K, 24KB)、区5(300K, 90KB)。现为 <strong>25KB</strong> 进程按<strong>最佳适应算法（BF）</strong>分配，写出分配后的空闲分区链（含始址和大小）。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <ol>
+        <li>初始 BF 链按容量递增排列：<code>区4(500K, 24KB) → 区3(200K, 30KB) → 区1(100K, 34KB) → 区2(20K, 65KB) → 区5(300K, 90KB)</code>。</li>
+        <li>选中第一个 ≥ 25KB 的分区<strong>区 3（始址 200K，长 30KB）</strong>；余量 <code>30 - 25 = 5KB &gt; 4KB</code> 需切割，划出 <code>200K ~ 225K</code>，剩余空闲区为<strong>始址 225K、长度 5KB</strong>。</li>
+        <li><strong>分配后按容量递增重排的空闲链</strong>：<code>(225K, 5KB) → (500K, 24KB) → (100K, 34KB) → (20K, 65KB) → (300K, 90KB)</code>。</li>
+      </ol>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">分页地址变换</span>
+    <span class="exam-badge fix">原作业草稿第(3)问误算为 26696</span>
+    <span class="exam-src">MOOC 第 5 章作业 Q03 原题</span>
+  </div>
+  <div class="exam-q">32 位页式系统，高 20 位页号，低 12 位页内位移。PA 大小 32KB，页表：0→10, 1→20, 2→40, 3→50, 4→60, 5→70, 6→90, 7→100。求：(1) 页面大小；(2) 页表长度；(3) 逻辑地址 10000 对应的物理地址。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p>(1) 页面大小 <code>L = 2^12 B = <strong>4KB（4096B）</strong></code>；(2) 页表长度 <code>= 32KB / 4KB = <strong>8</strong></code>；</p>
+      <p>(3) 逻辑地址 10000：页号 <code>P = ⌊10000 / 4096⌋ = 2</code>（&lt; 8 未越界），页内位移 <code>W = 10000 - 8192 = 1808</code>；查页表页 2 对应物理块 <strong>40</strong> ⇒ 物理地址 = <code>40 × 4096 + 1808 = 163840 + 1808 = <strong>165648</strong></code>。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">分段地址变换</span>
+    <span class="exam-badge fix">原作业草稿二进制全算错</span>
+    <span class="exam-src">MOOC 第 5 章作业 Q04 原题</span>
+  </div>
+  <div class="exam-q">32 位分段系统，高 16 位段号、低 16 位段内位移。段表：段0(长30K, 基址40K)、段1(长20K, 基址80K)、段2(长15K, 基址120K)、段3(长10K, 基址150K)。求逻辑地址 <code>0000,0000,0000,0011,0000,0100,0000,0000</code> 对应的物理地址。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p>① 高 16 位段号 <code>S = 3</code>（&lt; 4 合法）；② 低 16 位段内位移 <code>W = 2^10 = 1024B = 1K</code>；③ 查段 3 段长 10K，因 <code>1K &lt; 10K</code> 未越界，段基址 <code>150K</code>；④ 物理地址 = <code>150K + 1K = <strong>151K = 154624</strong></code>（32 位二进制 <code>0000,0000,0000,0010,0101,1100,0000,0000</code>）。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">紧凑重定位</span><span class="exam-src">MOOC 第 5 章作业 Q01 原题</span></div>
+  <div class="exam-q">进程 PA 装入从 10000 开始的连续内存，执行完逻辑地址 1000 的指令后系统紧凑将 PA 移至从 20000 开始的区域，求逻辑地址 1001 对应的物理地址。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>紧凑后重定位寄存器基址更新为 20000，故物理地址 = <code>20000 + 1001 = <strong>21001</strong></code>。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch04.html"><span class="cn-dir">← 上一章</span><span class="cn-title">04 进程同步与死锁</span></a><a class="next" href="ch06.html"><span class="cn-dir">下一章 →</span><span class="cn-title">06 虚拟存储器</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>09 磁盘存储器管理 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch09">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link is-active" href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">考纲重点：文件的物理结构（连续/链接/索引）</a>
+<a class="nav-link toc-link" href="#s2">考纲重点：多级与混合索引计算公式</a>
+<a class="nav-link toc-link" href="#s3">考纲重点：文件存储空间管理（位示图/成组链接）</a>
+<a class="nav-link toc-link" href="#s4">本章必考计算大题与 MOOC 作业纠错</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">09 磁盘存储器管理</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 09 · 磁盘存储器管理 · 考纲点名：文件的物理结构，文件存储空间的管理</div>
+  <h1>磁盘存储器管理（物理结构与空闲空间）</h1>
+  <blockquote><strong>一句话抓手：</strong>考纲把这章划得特别干净——<strong>不考复杂的磁盘臂调度（SCAN/CSCAN）</strong>，只考最拿分的 <strong>2 大计算模块</strong>：① <strong>文件物理结构（连续/显式链接/混合索引最大长度与访盘数）</strong>；② <strong>外存空闲空间管理（位示图 0/1 公式 + UNIX 成组链接法）</strong>！</blockquote>
+</div>
+
+<h2 id="s1">文件的三种物理结构对比</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>物理结构</th><th>FCB 物理位置信息</th><th>随机访问</th><th>动态扩展</th><th>核心优缺点 / 典型应用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>连续分配</strong></td><td><strong>首块地址 + 文件长度</strong></td><td>极快（1 次访盘）</td><td>极差</td><td>寻道最少（<strong>CD-ROM 只读视频最佳</strong>）；有外存碎片、需预知大小</td></tr>
+      <tr><td><strong>隐式链接</strong></td><td>首块号 + 末块号</td><td><strong>不支持</strong>（须顺链读）</td><td>容易</td><td>无外部碎片；盘块内指针占空间、一断全毁</td></tr>
+      <tr><td><strong>显式链接（FAT）</strong></td><td>首块号 + <strong>内存 FAT 表</strong></td><td>较快（内存顺链）</td><td>容易</td><td>数据块不占指针，FAT 常驻内存且兼管空闲块；但 FAT 占内存</td></tr>
+      <tr><td><strong>索引分配</strong></td><td>索引表块号（UNIX 在 <strong>inode</strong>）</td><td><strong>快</strong></td><td><strong>容易</strong></td><td><strong>既适合随机访问又易于文件扩展</strong>；索引块占额外外存</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="s2">多级索引与 UNIX 混合索引最大文件长度（⭐ 必考公式）</h2>
+<div class="formula">
+  <div class="fx">每个索引块可存盘块号数 k = ⌊磁盘块大小 B / 盘块号大小 d⌋<br>两级索引最大长度 = k² × B<br>UNIX 混合索引（10 直接 + 1 一级 + 1 二级 + 1 三级）：最大长度 = (10 + k + k² + k³) × B</div>
+  <div class="fx-note">给定字节偏移 A 找二级索引位置：逻辑块号 q = ⌊A / B⌋，块内偏移 r = A mod B；一级索引行号 = ⌊q / k⌋，二级索引行号 = q mod k</div>
+</div>
+
+<h2 id="s3">文件存储空间管理（4 大方法）</h2>
+<p>管理外存空闲盘块的 4 大方法：<strong>空闲区表法、空闲链表法（空闲盘块链 / 空闲盘区链）、位示图法、成组链接法</strong>（以及 FAT 表；注意 <strong>inode 不管理空闲盘块</strong>）。</p>
+
+<h3>1. 位示图法（0 = 空闲，1 = 已分配）</h3>
+<div class="formula">
+  <div class="fx">【全从 1 开始编号（学习通测试 q08）】i = ⌊(b-1)/n⌋ + 1，j = ((b-1) mod n) + 1，b = n(i-1) + j<br>【全从 0 开始编号（课件 P38–39）】i = ⌊b/n⌋，j = b mod n，b = n·i + j</div>
+  <div class="fx-note">例（1 起算）：n = 32 位，归还块号 b = 100 → i = ⌊99/32⌋+1 = 4，j = (99 mod 32)+1 = 4（字号 4，位号 4）！大题作答首句务必写明编号起点！</div>
+</div>
+
+<h3>2. UNIX 成组链接法（课件 40–45 页重点！）</h3>
+<ol class="steps">
+  <li><strong>组织方式</strong>：每 <code>N</code> 块（如 10 块或 100 块）为一组，<strong>后一组的盘块总数与全部盘块号记录在前一组第 1 块（组长块）中</strong>；第 1 组信息常驻内存<strong>空闲盘块号栈</strong>（超级块）。</li>
+  <li><strong>分配盘块</strong>：若栈中剩余块数 <code>&gt; 1</code>，直接弹出栈顶分配并计数减 1；若只剩最后 1 块（<strong>组长块</strong>，不可直接盲分），<strong>先将该组长块中存放的下一组信息读入内存栈覆盖</strong>，再将该组长块分给用户！</li>
+  <li><strong>回收盘块</strong>：若内存栈<strong>未满（&lt; N）</strong>，直接压入栈顶并计数加 1；若栈<strong>已满（= N）</strong>，<strong>先将当前栈中 N 个块号及计数写入该新回收块中</strong>（使之成为新组长块），再清空栈并将新回收块号压入栈底（计数置 1）！</li>
+</ol>
+
+<h2 id="s4">本章必考计算大题与 MOOC 作业纠错精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">物理结构计算</span>
+    <span class="exam-badge fix">原作业草稿全错写为 100 块 / 33 块</span>
+    <span class="exam-src">MOOC 第 7 章作业 Q01 原题</span>
+  </div>
+  <div class="exam-q">磁盘块 512B，文件 A 由 128B 定长记录共 100 条（从 0 开始顺序编号）组成。(1) 连续、显式链接、索引（索引项 4B）各需多少磁盘块？(2) 显式链接和索引方式读取编号 32 的记录分别访问多少个磁盘块？</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p><strong>(1) 所需磁盘块数</strong>：每盘块存 <code>512 / 128 = 4</code> 条记录，100 条占数据块 <code>100 / 4 = <strong>25 块</strong></code>（逻辑块 0~24）。</p>
+      <ul>
+        <li><strong>连续组织</strong>：<strong>25 个磁盘块</strong>；</li>
+        <li><strong>显式链接（FAT）</strong>：指针在内存 FAT 表不占数据块空间，文件数据需 <strong>25 个磁盘块</strong>；</li>
+        <li><strong>索引组织</strong>：每索引块存 <code>512 / 4 = 128 ≥ 25</code> 项，仅需 1 个索引块 → 共 <code>25 + 1 = <strong>26 个磁盘块</strong></code>。</li>
+      </ul>
+      <p><strong>(2) 读编号 32 记录的访盘次数</strong>：编号 32 位于逻辑块 <code>⌊32 / 4⌋ = 8</code>（第 9 块）。</p>
+      <ul>
+        <li><strong>显式链接</strong>：FAT 表常驻内存，在内存沿链查得第 8 块物理块号无需访盘，仅读目标数据块 <strong>1 个磁盘块</strong>（对比：若是隐式链接才需顺读 0~8 共 9 块）；</li>
+        <li><strong>索引组织</strong>：先读 1 次索引块 + 再读 1 次目标数据块 = 共访问 <strong>2 个磁盘块</strong>。</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">位示图大题</span><span class="exam-src">MOOC 第 7 章作业 Q02 原题</span></div>
+  <div class="exam-q">盘块 1024B，位示图 3 字 × 16 位（共 48 块，图中仅 4 个分散的 0 位，彼此均不相邻）。(1) 分析分配与回收过程；(2) 连续组织能否创建 3KB 文件？(3) 链接组织能否创建 3KB 文件？</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>(1) <strong>分配</strong>：顺序扫位示图找值为 0 的位 <code>(i,j)</code>，置 1，按 <code>b = 16(i-1)+j</code>（设从 1 起算）算盘块号分配；<strong>回收</strong>：由块号 b 算 <code>i = ⌊(b-1)/16⌋+1</code>、<code>j = ((b-1) mod 16)+1</code>，将对应位清 0。</p>
+      <p>(2) <strong>连续组织：不能</strong>（3KB 需 3 个连续盘块，当前 4 个空闲块彼此不连续）。</p>
+      <p>(3) <strong>链接组织：能</strong>（链接组织允许离散存放，4 个空闲块 ≥ 3 块，链接任意 3 块即可）。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head"><span class="exam-badge">混合索引计算</span><span class="exam-src">学习通单元测试高频母题</span></div>
+  <div class="exam-q">某文件索引节点有 7 个地址项：4 个直接地址、2 个一级间接、1 个二级间接；每个地址项 4B，磁盘索引块与数据块均为 256B，求单个文件最大长度。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p>每索引块地址项数 <code>k = 256 / 4 = 64</code>；最大数据块数 = <code>4 + 2×64 + 1×64² = 4 + 128 + 4096 = 4228 块</code>；最大文件长度 = <code>4228 × 256B = 4228 × 0.25KB = <strong>1057KB</strong></code>。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch08.html"><span class="cn-dir">← 上一章</span><span class="cn-title">08 文件系统</span></a><a class="next" href="bigq.html"><span class="cn-dir">下一章 →</span><span class="cn-title">✎ 机试大题与判断改错专练</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

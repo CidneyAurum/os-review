@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 操作系统引论 · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="ch01">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link is-active" href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#s1">核心概念与三大作用</a>
+<a class="nav-link toc-link" href="#s2">发展历程与四大类型</a>
+<a class="nav-link toc-link" href="#s3">四大基本特征</a>
+<a class="nav-link toc-link" href="#s4">运行环境、引导与系统调用</a>
+<a class="nav-link toc-link" href="#s5">本章必考大题与作业精讲</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分<br>按期末 9 大核心考纲梳理定制</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">01 操作系统引论</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">CHAPTER 01 · 引论 · 20 道真题 + 5 道必考大题</div>
+  <h1>操作系统引论</h1>
+  <blockquote><strong>一句话抓手：</strong>操作系统是管硬件、管进程、管内存、管文件、管外设的大管家；本章大题只盯紧 <strong>3 件事</strong>：多道并发最少时间计算、硬盘多阶段引导 4 步、系统调用 6 步过程。</blockquote>
+</div>
+
+<h2 id="s1">核心概念与三大作用</h2>
+<p><strong>操作系统（OS）</strong>是紧贴在<strong>裸机</strong>（没有任何软件支持的计算机）之上的最底层<strong>系统软件</strong>。计算机软件自底向上层次为：<code>裸机 → 操作系统 → 编译/编辑/装配等系统工具 → 各类应用软件</code>。</p>
+<ul>
+  <li><strong>资源管理者</strong>：统一管理处理机（CPU）、存储器、I/O 设备与文件四大资源（注意：学籍信息、文件版本管理不属于 OS 功能）。</li>
+  <li><strong>用户与计算机硬件间的接口</strong>：提供命令接口、图形界面（GUI）以及<strong>程序接口（系统调用）</strong>。</li>
+  <li><strong>对计算机资源的抽象</strong>：把复杂的裸机硬件封装为易用、可扩展的逻辑虚拟机。</li>
+</ul>
+
+<h2 id="s2">发展历程与四大类型</h2>
+<p>手工阶段存在两大根本矛盾：<strong>人机矛盾</strong>（人工装卸纸带使 CPU 长期空等）和 <strong>CPU 与 I/O 速度不匹配矛盾</strong>（由此催生了脱机 I/O、通道技术与缓冲技术；注意脱机 I/O 在外围控制机控制下完成，脱离主机控制）。</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>系统类型</th><th>核心机制</th><th>主要优点</th><th>主要缺点 / 核心指标</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>单道批处理</strong></td><td>监督程序（Monitor）依次调入 1 道作业</td><td>减少人工干预</td><td>I/O 期间 CPU 空闲，<strong>资源利用率低</strong>、无交互</td></tr>
+      <tr><td><strong>多道批处理</strong></td><td>内存同时驻留多道作业，<strong>宏观并行、微观串行</strong></td><td><strong>资源利用率高、系统吞吐量大</strong></td><td><strong>无交互能力</strong>、平均周转时间长</td></tr>
+      <tr><td><strong>分时系统</strong></td><td>按<strong>时间片 Δt</strong> 轮流分配 CPU 给联机终端</td><td><strong>具备交互性</strong>、多路性、独立性</td><td>追求<strong>快速响应用户</strong>；响应时间 T ≈ n × Δt</td></tr>
+      <tr><td><strong>实时系统</strong></td><td>在严格<strong>截止时间</strong>内完成响应</td><td><strong>对及时性要求更强</strong>、高可靠性</td><td>分<strong>硬实时</strong>（导弹/机床）与<strong>软实时</strong>（订票/股市）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="formula">
+  <div class="fx">分时系统最大时间片：Δt ≤ 响应时间 T / 就绪进程数 n</div>
+  <div class="fx-note">例：100 个就绪进程，保证响应时间不超过 2s（2000ms），则 Δt ≤ 2000 / 100 = 20ms</div>
+</div>
+
+<h2 id="s3">操作系统的四大基本特征</h2>
+<ul>
+  <li><strong>并发（Concurrency）</strong>：两个或多个事件在<strong>同一时间间隔</strong>内发生。单处理机上进程之间微观交替执行即并发；而<strong>并行（Parallelism）</strong>指在<strong>同一时刻</strong>同时发生（多进程并行需多处理机支持；单处理机上仅 <strong>CPU 与设备、CPU 与通道、设备与设备</strong>可并行）。</li>
+  <li><strong>共享（Sharing）</strong>：系统资源供内存中多个并发进程共同使用，分为<strong>互斥共享</strong>（临界资源，如打印机）和<strong>同时访问</strong>（宏观同时、微观交替，如磁盘、文件）。</li>
+  <li><strong>虚拟（Virtual）</strong>：通过<strong>时分复用</strong>（如虚拟处理机）或<strong>空分复用</strong>（如虚拟存储器）把一个物理实体映射为多个逻辑实体。</li>
+  <li><strong>异步（Asynchronism）</strong>：进程以不可预知的速度向前推进、走走停停。</li>
+</ul>
+
+<div class="callout callout-key">
+  <div class="callout-title">核心结论</div>
+  <p><strong>并发和共享是操作系统两个最基本的特征，二者互为存在条件</strong>：没有并发就无所谓共享，没有共享也无法支撑多道程序并发。</p>
+</div>
+
+<h2 id="s4">运行环境、引导顺序与系统调用</h2>
+
+<h3>1. 内核、原语与 CPU 运行模式</h3>
+<ul>
+  <li><strong>内核（Kernel）</strong>：常驻内存、内核态执行；包含支撑功能（<strong>中断处理、时钟管理、原语</strong>）与资源管理功能。</li>
+  <li><strong>原语（Primitive）</strong>：由若干指令组成的原子操作，<strong>常驻内存、系统态执行、执行期间绝对不可被中断</strong>（即使出现紧急/高级别中断也不得暂停原语）。</li>
+  <li><strong>双模式（Mode bit）</strong>：<strong>内核态（管态 / 系统态，Mode bit = 0，x86 Ring 0）</strong>可执行包括<strong>特权指令</strong>（启动外设、开关中断、设时钟、清内存、切模式）在内的一切指令并访问所有内存；<strong>用户态（目态，Mode bit = 1，x86 Ring 3）</strong>只能执行非特权指令并访问用户区。<strong>用户态 → 内核态的唯一途径是中断/异常/陷入</strong>。</li>
+  <li><strong>微内核结构</strong>：微内核运行在系统态，文件/磁盘等服务器运行在用户态；用户进程与服务器间通信<strong>必须经过微内核转发消息</strong>。</li>
+</ul>
+
+<h3>2. 操作系统多阶段引导顺序（必背大题）</h3>
+<ol class="steps">
+  <li><strong>执行 ROM（BIOS）中的引导程序</strong>：通电激活 CPU，建立中断向量表，执行 POST 硬件自检。</li>
+  <li><strong>执行磁盘引导程序</strong>：按 Boot 顺序读硬盘第 1 扇区 <strong>MBR（主引导记录，含磁盘引导程序 + 分区表）</strong>，查找并定位活动分区。</li>
+  <li><strong>执行分区引导程序</strong>：读取活动分区第 1 扇区的 <strong>PBR（分区引导记录 / Bootloader）</strong>。</li>
+  <li><strong>执行 OS 的初始化程序</strong>：将 OS 内核最终加载到 <strong>RAM（内存）</strong> 中并初始化，启动用户界面。</li>
+</ol>
+
+<h3>3. 系统调用的执行过程（6 步背诵模板）</h3>
+<p>系统调用是 OS 提供给应用程序的<strong>唯一编程接口</strong>，由内核态的“服务例程”实现，通过软中断/陷入指令触发（Linux 常用 <code>int 0x80</code>，Windows 常用 <code>int 0x2E</code>）。</p>
+<ol class="steps">
+  <li>将<strong>系统调用号</strong>存入指定寄存器（如 <code>EAX</code>）；</li>
+  <li>将<strong>系统调用参数</strong>存入寄存器（如 <code>EBX</code>）；</li>
+  <li>执行<strong>自陷/陷入指令</strong>（如 <code>int 0x80</code>）；</li>
+  <li>硬件自动将 CPU 切换为<strong>内核态（系统态）</strong>，保存被中断进程的处理机现场；</li>
+  <li>内核根据系统调用号查映射表，执行对应的<strong>内核服务例程</strong>；</li>
+  <li>服务完成后恢复用户态，按调度策略返回原进程或调度新进程执行。</li>
+</ol>
+
+<h2 id="s5">本章必考大题与作业精讲</h2>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">计算大题</span>
+    <span class="exam-badge fix">原作业草稿曾错算为 240ms</span>
+    <span class="exam-src">第 1 章作业 2/3 原题</span>
+  </div>
+  <div class="exam-q">在多道批处理系统中仅有 P1 和 P2 两个作业，P2 比 P1 晚 5ms 到达。P1：计算 50ms，I/O 操作 70ms，计算 20ms；P2：计算 80ms，I/O 操作 40ms，计算 50ms。不考虑调度和切换时间，计算完成两个作业需要的<strong>最少时间</strong>，并描述并发执行过程。</div>
+  <details>
+    <summary>展开核验标准解答与采分点</summary>
+    <div class="details-body">
+      <p><strong>最少总时间为 220ms</strong>（核心铁律：单 CPU 同一时刻只能算 1 个作业，CPU 计算与外设 I/O 可重叠）。</p>
+      <p><strong>并发执行过程</strong>（设 0ms 时 P1 到达，5ms 时 P2 到达）：</p>
+      <ul>
+        <li><code>0 ~ 50ms</code>：P1 占 CPU 计算 50ms（P2 在 5ms 到达后就绪等待）；</li>
+        <li><code>50 ~ 120ms</code>：P1 执行 I/O（70ms）；同时 <code>50 ~ 130ms</code> P2 占 CPU 计算 80ms；</li>
+        <li><code>130 ~ 170ms</code>：P2 执行 I/O（40ms）；同时 <code>130 ~ 150ms</code> P1 占 CPU 完成最后 20ms 计算，P1 结束（<code>150 ~ 170ms</code> CPU 空闲等 P2 的 I/O）；</li>
+        <li><code>170 ~ 220ms</code>：P2 占 CPU 完成最后 50ms 计算，全部完成。</li>
+      </ul>
+      <p>⚠️ 避坑：原截图草稿写“5~55ms P1、P2并发计算”违背单核原理，且若 120ms 时 P1 抢占 P2 会推迟 P2 的 I/O 使总时长增至 240ms，非最少时间。</p>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">计算大题</span>
+    <span class="exam-src">第 1 章 PPT 第 19–20 页原例</span>
+  </div>
+  <div class="exam-q">3 个作业 A、B、C 按 A &gt; B &gt; C 优先次序执行（单 CPU、单 I/O 设备互斥，高优先级可抢占 CPU）：A(算30, I/O40, 算10)、B(算60, I/O30, 算10)、C(算20, I/O40, 算20)。求单道与多道批处理总执行时间。</div>
+  <details>
+    <summary>展开核验标准解答</summary>
+    <div class="details-body">
+      <p><strong>1. 单道批处理</strong>：(30+40+10) + (60+30+10) + (20+40+20) = <strong>260</strong>。</p>
+      <p><strong>2. 多道批处理 = 190</strong>：</p>
+      <ul>
+        <li><code>0~30</code>：A 算 30；</li>
+        <li><code>30~70</code>：A 做 I/O(40)，同时 B 算 40（剩 20）；</li>
+        <li><code>70~80</code>：A 抢占 CPU 算 10 结束；</li>
+        <li><code>80~100</code>：B 算剩余 20；</li>
+        <li><code>100~130</code>：B 做 I/O(30)，同时 <code>100~120</code> C 算 20（<code>120~130</code> C 等 I/O）；</li>
+        <li><code>130~140</code>：B 算 10 结束，同时 <code>130~170</code> C 做 I/O(40)；</li>
+        <li><code>170~190</code>：C 算 20 结束。总时间 <strong>190</strong>。</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<div class="exam">
+  <div class="exam-head">
+    <span class="exam-badge">简答题</span>
+    <span class="exam-src">第 1 章作业 3/3 原题</span>
+  </div>
+  <div class="exam-q">系统采用多阶段引导方式，写出 <code>OS 的初始化程序</code>、<code>分区引导程序</code>、<code>ROM 中的引导程序</code>、<code>磁盘引导程序</code> 的正确执行顺序。</div>
+  <details>
+    <summary>展开标准解答</summary>
+    <div class="details-body">
+      <p><strong>ROM 中的引导程序 → 磁盘引导程序 → 分区引导程序 → OS 的初始化程序</strong>。</p>
+    </div>
+  </details>
+</div>
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="index.html"><span class="cn-dir">← 上一章</span><span class="cn-title">00 课程总览与考纲</span></a><a class="next" href="ch02.html"><span class="cn-dir">下一章 →</span><span class="cn-title">02 进程的描述与控制</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>操作系统 · 期末大题冲刺讲义（纯离线 HTML，双击 index.html 即用）</span>
+      <span>严格对齐期末 9 大核心考纲要点与课程作业精讲</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>
