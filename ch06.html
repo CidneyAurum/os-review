@@ -29,14 +29,17 @@
 
       <div class="side-group">
         <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
         <a class="nav-link " href="bigq.html">
-          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
         </a>
         <a class="nav-link " href="bank.html">
           <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
         </a>
         <a class="nav-link " href="cheatsheet.html">
-          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
         </a>
       </div>
       
@@ -81,6 +84,10 @@
       </div>
 
       <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
         <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="top-link-label">大题专练</span>
@@ -185,6 +192,16 @@
     <li><strong>OPT</strong>：每次缺页往<strong>右边（未来）</strong>看，找当前内存 3 页中“下一次出现最靠右（或不再出现）”的那一页换出！20 次访问共<strong>缺页 9 次</strong>（置换 6 次），缺页率 <code>9/20 = 45%</code>。</li>
   </ul>
   <p>⚠️ 答题务必同时写明<strong>“缺页次数（含初始调入 3 次）= X 次，页面置换次数 = X - 3 次，缺页率 = X / 总访问次数”</strong>，无论老师按哪种口径给分都能拿全分！</p>
+</div>
+
+<div class="callout callout-key">
+  <div class="callout-title">🔥 往年真题问法：选择换出内存页面应考虑哪些因素？（A 卷综合 2-(7)）</div>
+  <ol>
+    <li><strong>最近使用情况 / 未来访问概率（时间局部性）</strong>：优先淘汰最久未用或未来最久才用的页，降低缺页率；</li>
+    <li><strong>修改位 M（是否修改过）</strong>：优先换出未修改页（<code>M=0</code> 直接覆盖无需写盘），显著减少磁盘写 I/O；</li>
+    <li><strong>访问频次与驻留时长</strong>：避免把热点循环页或刚调入页面过早换出导致抖动；</li>
+    <li><strong>锁定状态</strong>：正在执行 DMA/I/O 的缓冲页和内核常驻页<strong>禁止换出</strong>。</li>
+  </ol>
 </div>
 
 <h2 id="s5">本章必考综合大题与 MOOC 作业纠错精讲</h2>

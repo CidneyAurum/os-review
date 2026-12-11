@@ -29,14 +29,17 @@
 
       <div class="side-group">
         <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
         <a class="nav-link is-active" href="bigq.html">
-          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
         </a>
         <a class="nav-link " href="bank.html">
           <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
         </a>
         <a class="nav-link " href="cheatsheet.html">
-          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
         </a>
       </div>
       
@@ -73,6 +76,10 @@
       </div>
 
       <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
         <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="top-link-label">大题专练</span>
@@ -93,13 +100,13 @@
 <div class="ch-head">
   <div class="kicker">MACHINE EXAM WORKSPACE · 判断改错 2×5分 + 综合题 6 道 90分</div>
   <h1>机试大题与判断改错专练</h1>
-  <p>完全仿照期末机试网页答题框打造：包含 <strong>12 道高频判断改错母题</strong> + <strong>16 道覆盖 9 大考纲与 MOOC 作业纠错的综合大题</strong>。你可以在输入框里练习打字作答（自动保存在本地，刷新不丢），再展开核对标准步骤和采分点。</p>
+  <p>完全仿照期末机试网页答题框打造：包含 <strong>14 道判断改错母题（含往年 A 卷原题）</strong> + <strong>16 道覆盖 9 大考纲与 MOOC 作业纠错的综合大题</strong>（完整 100 分往年 A 卷三道系统设计大题请见 <a href="past-exam.html"><strong>★ 往年期末真题</strong></a>）。你可以在输入框里练习打字作答（自动保存在本地），再展开核对标准步骤和采分点。</p>
 </div>
 
 <div class="bank-bar">
   <div class="chip-row">
-    <button class="chip is-active" data-bigq-ch="all">全部大题 <span class="cnt">28</span></button>
-    <button class="chip" data-bigq-ch="jc">判断改错专项 <span class="cnt">12</span></button>
+    <button class="chip is-active" data-bigq-ch="all">全部大题 <span class="cnt">30</span></button>
+    <button class="chip" data-bigq-ch="jc">判断改错专项 <span class="cnt">14</span></button>
     <button class="chip" data-bigq-ch="ch01">01 引论</button>
     <button class="chip" data-bigq-ch="ch02">02 进程</button>
     <button class="chip" data-bigq-ch="ch03">03 调度</button>
@@ -120,10 +127,44 @@
   </div>
 </div>
 
-<article class="qcard bigq-card" data-id="jc01" data-ch="jc" data-fix="1">
+<article class="qcard bigq-card" data-id="jc00a" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
           <span class="qnum">01</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">★ 往年期末 A 卷 · 判断改错 1</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【往年真题·判断改错】设备分配的过程既可以是先分配设备，再分配设备控制器，最后分配通道，也可以是先分配通道，再分配设备控制器，最后分配设备。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>设备分配过程<strong>只能严格按照「先分配设备 → 再分配设备控制器 → 最后分配通道」</strong>的固定顺序进行，不能反向。否则正向与反向交叉申请不可抢占资源会破坏按序分配原则引发<strong>死锁</strong>，且先占稀缺通道等待慢速设备会浪费通道资源。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc00b" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">02</span>
+          <span class="qtype">判断改错 (5分)</span>
+          <span class="qsrc">★ 往年期末 A 卷 · 判断改错 2</span>
+          <span class="exam-badge fix">原草稿曾错/高频易错</span>
+        </div>
+        <button class="master-btn" type="button">标记已掌握</button>
+      </div>
+      <div class="qstem">【往年真题·判断改错】系统调用不需要切换到内核态就可以执行。</div>
+      <textarea class="bigq-editor" placeholder="仿机试输入框：在这里敲下你的判断改错、计算步骤或 PV 伪代码（自动保存在浏览器本地）..."></textarea>
+      <details>
+        <summary>展开核验标准解答与采分点</summary>
+        <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p><p><strong>改正：</strong>系统调用<strong>必须通过陷入/自陷指令（如 int 0x80）将 CPU 从用户态切换到内核态（系统态）</strong>才能执行对应的内核服务例程，因为涉及核心数据结构和特权指令，用户态无权直接执行。</p></div>
+      </details>
+    </article>
+<article class="qcard bigq-card" data-id="jc01" data-ch="jc" data-fix="1">
+      <div class="qhead">
+        <div class="qmeta-left">
+          <span class="qnum">03</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 01</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -140,7 +181,7 @@
 <article class="qcard bigq-card" data-id="jc02" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">02</span>
+          <span class="qnum">04</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 02</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -157,7 +198,7 @@
 <article class="qcard bigq-card" data-id="jc03" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">03</span>
+          <span class="qnum">05</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 03</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -174,7 +215,7 @@
 <article class="qcard bigq-card" data-id="jc04" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">04</span>
+          <span class="qnum">06</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 04</span>
           
@@ -191,7 +232,7 @@
 <article class="qcard bigq-card" data-id="jc05" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">05</span>
+          <span class="qnum">07</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 05</span>
           
@@ -208,7 +249,7 @@
 <article class="qcard bigq-card" data-id="jc06" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">06</span>
+          <span class="qnum">08</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 06</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -225,7 +266,7 @@
 <article class="qcard bigq-card" data-id="jc07" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">07</span>
+          <span class="qnum">09</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 07</span>
           
@@ -242,7 +283,7 @@
 <article class="qcard bigq-card" data-id="jc08" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">08</span>
+          <span class="qnum">10</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 08</span>
           
@@ -259,7 +300,7 @@
 <article class="qcard bigq-card" data-id="jc09" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">09</span>
+          <span class="qnum">11</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 09</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -276,7 +317,7 @@
 <article class="qcard bigq-card" data-id="jc10" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">10</span>
+          <span class="qnum">12</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 10</span>
           
@@ -293,7 +334,7 @@
 <article class="qcard bigq-card" data-id="jc11" data-ch="jc" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">11</span>
+          <span class="qnum">13</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 11</span>
           
@@ -310,7 +351,7 @@
 <article class="qcard bigq-card" data-id="jc12" data-ch="jc" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">12</span>
+          <span class="qnum">14</span>
           <span class="qtype">判断改错 (5分)</span>
           <span class="qsrc">判断改错 · 高频 12</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -327,7 +368,7 @@
 <article class="qcard bigq-card" data-id="bq01" data-ch="ch01" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">13</span>
+          <span class="qnum">15</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 1 章作业 2/3</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -344,7 +385,7 @@
 <article class="qcard bigq-card" data-id="bq02" data-ch="ch01" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">14</span>
+          <span class="qnum">16</span>
           <span class="qtype">综合简答</span>
           <span class="qsrc">第 1 章作业 + PPT 综合</span>
           
@@ -361,7 +402,7 @@
 <article class="qcard bigq-card" data-id="bq03" data-ch="ch02" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">15</span>
+          <span class="qnum">17</span>
           <span class="qtype">综合分析</span>
           <span class="qsrc">第 2 章作业 + PPT 综合</span>
           
@@ -378,7 +419,7 @@
 <article class="qcard bigq-card" data-id="bq04" data-ch="ch03" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">16</span>
+          <span class="qnum">18</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 3 章作业 Q01</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -395,7 +436,7 @@
 <article class="qcard bigq-card" data-id="bq05" data-ch="ch03" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">17</span>
+          <span class="qnum">19</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 3 章作业 Q02</span>
           
@@ -412,7 +453,7 @@
 <article class="qcard bigq-card" data-id="bq06" data-ch="ch04" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">18</span>
+          <span class="qnum">20</span>
           <span class="qtype">PV 伪代码</span>
           <span class="qsrc">MOOC 第 4 章作业 Q01</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -432,7 +473,7 @@ PC() { wait(s2); C(s); }</code></pre><p>⚠️ 原草稿写成了 A、B 并发�
 <article class="qcard bigq-card" data-id="bq07" data-ch="ch04" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">19</span>
+          <span class="qnum">21</span>
           <span class="qtype">PV 伪代码</span>
           <span class="qsrc">经典 PV 同步母题</span>
           
@@ -455,7 +496,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq08" data-ch="ch04" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">20</span>
+          <span class="qnum">22</span>
           <span class="qtype">PV 伪代码</span>
           <span class="qsrc">经典 PV 必背母题</span>
           
@@ -472,7 +513,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq09" data-ch="ch04" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">21</span>
+          <span class="qnum">23</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">死锁判定（MOOC Q03/Q04 + 银行家）</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -489,7 +530,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq10" data-ch="ch05" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">22</span>
+          <span class="qnum">24</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 5 章作业 Q02</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -506,7 +547,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq11" data-ch="ch05" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">23</span>
+          <span class="qnum">25</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 5 章作业 Q03 + Q04</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -523,7 +564,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq12" data-ch="ch06" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">24</span>
+          <span class="qnum">26</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 6 章作业 17 分压轴题</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -540,7 +581,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq13" data-ch="ch06" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">25</span>
+          <span class="qnum">27</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">考纲点名：FIFO vs LRU 置换大题</span>
           
@@ -557,7 +598,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq14" data-ch="ch07" data-fix="0">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">26</span>
+          <span class="qnum">28</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">考纲精确点名：教材 P242-243 缓冲计算</span>
           
@@ -574,7 +615,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq15" data-ch="ch08" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">27</span>
+          <span class="qnum">29</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 7 章作业 Q03 + Q04</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>
@@ -591,7 +632,7 @@ Son()      { while(1){ wait(orange); 取橘子; signal(plate); 吃橘子; } }</c
 <article class="qcard bigq-card" data-id="bq16" data-ch="ch09" data-fix="1">
       <div class="qhead">
         <div class="qmeta-left">
-          <span class="qnum">28</span>
+          <span class="qnum">30</span>
           <span class="qtype">综合计算</span>
           <span class="qsrc">MOOC 第 7 章作业 Q01 + Q02 + 混合索引</span>
           <span class="exam-badge fix">原草稿曾错/高频易错</span>

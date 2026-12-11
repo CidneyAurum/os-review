@@ -29,14 +29,17 @@
 
       <div class="side-group">
         <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
         <a class="nav-link " href="bigq.html">
-          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
         </a>
         <a class="nav-link " href="bank.html">
           <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
         </a>
         <a class="nav-link is-active" href="cheatsheet.html">
-          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
         </a>
       </div>
       
@@ -73,6 +76,10 @@
       </div>
 
       <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
         <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="top-link-label">大题专练</span>
@@ -91,10 +98,11 @@
     <main class="page prose wide">
       
 <div class="ch-head">
-  <div class="kicker">CHEATSHEET · 20 张高密度速查卡 · 支持一键打印 PDF</div>
-  <h1>计算公式、PV 模板与考纲速查</h1>
-  <p>把期末 9 大考纲里所有可能出现在 <strong>判断改错（10 分）</strong> 和 <strong>综合大题（90 分）</strong> 中的公式、伪代码和避坑口径浓缩成 20 张卡片。</p>
+  <div class="kicker">CHEATSHEET · 22 张高密度速查卡 · 支持一键打印 PDF</div>
+  <h1>计算公式、PV 模板与设计大题速查</h1>
+  <p>把期末 9 大考纲与往年 A 卷所有可能出现在 <strong>判断改错（10 分）</strong> 和 <strong>综合大题（90 分）</strong> 中的公式、伪代码、开放设计黄金模板和避坑口径浓缩成 22 张卡片。</p>
   <div class="btn-row" style="margin-top:16px;margin-bottom:8px;">
+    <a class="btn btn-amber" href="past-exam.html">★ 看往年 A 卷全解</a>
     <a class="btn btn-primary" href="bigq.html">去练机试大题</a>
     <button class="btn btn-secondary" onclick="window.print()">打印 / 导出 PDF</button>
   </div>
@@ -306,6 +314,28 @@ UNIX 混合(10,1,1,1) = (10 + k + k² + k³) × B</div>
       <div class="fx-line">1起算：i=⌊(b-1)/n⌋+1, j=((b-1) mod n)+1, b=n(i-1)+j
 0起算：i=⌊b/n⌋, j=b mod n, b=n·i+j</div>
       <ul><li>大题首句先声明起算编号（0 或 1），双保险满分！</li><li>成组链接：分最后1块前先读下组入栈；栈满回收先写栈入新块再清栈压新块。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">21</span>
+        <h3>★ 开放设计大题「黄金四件套」</h3>
+      </div>
+      <div class="fx-line">调度：多级反馈队列 MFQ（兼顾计算型 & I/O型，CPU可抢占不死锁）
+同步：记录型信号量 + 生产者-消费者
+内存：基本分页(快表) → 扩充请求分页 + 位示图 + 共享纯代码
+文件：混合索引(inode) + 成组链接法 + inode多级树形目录</div>
+      <ul><li>往年 A 卷 90 分连环设计题通杀组合，选定后所有后续小问自然顺畅闭环！</li><li>详细逐问模板见「★ 往年期末真题（A 卷）」页面。</li></ul>
+    </article>
+<article class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-dot"></span>
+        <span class="sheet-num">22</span>
+        <h3>★ 真题高频：设备分配顺序 & 换出因素</h3>
+      </div>
+      <div class="fx-line">设备分配唯一顺序：先设备 → 再设备控制器 → 最后通道（绝不能反向！）
+页面换出 4 因素：①时间局部性/最近访问 ②修改位M降写I/O ③频次与防抖动 ④DMA/内核锁定页禁换出</div>
+      <ul><li>设备分配反向会破坏按序分配原则引发死锁并浪费通道。</li><li>系统调用必须通过陷入指令切入内核态才能执行。</li></ul>
     </article>
 </div>
 

@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>往年期末真题（A卷） · 操作系统期末讲义</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/os.css">
+</head>
+<body data-page="past-exam">
+  <div class="reading-bar"><div class="reading-bar-fill" id="reading-fill"></div></div>
+  <div class="ambient-avatar" aria-hidden="true"></div>
+  <div class="scrim" id="scrim"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="主导航">
+    <a class="side-head" href="index.html">
+      <div class="brand-mark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6 8h5M6 12h9" stroke="#f0a468"/></svg></div>
+      <div>
+        <div class="brand-title">操作系统 · 期末讲义</div>
+        <div class="brand-sub">OS FINAL REVIEW</div>
+      </div>
+    </a>
+
+    <nav class="side-nav">
+      <div class="side-group">
+        <div class="side-group-title">考纲九专题（1–9）</div>
+        <a class="nav-link " href="index.html"><span class="nav-num">00</span><span>课程总览与考纲</span></a><a class="nav-link " href="ch01.html"><span class="nav-num">01</span><span>操作系统引论</span></a><a class="nav-link " href="ch02.html"><span class="nav-num">02</span><span>进程的描述与控制</span></a><a class="nav-link " href="ch03.html"><span class="nav-num">03</span><span>处理机调度</span></a><a class="nav-link " href="ch04.html"><span class="nav-num">04</span><span>进程同步与死锁</span></a><a class="nav-link " href="ch05.html"><span class="nav-num">05</span><span>存储器管理</span></a><a class="nav-link " href="ch06.html"><span class="nav-num">06</span><span>虚拟存储器</span></a><a class="nav-link " href="ch07.html"><span class="nav-num">07</span><span>输入/输出系统</span></a><a class="nav-link " href="ch08.html"><span class="nav-num">08</span><span>文件系统</span></a><a class="nav-link " href="ch09.html"><span class="nav-num">09</span><span>磁盘存储器管理</span></a>
+      </div>
+
+      <div class="side-group">
+        <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link is-active" href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
+        <a class="nav-link " href="bigq.html">
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
+        </a>
+        <a class="nav-link " href="bank.html">
+          <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
+        </a>
+        <a class="nav-link " href="cheatsheet.html">
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
+        </a>
+      </div>
+      
+      <div class="side-group">
+        <div class="side-group-title">本章目录</div>
+        <a class="nav-link toc-link" href="#pe-guide">真题风向与满分架构策略</a>
+<a class="nav-link toc-link" href="#pe-part1">一、判断改错题（2×5分 = 10分）</a>
+<a class="nav-link toc-link" href="#pe-q1">二-1、进程管理与调度设计（40分）</a>
+<a class="nav-link toc-link" href="#pe-q2">二-2、内存与虚拟存储设计（35分）</a>
+<a class="nav-link toc-link" href="#pe-q3">二-3、文件系统设计（15分）</a>
+      </div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="mini-progress-row">
+        <span>本页进度</span>
+        <span id="minipct">0%</span>
+      </div>
+      <div class="mini-track"><div class="mini-bar" id="minibar"></div></div>
+      <div class="side-meta">判断改错 2×5分 + 综合题 6 道 90分</div>
+      <a class="author-card" href="https://github.com/CidneyAurum" target="_blank" rel="noopener">
+        <img class="author-avatar" src="assets/avatar-icon.jpg" alt="CidneyAurum">
+        <div class="author-info">
+          <div class="author-name"><span>CidneyAurum</span><span>↗</span></div>
+          <div class="author-sub">GitHub · 个人复习小站</div>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-btn" id="menu-btn" aria-label="打开目录" title="打开目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="crumb">
+          <a href="index.html">操作系统 · 期末讲义</a>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-cur">往年期末真题（A卷全解）</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
+        <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span class="top-link-label">大题专练</span>
+        </a>
+        <a class="top-link" href="bank.html" title="客观真题题库">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>
+          <span class="top-link-label">真题题库</span>
+        </a>
+        <button class="icon-btn" id="print-btn" aria-label="打印或导出 PDF" title="打印或导出 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        </button>
+        <button class="icon-btn" id="theme-btn" aria-label="切换深色模式" title="切换深色模式"></button>
+      </div>
+    </header>
+
+    <main class="page prose">
+      
+<div class="ch-head">
+  <div class="kicker">PAST FINAL EXAM · 2025–2026 学年第一学期《操作系统》A 卷全解（闭卷 · 100 分）</div>
+  <h1>往年期末真题（A 卷）逐问精解</h1>
+  <blockquote><strong>一句话抓手：</strong>这张真题彻底揭示了命题风格——<strong>不仅考计算，更考「给定场景 → 自主设计 OS 方案 → 对比论证 → 举实例推导」的连贯综合题！</strong>只要选对下面这套“黄金设计组合”，后续 17 个连环小问就能一顺到底拿高分。</blockquote>
+</div>
+
+<h2 id="pe-guide">真题命题风向与“黄金选型”策略</h2>
+<div class="callout callout-key">
+  <div class="callout-title">遇到「开放式 OS 设计综合题」的黄金四件套选型（强烈建议背熟！）</div>
+  <p>整张卷子以<strong>「一台同时运行计算密集型进程和 I/O 密集型进程的计算机」</strong>为大前提，三道大题环环相扣。选型决定了后面小问好不好写——以下是最稳、最好论证、最能拿满分的标准选型组合：</p>
+  <ul>
+    <li><strong>处理机调度</strong> → 选 <strong>多级反馈队列（MFQ）</strong>（自动区分计算型与 I/O 型，对比 FCFS/SJF/RR 完胜，CPU 可抢占绝不死锁）；</li>
+    <li><strong>进程同步机制</strong> → 选 <strong>记录型信号量（P/V 原语）</strong> + <strong>生产者-消费者问题</strong>（I/O 进程生产数据放入缓冲池，计算进程消费处理，与题设绝配！）；</li>
+    <li><strong>内存管理方式</strong> → 选 <strong>基本分页存储管理（配快表）</strong>（空闲空间用<strong>位示图</strong>管理，共享用<strong>多页表指向同一只读代码物理块</strong>，虚存改造扩充为<strong>请求分页</strong>，逻辑闭环无懈可击！）；</li>
+    <li><strong>文件系统设计</strong> → 物理结构选 <strong>混合索引（UNIX inode）</strong> + 空闲盘块选 <strong>成组链接法</strong>（或位示图）+ 目录选 <strong>基于索引节点的多级树形目录</strong>。</li>
+  </ul>
+</div>
+
+<div class="bank-meta" style="margin-bottom:18px;">
+  <span id="bigq-meta-text">加载中...</span>
+  <button class="btn btn-secondary" id="bigq-reset" style="padding:5px 12px;font-size:12px;">清空草稿与掌握进度</button>
+</div>
+
+<h2 id="pe-part1">一、判断改错题（每小题 5 分，共 10 分）</h2>
+
+
+<article class="qcard bigq-card" data-id="pe_jc1" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">判断改错 01</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">设备分配的过程既可以是先分配设备，再分配设备控制器，最后分配通道，也可以是先分配通道，再分配设备控制器，最后分配设备。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p>
+    <p><strong>改正与理由</strong>：设备分配过程<strong>只能严格按照「先分配设备 → 再分配设备控制器 → 最后分配通道」</strong>的固定顺序进行，<strong>不能反向</strong>先分配通道再分配设备。</p>
+    <ul>
+      <li><strong>防死锁原因</strong>：设备、控制器、通道均属于不可抢占资源，若允许部分进程正向申请、部分进程反向申请，就会破坏“按序分配资源”原则，极易形成循环等待引发<strong>死锁</strong>；</li>
+      <li><strong>效率原因</strong>：通道是多个控制器共享的稀缺高速资源，先占着通道去等待可能繁忙的慢速外设会严重浪费通道资源、降低系统吞吐量。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_jc2" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">判断改错 02</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">系统调用不需要切换到内核态就可以执行。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>判断：错误（✕）</strong>。</p>
+    <p><strong>改正与理由</strong>：系统调用<strong>必须切换到内核态（系统态）</strong>才能执行。用户程序在用户态下通过执行<strong>陷入/自陷指令</strong>（如 Linux <code>int 0x80</code>、Windows <code>int 0x2E</code>）主动触发软中断，由硬件将 CPU 从用户态切换至内核态并保存现场，再执行对应的内核服务例程；这是因为系统调用涉及访问核心数据结构与执行特权指令，用户态无权直接执行。</p></div>
+  </details>
+</article>
+
+
+<h2 id="pe-q1">二、综合题 1：进程管理与处理机调度设计（40 分）</h2>
+<div class="callout callout-note">
+  <div class="callout-title">共同前提</div>
+  <p>一台计算机要运行<strong>计算密集型进程</strong>和 <strong>I/O 密集型进程</strong>，现在需要为这台计算机设计操作系统，请以此为前提作答下列 3 题。</p>
+</div>
+
+
+<article class="qcard bigq-card" data-id="pe_1_1" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(1)</span>
+      <span class="qtype">10 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请你设计操作系统中的进程管理功能和处理机调度功能：请为这个系统设计调度算法，阐明<strong>设计思想、设计理由</strong>以及<strong>这个设计要达到的目的</strong>。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>【设计方案】采用多级反馈队列调度算法（MFQ，可辅以老化机制防饥饿）</strong>。</p>
+    <ol>
+      <li><strong>设计思想</strong>：
+        <ul>
+          <li>设置多个就绪队列 <code>Q1, Q2, ..., Qn</code>，优先级从高到低逐级递减，各队列时间片长度从短到长逐级递增（如 <code>q1 &lt; q2 &lt; ... &lt; qn</code>，常成倍增加）；</li>
+          <li>新创建进程及 I/O 完成被唤醒的进程进入高优先级队列（如 <code>Q1</code> 队尾）；</li>
+          <li>调度时按优先级从高到低服务，仅当所有更高优先级队列为空时才调度低优先级队列（采用抢占式，高队列来新进程时可抢占低队列）；</li>
+          <li>进程在非最低级队列用完一个时间片未完成时，降入下一级队尾；若在时间片用完前因 I/O 主动阻塞，唤醒后留在原级或回到高优先级队列；最低级队列按时间片轮转（RR）调度。</li>
+        </ul>
+      </li>
+      <li><strong>设计理由</strong>：系统同时运行<strong>计算密集型</strong>（CPU 连续计算时间长、I/O 极少）和 <strong>I/O 密集型</strong>（每次 CPU 突发很短、频繁发起 I/O）两类进程。MFQ <strong>无需预先估计运行时间</strong>，可自动反馈区分两类进程：I/O 密集型进程每次很快因 I/O 让出 CPU，长期留在高优先级队列快速响应并让外设持续忙碌；计算密集型进程自动沉入低优先级队列，获得<strong>更长的时间片</strong>，大幅降低进程上下文切换开销。</li>
+      <li><strong>设计目的</strong>：① 实现系统<strong>平衡性</strong>，同时提高 CPU 利用率和 I/O 设备利用率；② 保障 I/O 密集型及交互型进程的快速响应；③ 减少长计算型进程的切换开销，提升系统整体吞吐量。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_2" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(2)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">与其它算法相比，(1) 的方案能否更好地达到 (1) 中的设计目的？为什么？</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>结论：能更好地达到设计目的。</strong>逐一对比分析如下：</p>
+    <ul>
+      <li><strong>相比 FCFS（先来先服务）</strong>：FCFS 一旦调度计算密集型长进程，会令后续大量 I/O 密集型进程长期等待（护航效应），导致外设闲置、系统严重失衡；</li>
+      <li><strong>相比 SJF / SPF（短进程优先）</strong>：必须事先准确预估进程运行时间（实际难以做到），且容易导致计算密集型长进程长期饥饿；</li>
+      <li><strong>相比纯时间片轮转（RR）</strong>：时间片难两全——设太短则计算密集型进程切换开销过大，设太长则 I/O 密集型进程响应变慢、退化为 FCFS；</li>
+      <li><strong>相比静态优先级</strong>：不能根据进程动态执行行为区分计算型与 I/O 型，低优先级易饥饿。</li>
+    </ul>
+    <p>而 <strong>MFQ</strong> 融合了时间片轮转与动态优先级优势，无需预估时间即可自适应兼顾两类进程，最契合设计目的。</p></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_3" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(3)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请问 (1) 的算法在调度进程时是否会产生死锁？为什么？</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>结论：不会产生死锁。</strong></p>
+    <p><strong>原因分析</strong>：</p>
+    <ol>
+      <li>产生死锁必须同时满足四个必要条件：互斥、请求和保持、<strong>不可抢占（不剥夺）</strong>、循环等待。</li>
+      <li>处理机调度算法分配的是 <strong>CPU（处理机）资源</strong>，而 CPU 在 MFQ 中属于<strong>可抢占资源</strong>（时间片耗尽或更高优先级进程到来时均可强制剥夺 CPU），直接破坏了“不可抢占”条件，也不会出现多进程互持并循环等待 CPU 的情况，因此绝不会产生死锁。</li>
+      <li><em>补充区分（加分点）</em>：若持续有大量高优先级 I/O 密集型进程到达，可能导致低优先级队列中的计算密集型进程长期得不到 CPU，这属于<strong>饥饿（Starvation）</strong>而非死锁（可通过“老化”定期提高久等进程优先级避免）。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_4" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(4)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请在题设条件下举一个多进程处于死锁的例子，可根据需要增加假设条件。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>构造示例（竞争不可抢占 I/O 设备导致死锁）</strong>：</p>
+    <ul>
+      <li><strong>假设条件</strong>：系统配置有 1 台打印机（<code>R1</code>）和 1 台扫描仪/磁带机（<code>R2</code>），两者均为<strong>互斥、不可抢占</strong>的独占 I/O 设备；系统中有两个 I/O 密集型进程 <code>P1</code> 和 <code>P2</code>，均需同时占用 <code>R1</code> 和 <code>R2</code> 才能完成任务。</li>
+      <li><strong>推进与死锁过程</strong>：
+        <ol>
+          <li><code>P1</code> 先运行，申请并成功占用 <code>R1</code>；</li>
+          <li>因进程切换 <code>P2</code> 获得 CPU，申请并成功占用 <code>R2</code>；</li>
+          <li><code>P1</code> 保持 <code>R1</code> 不放并请求 <code>R2</code>，因 <code>R2</code> 被 <code>P2</code> 占有而阻塞；</li>
+          <li><code>P2</code> 保持 <code>R2</code> 不放并请求 <code>R1</code>，因 <code>R1</code> 被 <code>P1</code> 占有而阻塞。</li>
+        </ol>
+      </li>
+      <li><strong>判定</strong>：此时 <code>P1</code> 与 <code>P2</code> 互相等待对方释放不可抢占资源，同时满足互斥、请求和保持、不可抢占、循环等待四个必要条件（资源分配图形成闭环不可简化），系统发生死锁。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_5" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(5)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请根据 (1) 的设计结果，选择一个计算密集型进程或者 I/O 密集型进程，分析它的状态转换关系并给出转换条件（可根据需要增加假设条件）。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>以一个 I/O 密集型进程 <code>P</code> 为例</strong>（假设系统采用五态模型 + MFQ 调度）：</p>
+    <ol>
+      <li><strong>创建态 → 就绪态</strong>：系统为 <code>P</code> 申请空白 PCB、分配内存等必要资源并初始化完毕后，插入最高优先级队列 <code>Q1</code> 队尾；</li>
+      <li><strong>就绪态 → 执行态</strong>：进程调度程序选中 <code>Q1</code> 队首的 <code>P</code>，为其分派 CPU 开始运行；</li>
+      <li><strong>执行态 → 阻塞态</strong>：<code>P</code> 在时间片用完前主动发起 I/O 请求（调用阻塞原语），让出 CPU 挂入相应 I/O 设备的阻塞队列；</li>
+      <li><strong>阻塞态 → 就绪态</strong>：所请求的 I/O 操作完成产生外设中断，中断处理程序唤醒 <code>P</code>，将其重新插回高优先级队列 <code>Q1</code>；</li>
+      <li><strong>执行态 → 就绪态</strong>：若某次计算超过当前时间片长度（时间片用完降入下一级队列），或被更高优先级新进程抢占 CPU；</li>
+      <li><strong>执行态 → 终止态</strong>：<code>P</code> 完成全部任务（或发生异常出错），调用终止原语释放资源并待回收 PCB。</li>
+    </ol>
+    <p><em>（若选计算密集型进程，重点强调：多次经历「执行态 → 就绪态」的时间片耗尽与逐级降队列，几乎不走阻塞态，直到在低级队列运行完毕进入终止态。）</em></p></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_6" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(6)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">系统中的进程之间因资源竞争或协作不可避免地会有同步需求，请给出一种可以用来实现进程间同步的机制，并详细阐述这种机制的原理。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>选用机制：记录型信号量机制（Semaphore + wait/signal 原子原语）</strong>。</p>
+    <ol>
+      <li><strong>数据结构</strong>：每个信号量 <code>S</code> 由整型变量 <code>S.value</code>（表资源数/等待数）与进程等待队列指针 <code>S.L</code> 构成。当 <code>S.value ≥ 0</code> 时表示当前可用资源数；当 <code>S.value &lt; 0</code> 时，<code>|S.value|</code> 表示因申请该资源受阻而在队列 <code>S.L</code> 中等待的进程数。</li>
+      <li><strong><code>wait(S)</code>（P 原语，申请资源，原子不可中断）</strong>：执行 <code>S.value--</code>；若 <code>S.value &lt; 0</code>，说明无可用资源，调用阻塞原语 <code>block(S.L)</code> 将当前进程阻塞并挂入等待队列 <code>S.L</code>，释放 CPU 转调度（满足<strong>让权等待</strong>）。</li>
+      <li><strong><code>signal(S)</code>（V 原语，释放资源，原子不可中断）</strong>：执行 <code>S.value++</code>；若 <code>S.value ≤ 0</code>，说明等待队列非空，调用唤醒原语 <code>wakeup(S.L)</code> 唤醒队首进程进入就绪态。</li>
+      <li><strong>应用原理</strong>：实现<strong>互斥</strong>时设 <code>mutex = 1</code>，进出临界区分别 <code>wait/signal(mutex)</code>；实现<strong>同步</strong>时设同步信号量初值为 <code>0</code>（或空缓冲区数 <code>n</code>），前驱完成后 <code>signal</code>、后继执行前 <code>wait</code>。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_1_7" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 1-(7)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请给出一个同步/互斥问题，利用 (6)（原卷印为 (5)）中的机制解决这个问题，并写出伪代码。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>典型问题（紧扣题设）</strong>：I/O 密集型进程（生产者）从外设读取数据放入含 <code>n</code> 个单元的共享缓冲池，计算密集型进程（消费者）从缓冲池取出数据进行处理（经典<strong>生产者-消费者问题</strong>，既包含缓冲池互斥，又包含空/满缓冲同步）。</p>
+<pre><code>semaphore mutex = 1;  // 互斥访问缓冲池
+semaphore empty = n;  // 空缓冲区数量，初值 n
+semaphore full  = 0;  // 满缓冲区数量，初值 0
+int in = 0, out = 0;
+
+void Producer_IO() {
+    while (true) {
+        从外设读入数据 nextp;
+        wait(empty);        // 先 P 同步，避免死锁
+        wait(mutex);        // 后 P 互斥进入临界区
+        buffer[in] = nextp;
+        in = (in + 1) % n;
+        signal(mutex);
+        signal(full);       // 通知消费者有满缓冲区
+    }
+}
+
+void Consumer_CPU() {
+    while (true) {
+        wait(full);         // 先 P 同步
+        wait(mutex);        // 后 P 互斥
+        nextc = buffer[out];
+        out = (out + 1) % n;
+        signal(mutex);
+        signal(empty);      // 通知生产者有空缓冲区
+        计算处理数据 nextc;
+    }
+}</code></pre></div>
+  </details>
+</article>
+
+
+<h2 id="pe-q2">二、综合题 2：内存管理与虚拟存储器设计（35 分）</h2>
+
+
+<article class="qcard bigq-card" data-id="pe_2_1" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(1)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请你为这个系统设计内存管理功能：请为这个系统设计合理的内存管理方式，阐述你的<strong>设计方案、设计理由</strong>以及<strong>这个设计要达到的目的</strong>。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>【设计方案】采用基本分页存储管理方式（配合快表 TLB）</strong>。</p>
+    <ul>
+      <li><strong>设计方案</strong>：将物理内存划分为等长固定大小的<strong>物理块（页框，如 4KB）</strong>，将每个进程的逻辑地址空间划分为同等大小的<strong>页面</strong>；允许进程各页离散装入不相邻的物理块中，为每个进程建立一张<strong>页表</strong>记录页号到物理块号的映射，并引入高速联想寄存器<strong>快表（TLB）</strong>缓存常用页表项以加速地址变换。</li>
+      <li><strong>设计理由</strong>：系统需同时支持大量计算密集型和 I/O 密集型进程并发驻留内存，连续分配极易产生外部碎片并需耗时紧凑；分页离散分配可充分利用零散内存块，实现简单且地址变换高效。</li>
+      <li><strong>达到的目的</strong>：彻底消除<strong>外部碎片</strong>，显著提高内存空间利用率与多道程序并发度，同时借助快表保证较高的访存效率。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_2" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(2)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">与其它内存管理方式相比，(1) 中方案能否更好地达到 (1) 中的目的？为什么？</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>结论：能更好地达到目的。</strong>对比分析如下：</p>
+    <ul>
+      <li><strong>相比单一连续分配 / 固定分区分配</strong>：单一连续仅支持单道；固定分区虽支持多道但存在严重的<strong>内部碎片</strong>且限制大进程装入；</li>
+      <li><strong>相比动态分区 / 可重定位分区分配</strong>：动态分区会频繁产生难以利用的<strong>外部碎片</strong>；紧凑拼接虽然可消除碎片，但搬移内存数据开销极大，影响多道系统性能；</li>
+      <li><strong>相比基本分段存储管理</strong>：每段仍要求连续物理空间，依然存在外部碎片问题。</li>
+    </ul>
+    <p>而<strong>分页存储管理</strong>彻底消除外部碎片，仅进程最后一页有平均半页的极小页内碎片，无需紧凑，内存利用率与并发支撑能力显著优于连续分配与纯分段方式。</p></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_3" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(3)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请举例说明这个方案的地址变换，可根据需要进行假设。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>假设条件</strong>：系统页面大小 <code>L = 4KB（4096B）</code>，某进程长度 32KB（页表长度 <code>M = 8</code>，合法页号 <code>0 ~ 7</code>），当前页表部分内容为：页 0→块 10、页 1→块 20、<strong>页 2→块 40</strong>。现访问逻辑地址 <code>A = 10000</code>。</p>
+    <ol>
+      <li><strong>拆分逻辑地址</strong>：页号 <code>P = ⌊10000 / 4096⌋ = 2</code>，页内位移 <code>W = 10000 mod 4096 = 1808</code>；</li>
+      <li><strong>越界检查</strong>：从页表寄存器读页表长度 <code>M = 8</code>，因 <code>P = 2 &lt; 8</code>，地址合法未越界；</li>
+      <li><strong>查页表（或先查快表 TLB）</strong>：根据 <code>页表始址 + 2 × 页表项长度</code> 查得页 2 对应物理块号 <code>b = 40</code>（若快表命中则省去本次访存）；</li>
+      <li><strong>计算物理地址并访存</strong>：物理地址 = <code>b × L + W = 40 × 4096 + 1808 = 163840 + 1808 = <strong>165648</strong></code>，据此访问物理内存单元完成读写。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_4" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(4)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">根据 (1) 的方案，空闲的内存空间应该怎样管理，请具体阐述。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>采用位示图法管理空闲物理块</strong>（也可用空闲物理块链表，分页等长物理块最适合位示图）：</p>
+    <ul>
+      <li><strong>数据结构</strong>：在内存中建立一张二进制位示图，每位对应一个物理块（<code>0</code> 表示空闲，<code>1</code> 表示已分配），每字 <code>n</code> 位（如 32 位），行号 <code>i</code>、列号 <code>j</code>、块号 <code>b</code> 均从 0 开始编号（<code>b = n·i + j</code>；若从 1 起算则 <code>b = n(i-1)+j</code>）。</li>
+      <li><strong>分配过程</strong>：进程需要 <code>k</code> 个物理块时，顺序扫描位示图找到 <code>k</code> 个值为 <code>0</code> 的位，将其全部置为 <code>1</code>，按公式换算出物理块号并填入进程页表。</li>
+      <li><strong>回收过程</strong>：进程终止释放物理块号 <code>b</code> 时，按 <code>i = ⌊b/n⌋</code>、<code>j = b mod n</code> 定位位示图对应位，将其重新清 <code>0</code> 归还系统。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_5" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(5)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请问 (1) 中的设计方案能否实现代码共享？如果不能实现进程代码共享，请分析原因；如果能实现，请阐述实现方式。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>结论：能实现代码共享（共享纯代码 / 可重入代码）。</strong></p>
+    <ul>
+      <li><strong>实现方式</strong>：将可被多进程共享的只读可重入代码（纯代码，执行期间自身不被修改）装入若干物理块中；在各个共享该代码的进程各自的页表中，将对应逻辑页表项的<strong>物理块号字段全部指向相同的物理块号</strong>，同时在页表项中设置<strong>只读存取保护位</strong>防止进程篡改共享代码，而各进程私有数据分别映射到各自独立的物理块中。</li>
+      <li><em>补充亮点</em>：由于分页按物理定长切分、不按逻辑模块边界划分，跨页共享与保护控制不如分段灵活；若需更方便地按完整逻辑模块共享，可升级为<strong>段页式</strong>（让多进程段表指向同一共享代码段的页表）。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_6" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(6)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请问 (1) 中的方案能否支持实现虚拟存储器？如果支持，请阐述具体的实现方式；如果不支持，请对 (1) 中的方案做适当的修改使得在它基础上能够实现虚拟存储器，并阐述修改后虚拟存储器的实现方案。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>结论：基本分页本身不支持虚拟存储器</strong>（因为基本分页要求进程全部页面一次性装入内存并常驻至结束）；<strong>需将其扩充改造为「请求分页存储管理方式」即可支持虚拟存储器</strong>。</p>
+    <ol>
+      <li><strong>硬件改造（3 项）</strong>：
+        <ul>
+          <li><strong>扩充页表机制</strong>：在原页表项（页号、物理块号）基础上增加 4 个字段——<strong>状态位 P</strong>（标识该页是否在内存）、<strong>访问字段 A</strong>（记录访问次数或时长）、<strong>修改位 M</strong>（标识调入后是否修改过）、<strong>外存地址</strong>（磁盘物理块号）；</li>
+          <li><strong>增加缺页中断机构</strong>：访问状态位 <code>P=0</code> 的页面时在指令执行期间立即触发缺页中断；</li>
+          <li><strong>扩充地址变换机构</strong>：查页表时检查状态位，命中则更新访问/修改位并计算物理地址，缺页则转入缺页中断处理。</li>
+        </ul>
+      </li>
+      <li><strong>软件扩充（2 项）</strong>：
+        <ul>
+          <li><strong>请求调页机制</strong>：仅将当前需执行的少量页面调入内存即可运行，运行中发生缺页中断时由 OS 依据外存地址将所缺页从磁盘调入空闲物理块并更新页表，返回重新执行被中断指令；</li>
+          <li><strong>页面置换机制</strong>：若内存无空闲物理块，由置换算法（如 LRU、改进型 Clock）选中一页淘汰（若修改位 <code>M=1</code> 须先写回外存，<code>M=0</code> 直接覆盖），再调入新页。</li>
+        </ul>
+      </li>
+    </ol></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_2_7" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 2-(7)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">虚拟存储器的核心是内外存信息置换，你认为应该根据哪些因素选择换出内存的信息，并阐明理由。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p>选择换出内存页面时，核心目标是<strong>降低缺页率、避免抖动并减少磁盘 I/O 开销</strong>，应综合考量以下 4 个核心因素：</p>
+    <ol>
+      <li><strong>页面的最近访问情况 / 未来被访问概率（时间局部性）</strong>：依据局部性原理，过去长时间未被访问的页面（如 LRU）或未来最久才用的页面（OPT）短期内再次被访问概率最低，优先淘汰可<strong>最大限度降低缺页率</strong>；</li>
+      <li><strong>页面是否被修改过（修改位 M）</strong>：未修改页面（<code>M=0</code>）与外存副本一致，换出时可直接覆盖而无需写盘；已修改页面（<code>M=1</code>）必须先写回外存。在访问情况相近时优先换出未修改页（如改进型 Clock）可<strong>大幅减少磁盘写 I/O 次数</strong>；</li>
+      <li><strong>页面的访问频率与驻留时长</strong>：结合访问频次（LFU）和驻留时间（FIFO），避免将当前热点循环页或刚调入尚未充分使用的页面过早换出引发<strong>抖动</strong>；</li>
+      <li><strong>页面的特殊锁定状态</strong>：正在执行 I/O（如 DMA 传输）的缓冲页面以及操作系统核心常驻页面<strong>禁止换出</strong>，以免导致 I/O 数据错乱或系统崩溃。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+<h2 id="pe-q3">二、综合题 3：文件系统设计（15 分）</h2>
+
+
+<article class="qcard bigq-card" data-id="pe_3_1" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 3-(1)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">请为该系统设计文件系统：请为文件设计合理的物理结构，并阐明<strong>设计方案、设计理由和要达到的目的</strong>。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>【设计方案】采用混合索引物理结构（如 UNIX/Linux 13 项混合索引节点 inode）</strong>。</p>
+    <ul>
+      <li><strong>设计方案</strong>：在每个文件的索引节点中配置多级混合地址项——例如 10 个<strong>直接地址项</strong>（直接存数据盘块号）、1 个<strong>一级间接索引项</strong>、1 个<strong>二级间接索引项</strong>和 1 个<strong>三级间接索引项</strong>。</li>
+      <li><strong>设计理由</strong>：系统中既有大量小文件，又有计算/I/O 密集型任务产生的超大文件。小文件通过直接地址项可直接定位数据块，零额外索引访盘；大文件逐级启用一/二/三级间接索引动态扩展，既避免连续分配的外部碎片与难以动态增长问题，又克服链式分配不支持随机存取的缺点。</li>
+      <li><strong>达到的目的</strong>：消除外存碎片，支持文件动态增删扩展，同时兼顾<strong>小文件极速存取、大文件高效随机存取与超大单文件容量</strong>。</li>
+    </ul></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_3_2" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 3-(2)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">文件要在磁盘进行持久存储，磁盘存储空间以盘块为单位进行管理。请以 (1) 的设计结果为前提，同时兼顾快速分配和回收磁盘块，设计一种空闲盘块组织方式，并阐述依据这种方式分配和回收盘块的过程。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>【设计方案】采用 UNIX 成组链接法</strong>（契合索引离散盘块分配，且绝大多数分配回收均为纯内存栈操作，速度极快）。</p>
+    <ul>
+      <li><strong>组织方式</strong>：将外存空闲盘块每 <code>N</code> 块（如 100 块）分为一组，<strong>后一组的盘块总数与所有盘块号记录在前一组第 1 块（组长块）中</strong>；第 1 组信息常驻内存<strong>空闲盘块号栈</strong>（超级块），最后一组以 <code>0</code> 标识结束。</li>
+      <li><strong>分配盘块过程</strong>：
+        <ol>
+          <li>检查内存空闲盘块号栈计数：若栈中空闲块数 <code>&gt; 1</code>，直接弹出栈顶盘块号分给文件，栈指针减 1（纯内存操作，极快）；</li>
+          <li>若栈中只剩最后 1 块（<strong>组长块</strong>，保存着下一组引导信息），<strong>先将该组长块在磁盘中的内容（下一组的盘块总数和全部盘块号）读入内存空闲盘块号栈覆盖原栈</strong>，然后再将该组长块分配给文件。</li>
+        </ol>
+      </li>
+      <li><strong>回收盘块过程</strong>：
+        <ol>
+          <li>检查内存栈是否已满：若<strong>未满（&lt; N）</strong>，直接将回收盘块号压入栈顶，计数加 1（纯内存操作，极快）；</li>
+          <li>若内存栈<strong>已满（= N）</strong>，<strong>先将当前内存栈中的 <code>N</code> 个盘块号及计数写入这个新回收的盘块中</strong>（使之成为新组长块），随后清空内存栈并将该新回收盘块号压入栈底，计数置为 <code>1</code>。</li>
+        </ol>
+      </li>
+    </ul>
+    <p><em>（备选提示：若改答<strong>位示图法</strong>，阐述 0/1 位图表示及公式换算同样合理，但成组链接法在兼顾海量磁盘快速成批分配回收方面最契合 UNIX 混合索引体系。）</em></p></div>
+  </details>
+</article>
+
+
+
+<article class="qcard bigq-card" data-id="pe_3_3" data-ch="past" data-fix="0">
+  <div class="qhead">
+    <div class="qmeta-left">
+      <span class="qnum">综合 3-(3)</span>
+      <span class="qtype">5 分</span>
+      <span class="exam-badge">往年期末 A 卷原题</span>
+    </div>
+    <button class="master-btn" type="button">标记已掌握</button>
+  </div>
+  <div class="qstem">文件目录对提高文件查找速度至关重要，请为这个文件系统设计目录及其组织方式，并详细阐述。</div>
+  <textarea class="bigq-editor" placeholder="在这里模拟机试敲下你的作答要点（自动保存在浏览器本地）..."></textarea>
+  <details>
+    <summary>展开满分参考解答与采分逻辑</summary>
+    <div class="details-body"><p><strong>【设计方案】采用基于索引节点（inode）的多级树形目录结构（并配合当前工作目录机制）</strong>。</p>
+    <ol>
+      <li><strong>目录项结构设计（基于索引节点）</strong>：将文件名与文件描述信息分离——每个目录项仅包含<strong>「文件名 + 索引节点编号（inode 号）」</strong>，其余文件属性与物理块混合索引地址全部集中存放在磁盘索引节点中。由此使单个目录项体积大幅缩小（如从 64B 减至 10~16B），每个磁盘块可装入更多目录项，从而显著减少目录占用的磁盘块数，<strong>大幅降低按名查找目录时的平均启动磁盘次数</strong>（匹配文件名后再读 1 次磁盘 inode 即可）。</li>
+      <li><strong>目录组织方式（多级树形目录）</strong>：以根目录为起点建立树形层次结构，内部结点为目录文件、叶结点为数据文件；彻底解决不同目录下的<strong>文件重名</strong>问题，层次清晰、便于文件分类、共享（硬/软链接）与访问控制保护。</li>
+      <li><strong>检索加速机制（当前工作目录 + 打开文件表）</strong>：为每个用户/进程维护<strong>当前工作目录</strong>，支持从当前目录出发按<strong>相对路径</strong>检索，省去每次从根目录逐级解析各级目录的访盘开销；同时通过 <code>open</code> 系统调用将已打开文件的索引节点缓存在内存打开文件表中，后续 <code>read/write</code> 通过文件描述符直接定位，进一步提升文件访问速度。</li>
+    </ol></div>
+  </details>
+</article>
+
+
+      <nav class="chapter-nav" aria-label="章节跳转"><a class="prev" href="ch09.html"><span class="cn-dir">← 上一章</span><span class="cn-title">09 磁盘存储器管理</span></a><a class="next" href="bigq.html"><span class="cn-dir">下一章 →</span><span class="cn-title">✎ 大题与判断改错专练</span></a></nav>
+    </main>
+
+    <footer class="site-footer">
+      <span>Compiled by <a href="https://github.com/CidneyAurum" target="_blank" rel="noopener">CidneyAurum</a> · 操作系统期末讲义</span>
+      <span>按期末 9 大核心考纲与课程作业精讲整理</span>
+    </footer>
+  </div>
+
+  <button class="back-top" id="back-top" aria-label="回到顶部" title="回到顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  
+  <script src="assets/os.js"></script>
+</body>
+</html>

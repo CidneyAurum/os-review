@@ -29,14 +29,17 @@
 
       <div class="side-group">
         <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
         <a class="nav-link " href="bigq.html">
-          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
         </a>
         <a class="nav-link " href="bank.html">
           <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
         </a>
         <a class="nav-link " href="cheatsheet.html">
-          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
         </a>
       </div>
       
@@ -80,6 +83,10 @@
       </div>
 
       <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
         <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="top-link-label">大题专练</span>
@@ -157,6 +164,14 @@
   <li><strong>两级页表</strong>：32 位系统 4KB 页面划分为 <code>10位外层页号 P1 + 10位外层页内地址 P2 + 12位页内偏移 d</code>，无快表需 <strong>3 次访存</strong>。</li>
   <li><strong>基本分段（作业原题补充）</strong>：二维逻辑地址 <code>(段号 S, 段内位移 W)</code>，须做<strong>两次越界检查</strong>（① <code>S ≥ 段表长度</code>；② <code>W ≥ 段长</code>），物理地址 = <strong><code>段基址 + W</code></strong>；段页式无快表需 <strong>3 次访存</strong>。</li>
 </ul>
+
+<div class="callout callout-key">
+  <div class="callout-title">🔥 往年真题高频设计问法（对应 A 卷综合 2-(4) &amp; 2-(5)）</div>
+  <ul>
+    <li><strong>分页空闲内存如何管理？</strong>采用<strong>位示图法</strong>（每位对应一个等长物理块，0 空闲 1 已分配；分配时找 k 个 0 置 1 并换算块号填页表，回收时定位清 0）。</li>
+    <li><strong>分页能否实现代码共享？</strong><strong>能</strong>！对只读可重入代码（纯代码），让多个共享进程的页表项<strong>指向相同的物理块号</strong>并设只读保护位，私有数据各自独立映射即可（按模块灵活共享可升级段页式）。</li>
+  </ul>
+</div>
 
 <h2 id="s4">本章必考大题与 MOOC 作业纠错精讲</h2>
 

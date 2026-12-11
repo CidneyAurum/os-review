@@ -378,9 +378,10 @@
   }
 
   /* ==========================================================================
-     7. 机试大题专练交互引擎 (bigq.html)
+     7. 机试大题专练 & 往年真题交互引擎 (bigq.html / past-exam.html)
      ========================================================================== */
-  if (document.body.getAttribute("data-page") === "bigq") {
+  const curPage = document.body.getAttribute("data-page");
+  if (curPage === "bigq" || curPage === "past-exam") {
     const chChips = document.querySelectorAll("[data-bigq-ch]");
     const cards = Array.from(document.querySelectorAll(".bigq-card"));
     const metaText = document.getElementById("bigq-meta-text");

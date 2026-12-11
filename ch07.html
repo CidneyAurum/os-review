@@ -29,14 +29,17 @@
 
       <div class="side-group">
         <div class="side-group-title">机试与题库工具</div>
+        <a class="nav-link " href="past-exam.html">
+          <span class="nav-num">★</span><span>往年期末真题</span><span class="nav-badge">A卷</span>
+        </a>
         <a class="nav-link " href="bigq.html">
-          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">28</span>
+          <span class="nav-num">✎</span><span>大题与判断改错</span><span class="nav-badge">30</span>
         </a>
         <a class="nav-link " href="bank.html">
           <span class="nav-num">Q</span><span>客观真题题库</span><span class="nav-badge">207</span>
         </a>
         <a class="nav-link " href="cheatsheet.html">
-          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">20</span>
+          <span class="nav-num">∑</span><span>计算与 PV 速查</span><span class="nav-badge">22</span>
         </a>
       </div>
       
@@ -81,6 +84,10 @@
       </div>
 
       <div class="topbar-right">
+        <a class="top-link" href="past-exam.html" title="往年期末真题（A卷全解）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span class="top-link-label">往年真题</span>
+        </a>
         <a class="top-link" href="bigq.html" title="机试大题与判断改错专练">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span class="top-link-label">大题专练</span>
@@ -166,6 +173,11 @@
 <ul>
   <li><strong>外中断 vs 陷阱（内中断）4 区别</strong>：① 陷阱由现行指令引起，外中断与现行指令无关；② 陷阱为当前进程服务，外中断不是；③ 陷阱可在指令执行中间响应，外中断在指令结束后响应；④ 上下文不同。</li>
 </ul>
+
+<div class="callout callout-warn">
+  <div class="callout-title">🔥 往年真题判断改错第 1 题原考点：设备分配顺序绝不能反！</div>
+  <p>设备分配过程<strong>只能严格按「先分配设备 → 再分配设备控制器 → 最后分配通道」</strong>的固定顺序执行，<strong>绝不能反向</strong>（先通道→再控制器→最后设备）！否则：① 交叉逆序申请不可抢占资源会破坏按序分配原则，极易形成循环等待引发<strong>死锁</strong>；② 先占着共享稀缺的通道等待慢速设备会极大浪费通道资源。</p>
+</div>
 
 <h2 id="s5">本章必考计算与简答大题</h2>
 
