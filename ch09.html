@@ -128,6 +128,82 @@
   <div class="fx">每个索引块可存盘块号数 k = ⌊磁盘块大小 B / 盘块号大小 d⌋<br>两级索引最大长度 = k² × B<br>UNIX 混合索引（10 直接 + 1 一级 + 1 二级 + 1 三级）：最大长度 = (10 + k + k² + k³) × B</div>
   <div class="fx-note">给定字节偏移 A 找二级索引位置：逻辑块号 q = ⌊A / B⌋，块内偏移 r = A mod B；一级索引行号 = ⌊q / k⌋，二级索引行号 = q mod k</div>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c9i-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c9i-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c9i-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c9i-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Inode box -->
+  <rect x="20" y="18" width="168" height="214" rx="8" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="104" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal2)">磁盘索引节点 inode</text>
+  <line x1="20" y1="48" x2="188" y2="48" stroke="var(--line)"/>
+  <rect x="30" y="56" width="148" height="44" rx="5" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="104" y="75" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal2)">0 ~ 9：直接地址 (10项)</text>
+  <text x="104" y="92" text-anchor="middle" font-size="10.5" fill="var(--muted)">小文件直达，不读索引块</text>
+
+  <rect x="30" y="108" width="148" height="32" rx="5" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="104" y="129" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">10：一级间接索引</text>
+
+  <rect x="30" y="148" width="148" height="32" rx="5" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="104" y="169" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--amber)">11：二级间接索引</text>
+
+  <rect x="30" y="188" width="148" height="32" rx="5" fill="var(--redsoft)" stroke="var(--red)"/>
+  <text x="104" y="209" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--red)">12：三级间接索引</text>
+
+  <!-- Direct Data Block -->
+  <rect x="590" y="56" width="146" height="44" rx="6" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="663" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal2)">数据盘块 (10 块)</text>
+  <text x="663" y="92" text-anchor="middle" font-size="10.5" font-family="var(--mono)" fill="var(--muted)">容量 = 10 × B</text>
+
+  <!-- Level 1 -->
+  <rect x="242" y="108" width="112" height="32" rx="5" fill="var(--surface)" stroke="var(--teal)"/>
+  <text x="298" y="129" text-anchor="middle" font-size="11" fill="var(--ink)">一级索引块 (k项)</text>
+  <rect x="590" y="108" width="146" height="32" rx="6" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="663" y="129" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--teal2)">k 块 (k × B)</text>
+
+  <!-- Level 2 -->
+  <rect x="242" y="148" width="112" height="32" rx="5" fill="var(--surface)" stroke="var(--amber)"/>
+  <text x="298" y="169" text-anchor="middle" font-size="11" fill="var(--ink)">一级索引块 (k项)</text>
+  <rect x="404" y="148" width="112" height="32" rx="5" fill="var(--surface)" stroke="var(--amber)"/>
+  <text x="460" y="169" text-anchor="middle" font-size="11" fill="var(--ink)">二级索引块 (k项)</text>
+  <rect x="590" y="148" width="146" height="32" rx="6" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="663" y="169" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--amber)">k² 块 (k² × B)</text>
+
+  <!-- Level 3 -->
+  <rect x="242" y="188" width="90" height="32" rx="5" fill="var(--surface)" stroke="var(--red)"/>
+  <text x="287" y="209" text-anchor="middle" font-size="11" fill="var(--ink)">一级 (k)</text>
+  <rect x="358" y="188" width="90" height="32" rx="5" fill="var(--surface)" stroke="var(--red)"/>
+  <text x="403" y="209" text-anchor="middle" font-size="11" fill="var(--ink)">二级 (k)</text>
+  <rect x="474" y="188" width="90" height="32" rx="5" fill="var(--surface)" stroke="var(--red)"/>
+  <text x="519" y="209" text-anchor="middle" font-size="11" fill="var(--ink)">三级 (k)</text>
+  <rect x="590" y="188" width="146" height="32" rx="6" fill="var(--redsoft)" stroke="var(--red)"/>
+  <text x="663" y="209" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--red)">k³ 块 (k³ × B)</text>
+
+  <!-- Arrows -->
+  <line x1="178" y1="78" x2="586" y2="78" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c9i-arr)"/>
+  <line x1="178" y1="124" x2="239" y2="124" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c9i-arr)"/>
+  <line x1="354" y1="124" x2="586" y2="124" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c9i-arr)"/>
+  <line x1="178" y1="164" x2="239" y2="164" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#c9i-arr-amb)"/>
+  <line x1="354" y1="164" x2="401" y2="164" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#c9i-arr-amb)"/>
+  <line x1="516" y1="164" x2="586" y2="164" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#c9i-arr-amb)"/>
+  <line x1="178" y1="204" x2="239" y2="204" stroke="var(--red)" stroke-width="1.6" marker-end="url(#c9i-arr-red)"/>
+  <line x1="332" y1="204" x2="355" y2="204" stroke="var(--red)" stroke-width="1.6" marker-end="url(#c9i-arr-red)"/>
+  <line x1="448" y1="204" x2="471" y2="204" stroke="var(--red)" stroke-width="1.6" marker-end="url(#c9i-arr-red)"/>
+  <line x1="564" y1="204" x2="586" y2="204" stroke="var(--red)" stroke-width="1.6" marker-end="url(#c9i-arr-red)"/>
+</svg>
+<figcaption>图 9-1 · UNIX 13 项混合索引节点结构（最大块数 = 10 + k + k² + k³，兼顾小文件零间接访盘与大文件超大扩展）</figcaption>
+</figure>
 
 <h2 id="s3">文件存储空间管理（4 大方法）</h2>
 <p>管理外存空闲盘块的 4 大方法：<strong>空闲区表法、空闲链表法（空闲盘块链 / 空闲盘区链）、位示图法、成组链接法</strong>（以及 FAT 表；注意 <strong>inode 不管理空闲盘块</strong>）。</p>
@@ -144,6 +220,67 @@
   <li><strong>分配盘块</strong>：若栈中剩余块数 <code>&gt; 1</code>，直接弹出栈顶分配并计数减 1；若只剩最后 1 块（<strong>组长块</strong>，不可直接盲分），<strong>先将该组长块中存放的下一组信息读入内存栈覆盖</strong>，再将该组长块分给用户！</li>
   <li><strong>回收盘块</strong>：若内存栈<strong>未满（&lt; N）</strong>，直接压入栈顶并计数加 1；若栈<strong>已满（= N）</strong>，<strong>先将当前栈中 N 个块号及计数写入该新回收块中</strong>（使之成为新组长块），再清空栈并将新回收块号压入栈底（计数置 1）！</li>
 </ol>
+<figure class="diagram">
+<svg viewBox="0 0 760 228" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c9g-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c9g-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c9g-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c9g-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Memory Stack -->
+  <rect x="20" y="20" width="166" height="168" rx="8" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="103" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal2)">内存空闲盘块号栈</text>
+  <text x="103" y="59" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">计数 N = 10（第 1 组）</text>
+  <rect x="38" y="68" width="130" height="24" rx="4" fill="var(--surface)" stroke="var(--teal)"/>
+  <text x="103" y="84" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--ink)">109 ← 栈顶弹/压</text>
+  <rect x="38" y="96" width="130" height="22" rx="4" fill="var(--surface)" stroke="var(--line)"/>
+  <text x="103" y="111" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">108 ... 101</text>
+  <rect x="38" y="122" width="130" height="26" rx="4" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="103" y="139" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--amber)">100（组长块）</text>
+  <text x="103" y="176" text-anchor="middle" font-size="10.5" fill="var(--teal2)">常驻内存 · 极速分配/回收</text>
+
+  <!-- Group 2 Leader Block 100 -->
+  <rect x="254" y="34" width="150" height="140" rx="8" fill="var(--surface2)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="329" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">磁盘块 100（存第2组）</text>
+  <line x1="254" y1="64" x2="404" y2="64" stroke="var(--line)"/>
+  <text x="329" y="84" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--ink)">块数 = 10</text>
+  <text x="329" y="106" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">119, 118 ... 111</text>
+  <rect x="272" y="122" width="114" height="26" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="329" y="139" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--amber)">110（下组长）</text>
+
+  <!-- Group 3 Leader Block 110 -->
+  <rect x="466" y="34" width="150" height="140" rx="8" fill="var(--surface2)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="541" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--amber)">磁盘块 110（存第3组）</text>
+  <line x1="466" y1="64" x2="616" y2="64" stroke="var(--line)"/>
+  <text x="541" y="84" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--ink)">块数 = 10</text>
+  <text x="541" y="106" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">129, 128 ... 121</text>
+  <rect x="484" y="122" width="114" height="26" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="541" y="139" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--amber)">120（下组长）</text>
+
+  <!-- Last Group -->
+  <rect x="662" y="64" width="84" height="82" rx="8" fill="var(--surface)" stroke="var(--line2)"/>
+  <text x="704" y="90" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">末组(块120)</text>
+  <text x="704" y="110" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">130~134</text>
+  <text x="704" y="130" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--red)">0（结束）</text>
+
+  <!-- Arrows -->
+  <path d="M168 135 L250 104" stroke="var(--amber)" stroke-width="2" fill="none" marker-end="url(#c9g-arr-amb)"/>
+  <path d="M386 135 L462 104" stroke="var(--amber)" stroke-width="2" fill="none" marker-end="url(#c9g-arr-amb)"/>
+  <path d="M598 135 L658 106" stroke="var(--amber)" stroke-width="2" fill="none" marker-end="url(#c9g-arr-amb)"/>
+
+  <text x="380" y="212" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink2)">分配口诀：只剩组长块时先读下组入栈再分出  |  回收口诀：栈满时先写栈入新块再清栈压新块</text>
+</svg>
+<figcaption>图 9-2 · UNIX 成组链接法空闲盘块号栈与组长块链接图（课件第 40–45 页核心例图，往年 A 卷 3-(2) 满分方案）</figcaption>
+</figure>
 
 <h2 id="s4">本章必考计算大题与 MOOC 作业纠错精讲</h2>
 

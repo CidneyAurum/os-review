@@ -140,6 +140,66 @@
   <div class="fx">分时系统最大时间片：Δt ≤ 响应时间 T / 就绪进程数 n</div>
   <div class="fx-note">例：100 个就绪进程，保证响应时间不超过 2s（2000ms），则 Δt ≤ 2000 / 100 = 20ms</div>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 760 210" xmlns="http://www.w3.org/2000/svg">
+  <!-- Axis & Labels -->
+  <text x="16" y="64" font-size="13" font-weight="600" fill="var(--ink)">CPU 计算</text>
+  <text x="16" y="128" font-size="13" font-weight="600" fill="var(--ink)">I/O 设备</text>
+  <line x1="90" y1="168" x2="730" y2="168" stroke="var(--line2)" stroke-width="1.5"/>
+
+  <!-- Scale: 0ms -> x=90, 220ms -> x=706 (2.8px per ms) -->
+  <!-- Grid ticks: 0, 50, 120, 130, 150, 170, 220 -->
+  <g stroke="var(--line)" stroke-dasharray="3 3">
+    <line x1="90" y1="30" x2="90" y2="168"/>
+    <line x1="230" y1="30" x2="230" y2="168"/>
+    <line x1="426" y1="30" x2="426" y2="168"/>
+    <line x1="454" y1="30" x2="454" y2="168"/>
+    <line x1="510" y1="30" x2="510" y2="168"/>
+    <line x1="566" y1="30" x2="566" y2="168"/>
+    <line x1="706" y1="30" x2="706" y2="168"/>
+  </g>
+
+  <!-- CPU track -->
+  <rect x="90" y="40" width="140" height="38" rx="6" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="160" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--teal2)">P1 计算 (50ms)</text>
+
+  <rect x="230" y="40" width="224" height="38" rx="6" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="342" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--amber)">P2 计算 (80ms)</text>
+
+  <rect x="454" y="40" width="56" height="38" rx="6" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="482" y="63" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--teal2)">P1(20)</text>
+
+  <rect x="510" y="40" width="56" height="38" rx="6" fill="var(--surface2)" stroke="var(--line2)" stroke-dasharray="4 3"/>
+  <text x="538" y="63" text-anchor="middle" font-size="11" fill="var(--muted)">空闲</text>
+
+  <rect x="566" y="40" width="140" height="38" rx="6" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="636" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--amber)">P2 计算 (50ms)</text>
+
+  <!-- I/O track -->
+  <rect x="230" y="104" width="196" height="38" rx="6" fill="var(--wash)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="328" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--teal)">P1 I/O (70ms)</text>
+
+  <rect x="454" y="104" width="112" height="38" rx="6" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5" opacity="0.88"/>
+  <text x="510" y="128" text-anchor="middle" font-size="12" font-weight="600" fill="var(--amber)">P2 I/O (40ms)</text>
+
+  <!-- Arrival & finish notes -->
+  <text x="104" y="25" font-size="11" fill="var(--amber)">↑ P2 到达(5ms)</text>
+  <text x="510" y="25" text-anchor="middle" font-size="11" fill="var(--teal2)">P1 结束(150)</text>
+  <text x="706" y="25" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--red)">总计 220ms</text>
+
+  <!-- Tick labels -->
+  <g font-size="11.5" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">
+    <text x="90" y="188">0</text>
+    <text x="230" y="188">50</text>
+    <text x="426" y="188">120</text>
+    <text x="454" y="188">130</text>
+    <text x="510" y="188">150</text>
+    <text x="566" y="188">170</text>
+    <text x="706" y="188">220ms</text>
+  </g>
+</svg>
+<figcaption>图 1-1 · 多道批处理并发执行甘特图（MOOC 第 1 章作业 P1/P2 最少 220ms：单核计算互斥，CPU 与 I/O 重叠）</figcaption>
+</figure>
 
 <h2 id="s3">操作系统的四大基本特征</h2>
 <ul>
@@ -182,6 +242,64 @@
   <li>内核根据系统调用号查映射表，执行对应的<strong>内核服务例程</strong>；</li>
   <li>服务完成后恢复用户态，按调度策略返回原进程或调度新进程执行。</li>
 </ol>
+<figure class="diagram">
+<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c1s-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c1s-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c1s-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c1s-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- User / Kernel split -->
+  <rect x="14" y="12" width="732" height="86" rx="10" fill="var(--wash)" stroke="var(--line)"/>
+  <rect x="14" y="116" width="732" height="90" rx="10" fill="var(--ambersoft)" stroke="var(--line)" opacity="0.55"/>
+  <line x1="14" y1="107" x2="746" y2="107" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="28" y="34" font-size="12" font-weight="700" fill="var(--teal2)">用户态（目态 · Mode=1 · Ring 3）</text>
+  <text x="28" y="196" font-size="12" font-weight="700" fill="var(--amber)">内核态（管态/系统态 · Mode=0 · Ring 0）</text>
+
+  <!-- Boxes User -->
+  <rect x="34" y="46" width="150" height="40" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="109" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">① 传调用号与参数</text>
+  <text x="109" y="80" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="var(--mono)">EAX=号, EBX=参数</text>
+
+  <rect x="218" y="46" width="146" height="40" rx="7" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="291" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">② 执行自陷指令</text>
+  <text x="291" y="80" text-anchor="middle" font-size="10.5" fill="var(--amber)" font-family="var(--mono)">int 0x80 / 0x2E</text>
+
+  <rect x="572" y="46" width="154" height="40" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="649" y="64" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">⑥ 返回用户态继续</text>
+  <text x="649" y="80" text-anchor="middle" font-size="10.5" fill="var(--muted)">原进程或新调度进程</text>
+
+  <!-- Boxes Kernel -->
+  <rect x="218" y="130" width="146" height="44" rx="7" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="291" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">③ 硬件切内核态</text>
+  <text x="291" y="166" text-anchor="middle" font-size="10.5" fill="var(--muted)">保存现场 / 置 Mode=0</text>
+
+  <rect x="398" y="130" width="146" height="44" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="471" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">④ 查系统调用表</text>
+  <text x="471" y="166" text-anchor="middle" font-size="10.5" fill="var(--muted)">定位对应服务例程</text>
+
+  <rect x="572" y="130" width="154" height="44" rx="7" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="649" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">⑤ 执行内核服务例程</text>
+  <text x="649" y="166" text-anchor="middle" font-size="10.5" fill="var(--muted)">完成后恢复现场/Mode=1</text>
+
+  <!-- Arrows -->
+  <line x1="184" y1="66" x2="215" y2="66" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c1s-arr)"/>
+  <line x1="291" y1="86" x2="291" y2="127" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#c1s-arr-amb)"/>
+  <line x1="364" y1="152" x2="395" y2="152" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c1s-arr)"/>
+  <line x1="544" y1="152" x2="569" y2="152" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c1s-arr)"/>
+  <line x1="649" y1="130" x2="649" y2="89" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#c1s-arr)"/>
+</svg>
+<figcaption>图 1-2 · 系统调用 6 步完整执行流程与 CPU 双态切换（往年真题判断改错第 2 题原考点）</figcaption>
+</figure>
 
 <h2 id="s5">本章必考大题与作业精讲</h2>
 

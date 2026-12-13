@@ -182,6 +182,61 @@
     </tbody>
   </table>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c6c-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c6c-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c6c-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c6c-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Circular Queue Left -->
+  <circle cx="185" cy="116" r="76" fill="none" stroke="var(--line2)" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="185" y="112" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal2)">循环队列</text>
+  <text x="185" y="130" text-anchor="middle" font-size="11" fill="var(--muted)">顺时针扫描</text>
+
+  <!-- 3 Resident Pages (from MOOC Ch6 Q01) -->
+  <rect x="128" y="20" width="114" height="40" rx="8" fill="var(--surface2)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="185" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">页 0（块 100）</text>
+  <text x="185" y="53" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--amber)">A=1, M=1</text>
+
+  <rect x="220" y="148" width="118" height="44" rx="8" fill="var(--redsoft)" stroke="var(--red)" stroke-width="2"/>
+  <text x="279" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">页 1（块 200）★</text>
+  <text x="279" y="183" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--red)">A=1, M=0 → 淘汰</text>
+
+  <rect x="34" y="148" width="114" height="44" rx="8" fill="var(--surface2)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="91" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">页 2（块 300）</text>
+  <text x="91" y="183" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--amber)">A=1, M=1</text>
+
+  <!-- Pointer -->
+  <line x1="185" y1="88" x2="185" y2="63" stroke="var(--teal)" stroke-width="2.2" marker-end="url(#c6c-arr)"/>
+
+  <!-- 4-round decision ladder on right -->
+  <rect x="378" y="18" width="362" height="190" rx="10" fill="var(--wash)" stroke="var(--line)"/>
+  <text x="396" y="42" font-size="13" font-weight="700" fill="var(--teal2)">改进型 Clock 4 轮扫描严格优先级</text>
+
+  <rect x="396" y="54" width="326" height="30" rx="6" fill="var(--surface)" stroke="var(--teal)"/>
+  <text x="408" y="74" font-size="12" fill="var(--ink)"><tspan font-weight="700" fill="var(--teal2)">第 1 轮：</tspan>找 (A=0, M=0) · <tspan font-weight="700" fill="var(--red)">不修改 A</tspan>！</text>
+
+  <rect x="396" y="92" width="326" height="30" rx="6" fill="var(--surface)" stroke="var(--amber)"/>
+  <text x="408" y="112" font-size="12" fill="var(--ink)"><tspan font-weight="700" fill="var(--amber)">第 2 轮：</tspan>找 (A=0, M=1) · <tspan font-weight="700" fill="var(--amber)">扫过页均置 A=0</tspan></text>
+
+  <rect x="396" y="130" width="326" height="30" rx="6" fill="var(--surface)" stroke="var(--teal)"/>
+  <text x="408" y="150" font-size="12" fill="var(--ink)"><tspan font-weight="700" fill="var(--teal2)">第 3 轮：</tspan>再找 (A=0, M=0)（原 (1,0) 页命中！）</text>
+
+  <rect x="396" y="168" width="326" height="30" rx="6" fill="var(--surface)" stroke="var(--line2)"/>
+  <text x="408" y="188" font-size="12" fill="var(--ink)"><tspan font-weight="700" fill="var(--muted)">第 4 轮：</tspan>再找 (A=0, M=1)（原 (1,1) 页必命中）</text>
+</svg>
+<figcaption>图 6-1 · 改进型时钟（Clock）置换算法循环队列与 4 轮扫描优先级（左图为 MOOC 17 分大题页表实况：第 3 轮淘汰页 1 且 M=0 无需写回外存）</figcaption>
+</figure>
 
 <div class="callout callout-tip">
   <div class="callout-title">机试画 FIFO / LRU 表格零失误口诀</div>

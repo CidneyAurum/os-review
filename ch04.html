@@ -145,6 +145,56 @@ process PA() { wait(s1); A(s); signal(s2); }
 process PC() { wait(s2); C(s); }</code></pre>
 
 <h3>模板 2：生产者 - 消费者问题（n 个缓冲区）</h3>
+<figure class="diagram">
+<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c4p-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c4p-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c4p-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c4p-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Producer -->
+  <rect x="20" y="42" width="158" height="106" rx="10" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="99" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--teal2)">生产者 Producer</text>
+  <text x="99" y="92" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--ink)">1. wait(empty)</text>
+  <text x="99" y="110" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--red)">2. wait(mutex)</text>
+  <text x="99" y="132" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">sig(mutex)→sig(full)</text>
+
+  <!-- Buffer Pool -->
+  <rect x="242" y="34" width="276" height="122" rx="10" fill="var(--surface2)" stroke="var(--line2)" stroke-width="1.5"/>
+  <text x="380" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">共享缓冲池 buffer[0 .. n-1]（临界资源 mutex=1）</text>
+  <g stroke="var(--teal)" stroke-width="1.2">
+    <rect x="262" y="72" width="38" height="44" fill="var(--ambersoft)"/><text x="281" y="99" text-anchor="middle" font-size="11" fill="var(--amber)">满</text>
+    <rect x="300" y="72" width="38" height="44" fill="var(--ambersoft)"/><text x="319" y="99" text-anchor="middle" font-size="11" fill="var(--amber)">满</text>
+    <rect x="338" y="72" width="38" height="44" fill="var(--ambersoft)"/><text x="357" y="99" text-anchor="middle" font-size="11" fill="var(--amber)">满</text>
+    <rect x="376" y="72" width="38" height="44" fill="var(--surface)"/><text x="395" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">空</text>
+    <rect x="414" y="72" width="38" height="44" fill="var(--surface)"/><text x="433" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">空</text>
+    <rect x="452" y="72" width="46" height="44" fill="var(--surface)"/><text x="475" y="99" text-anchor="middle" font-size="11" fill="var(--muted)">...空</text>
+  </g>
+  <text x="281" y="136" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--amber)">↑ out (full)</text>
+  <text x="395" y="136" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--teal2)">↑ in (empty)</text>
+
+  <!-- Consumer -->
+  <rect x="582" y="42" width="158" height="106" rx="10" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.8"/>
+  <text x="661" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--amber)">消费者 Consumer</text>
+  <text x="661" y="92" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--ink)">1. wait(full)</text>
+  <text x="661" y="110" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--red)">2. wait(mutex)</text>
+  <text x="661" y="132" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">sig(mutex)→sig(empty)</text>
+
+  <!-- Arrows -->
+  <line x1="178" y1="95" x2="239" y2="95" stroke="var(--teal)" stroke-width="2" marker-end="url(#c4p-arr)"/>
+  <line x1="518" y1="95" x2="579" y2="95" stroke="var(--amber)" stroke-width="2" marker-end="url(#c4p-arr-amb)"/>
+</svg>
+<figcaption>图 4-1 · 生产者-消费者模型与同步互斥信号量（铁律：必须先 P 同步 empty/full，后 P 互斥 mutex，否则满/空时死锁！）</figcaption>
+</figure>
 <pre><code>semaphore mutex = 1;  // 互斥访问缓冲池
 semaphore empty = n;  // 空缓冲区数量，初值 n
 semaphore full  = 0;  // 满缓冲区数量，初值 0
@@ -211,6 +261,57 @@ void writer() {
   <li><strong>重要辨析</strong>：竞争<strong>可抢占资源（如 CPU）不会引发死锁</strong>；参与死锁的进程都正在等待资源，且<strong>至少有 2 个进程</strong>占有不可抢占资源（并非所有死锁进程都占有资源）。</li>
   <li><strong>死锁定理</strong>：状态 S 死锁 ⇔ <strong>资源分配图不可完全简化</strong>（循环找既不阻塞又非孤立的进程消去所有相连边）。解除方法：<strong>抢占资源</strong>或<strong>终止进程</strong>。</li>
 </ul>
+<figure class="diagram">
+<svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c4r-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c4r-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c4r-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c4r-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Resource R1 -->
+  <rect x="295" y="16" width="90" height="44" rx="6" fill="var(--surface2)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="340" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">资源 R1</text>
+  <circle cx="340" cy="48" r="5" fill="var(--teal)"/>
+
+  <!-- Resource R2 -->
+  <rect x="295" y="126" width="90" height="44" rx="6" fill="var(--surface2)" stroke="var(--ink)" stroke-width="1.8"/>
+  <text x="340" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">资源 R2</text>
+  <circle cx="340" cy="158" r="5" fill="var(--amber)"/>
+
+  <!-- Process P1 & P2 -->
+  <circle cx="150" cy="93" r="30" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="150" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--teal2)">P1</text>
+
+  <circle cx="530" cy="93" r="30" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="2"/>
+  <text x="530" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="var(--amber)">P2</text>
+
+  <!-- Allocation edges (Resource -> Process) -->
+  <path d="M295 38 L178 78" stroke="var(--teal)" stroke-width="2" fill="none" marker-end="url(#c4r-arr)"/>
+  <text x="215" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--teal2)">已分配给 P1</text>
+
+  <path d="M385 148 L502 108" stroke="var(--amber)" stroke-width="2" fill="none" marker-end="url(#c4r-arr-amb)"/>
+  <text x="466" y="144" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--amber)">已分配给 P2</text>
+
+  <!-- Request edges (Process -> Resource) -->
+  <path d="M178 108 L292 146" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#c4r-arr-red)"/>
+  <text x="214" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)">P1 请求 R2</text>
+
+  <path d="M502 78 L388 40" stroke="var(--red)" stroke-width="2" stroke-dasharray="5 3" fill="none" marker-end="url(#c4r-arr-red)"/>
+  <text x="466" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)">P2 请求 R1</text>
+
+  <text x="340" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="var(--red)">不可完全简化 ⇔ 死锁！</text>
+</svg>
+<figcaption>图 4-2 · 资源分配图与死锁定理（实线：资源→进程表分配；虚线：进程→资源表请求；单实例闭环必然死锁）</figcaption>
+</figure>
 
 <div class="formula">
   <div class="fx">绝不发生死锁的最少同类资源数：M_min = Σ(k_i - 1) + 1<br>同需求 n 个进程各需 k 个：M_min = n(k - 1) + 1</div>

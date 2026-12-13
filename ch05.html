@@ -118,6 +118,53 @@
   <li><strong>动态分区回收 4 种邻接合并</strong>：① 仅上邻空闲 → 合并到上区（改 1 项大小）；② 仅下邻空闲 → 用回收区始址作新始址，大小相加；③ <strong>上下双邻都空闲 → 三合一，改上区大小并删下区表项</strong>；④ 均不邻 → 新增 1 个表项。</li>
   <li><strong>动态可重定位分区分配（紧凑）</strong>：单个空闲分区不够但所有空闲总和 ≥ 进程需求时，移动内存中进程把离散小碎片拼接成大分区（需重定位寄存器支持）。</li>
 </ul>
+<figure class="diagram">
+<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+  <!-- 4 columns for 4 cases -->
+  <g font-size="12" text-anchor="middle">
+    <!-- Case 1: 上邻 -->
+    <text x="95" y="22" font-weight="700" fill="var(--ink)">① 仅与上区相邻</text>
+    <rect x="45" y="34" width="100" height="34" fill="var(--tealsoft)" stroke="var(--teal)"/>
+    <text x="95" y="55" fill="var(--teal2)">空闲区</text>
+    <rect x="45" y="68" width="100" height="34" fill="var(--ambersoft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+    <text x="95" y="89" font-weight="600" fill="var(--amber)">回收区</text>
+    <rect x="45" y="102" width="100" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+    <text x="95" y="123" fill="var(--muted)">已分配</text>
+    <text x="95" y="160" font-size="11" fill="var(--teal2)">合入上区 · 改 1 项</text>
+
+    <!-- Case 2: 下邻 -->
+    <text x="285" y="22" font-weight="700" fill="var(--ink)">② 仅与下区相邻</text>
+    <rect x="235" y="34" width="100" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+    <text x="285" y="55" fill="var(--muted)">已分配</text>
+    <rect x="235" y="68" width="100" height="34" fill="var(--ambersoft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+    <text x="285" y="89" font-weight="600" fill="var(--amber)">回收区</text>
+    <rect x="235" y="102" width="100" height="34" fill="var(--tealsoft)" stroke="var(--teal)"/>
+    <text x="285" y="123" fill="var(--teal2)">空闲区</text>
+    <text x="285" y="160" font-size="11" fill="var(--teal2)">改始址+大小 · 改 1 项</text>
+
+    <!-- Case 3: 上下双邻 -->
+    <text x="475" y="22" font-weight="700" fill="var(--red)">③ 上下双邻空闲</text>
+    <rect x="425" y="34" width="100" height="34" fill="var(--tealsoft)" stroke="var(--teal)"/>
+    <text x="475" y="55" fill="var(--teal2)">空闲区</text>
+    <rect x="425" y="68" width="100" height="34" fill="var(--ambersoft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+    <text x="475" y="89" font-weight="600" fill="var(--amber)">回收区</text>
+    <rect x="425" y="102" width="100" height="34" fill="var(--tealsoft)" stroke="var(--teal)"/>
+    <text x="475" y="123" fill="var(--teal2)">空闲区</text>
+    <text x="475" y="160" font-size="11" font-weight="700" fill="var(--red)">三合一 · 表项 -1</text>
+
+    <!-- Case 4: 均不邻 -->
+    <text x="665" y="22" font-weight="700" fill="var(--ink)">④ 上下均不相邻</text>
+    <rect x="615" y="34" width="100" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+    <text x="665" y="55" fill="var(--muted)">已分配</text>
+    <rect x="615" y="68" width="100" height="34" fill="var(--ambersoft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+    <text x="665" y="89" font-weight="600" fill="var(--amber)">回收区</text>
+    <rect x="615" y="102" width="100" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+    <text x="665" y="123" fill="var(--muted)">已分配</text>
+    <text x="665" y="160" font-size="11" fill="var(--amber)">独立插入 · 表项 +1</text>
+  </g>
+</svg>
+<figcaption>图 5-1 · 动态分区回收时的 4 种邻接合并情况（表项数变化：不变 / 不变 / 减 1 / 加 1）</figcaption>
+</figure>
 
 <div class="table-wrap">
   <table>
@@ -144,6 +191,75 @@
   <div class="fx">页号 P = ⌊逻辑地址 A / 页面大小 L⌋ &nbsp;|&nbsp; 页内位移 W = A mod L<br>越界检查：若 P ≥ 页表长度 M → 产生越界中断！<br>物理地址 = 查页表所得物理块号 b × 页面大小 L + 页内位移 W</div>
   <div class="fx-note">二进制速算：页面大小 2^k B ⇒ 低 k 位直接是页内偏移 W，高位是页号 P，把页号位替换成块号 b 拼接即可！</div>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 760 288" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c5p-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c5p-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c5p-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c5p-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Logical Address -->
+  <text x="350" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">逻辑地址 A（一维自动拆分）</text>
+  <rect x="240" y="30" width="110" height="36" rx="5" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.6"/>
+  <text x="295" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal2)">页号 P</text>
+  <rect x="350" y="30" width="110" height="36" rx="5" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="405" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">页内位移 W</text>
+
+  <!-- PTR -->
+  <text x="108" y="96" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">页表寄存器 PTR</text>
+  <rect x="26" y="104" width="84" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+  <text x="68" y="125" text-anchor="middle" font-size="11.5" fill="var(--ink)">页表始址</text>
+  <rect x="110" y="104" width="80" height="34" fill="var(--surface2)" stroke="var(--line2)"/>
+  <text x="150" y="125" text-anchor="middle" font-size="11.5" fill="var(--ink)">页表长 M</text>
+
+  <!-- Bounds check -->
+  <polygon points="295,95 346,121 295,147 244,121" fill="var(--redsoft)" stroke="var(--red)" stroke-width="1.5"/>
+  <text x="295" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)">P ≥ M ?</text>
+
+  <!-- Interrupt out -->
+  <line x1="295" y1="147" x2="295" y2="178" stroke="var(--red)" stroke-width="1.5" marker-end="url(#c5p-arr-red)"/>
+  <text x="295" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red)">是 → 越界中断！</text>
+
+  <!-- Memory Page Table -->
+  <rect x="40" y="176" width="174" height="84" rx="8" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="127" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal2)">内存页表（第 1 次访存）</text>
+  <line x1="40" y1="204" x2="214" y2="204" stroke="var(--line)"/>
+  <text x="127" y="224" text-anchor="middle" font-size="11.5" font-family="var(--mono)" fill="var(--muted)">0 → 10  |  1 → 20</text>
+  <rect x="52" y="232" width="150" height="22" rx="4" fill="var(--tealsoft)"/>
+  <text x="127" y="247" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--teal2)">页号 P → 物理块号 b</text>
+
+  <!-- TLB (Fast Table) -->
+  <rect x="498" y="94" width="234" height="62" rx="8" fill="var(--wash)" stroke="var(--teal)" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="615" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="var(--teal2)">快表 TLB（高速联想寄存器）</text>
+  <text x="615" y="137" text-anchor="middle" font-size="11" fill="var(--muted)">命中直接得块号 b → 仅需 1 次访存！</text>
+
+  <!-- Physical Address -->
+  <rect x="378" y="212" width="110" height="36" rx="5" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="433" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--teal2)">物理块号 b</text>
+  <rect x="488" y="212" width="110" height="36" rx="5" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.8"/>
+  <text x="543" y="235" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--amber)">页内位移 W</text>
+  <text x="488" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">物理地址 = b × L + W（第 2 次访存）</text>
+
+  <!-- Connecting arrows -->
+  <line x1="295" y1="66" x2="295" y2="92" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#c5p-arr)"/>
+  <line x1="190" y1="121" x2="241" y2="121" stroke="var(--ink2)" stroke-width="1.5" marker-end="url(#c5p-arr-ink)"/>
+  <path d="M244 121 L226 121 L226 158 L127 158 L127 173" stroke="var(--teal)" stroke-width="1.5" fill="none" marker-end="url(#c5p-arr)"/>
+  <path d="M295 79 L615 79 L615 91" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#c5p-arr)"/>
+  <line x1="214" y1="230" x2="375" y2="230" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#c5p-arr)"/>
+  <path d="M615 156 L615 186 L433 186 L433 209" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#c5p-arr)"/>
+  <path d="M405 66 L405 168 L543 168 L543 209" stroke="var(--amber)" stroke-width="1.6" fill="none" marker-end="url(#c5p-arr-amb)"/>
+</svg>
+<figcaption>图 5-2 · 基本分页（+ 快表 TLB）硬件地址变换机构框图（先查 P≥M 越界 → 查快表/页表得块号 b → 拼接页内位移 W）</figcaption>
+</figure>
 
 <h3>基本分页地址变换 4 步流程（简答 + 计算必背）</h3>
 <ol class="steps">

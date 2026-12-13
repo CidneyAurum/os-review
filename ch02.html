@@ -118,6 +118,51 @@
   <li><strong>顺序执行三大特征</strong>：<strong>顺序性</strong>、<strong>封闭性</strong>（独占全机资源不受外界干扰）、<strong>可再现性</strong>（环境与初始条件相同则结果必相同）。</li>
   <li><strong>并发执行三大特征</strong>：<strong>间断性</strong>（共享资源引起走走停停）、<strong>失去封闭性</strong>（共享变量被多个程序并发读写）、<strong>不可再现性</strong>（如生产者/消费者无同步并发执行 <code>counter++</code> 和 <code>counter--</code> 导致与时间有关的错误）。</li>
 </ul>
+<figure class="diagram">
+<svg viewBox="0 0 700 185" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c2d-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c2d-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c2d-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c2d-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Edges -->
+  <g stroke="var(--teal)" stroke-width="1.6" fill="none" marker-end="url(#c2d-arr)">
+    <line x1="88" y1="92" x2="182" y2="42"/>
+    <line x1="90" y1="92" x2="180" y2="92"/>
+    <line x1="88" y1="92" x2="182" y2="142"/>
+    <line x1="224" y1="38" x2="322" y2="62"/>
+    <line x1="224" y1="92" x2="322" y2="68"/>
+    <line x1="224" y1="146" x2="322" y2="122"/>
+    <line x1="224" y1="146" x2="322" y2="158"/>
+    <line x1="366" y1="65" x2="462" y2="88"/>
+    <line x1="366" y1="118" x2="462" y2="96"/>
+    <line x1="506" y1="92" x2="594" y2="92"/>
+    <line x1="366" y1="160" x2="596" y2="104"/>
+  </g>
+  <!-- Nodes -->
+  <g font-size="13" font-weight="600" text-anchor="middle" font-family="var(--mono)">
+    <circle cx="70" cy="92" r="20" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/><text x="70" y="97" fill="var(--teal2)">P1</text>
+    <circle cx="204" cy="36" r="20" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/><text x="204" y="41" fill="var(--ink)">P2</text>
+    <circle cx="204" cy="92" r="20" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/><text x="204" y="97" fill="var(--ink)">P3</text>
+    <circle cx="204" cy="148" r="20" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/><text x="204" y="153" fill="var(--ink)">P4</text>
+    <circle cx="346" cy="65" r="20" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/><text x="346" y="70" fill="var(--amber)">P5</text>
+    <circle cx="346" cy="118" r="20" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/><text x="346" y="123" fill="var(--amber)">P6</text>
+    <circle cx="346" cy="160" r="20" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/><text x="346" y="165" fill="var(--amber)">P7</text>
+    <circle cx="486" cy="92" r="20" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/><text x="486" y="97" fill="var(--ink)">P8</text>
+    <circle cx="616" cy="92" r="20" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/><text x="616" y="97" fill="var(--teal2)">P9</text>
+  </g>
+</svg>
+<figcaption>图 2-1 · 进程前趋图（DAG 有向无环图，绝不允许出现环路；无直接/间接路径的节点如 P2/P3/P4 可并发执行）</figcaption>
+</figure>
 
 <h2 id="s2">进程定义、PCB 与组织方式</h2>
 <ul>
@@ -128,6 +173,99 @@
 </ul>
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
+<figure class="diagram">
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c2st-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c2st-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c2st-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c2st-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Memory vs Disk region backdrop -->
+  <rect x="115" y="14" width="525" height="176" rx="12" fill="var(--wash)" stroke="var(--line)" stroke-dasharray="5 4"/>
+  <text x="128" y="34" font-size="11.5" font-weight="600" fill="var(--teal2)">内存活动态区域（参与调度 / 在内存）</text>
+  <rect x="115" y="212" width="525" height="94" rx="12" fill="var(--ambersoft)" opacity="0.45" stroke="var(--line)" stroke-dasharray="5 4"/>
+  <text x="128" y="297" font-size="11.5" font-weight="600" fill="var(--amber)">外存挂起态区域（调出到外存，暂不参与调度）</text>
+
+  <!-- State Boxes -->
+  <!-- 创建 -->
+  <rect x="14" y="54" width="76" height="40" rx="8" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.4"/>
+  <text x="52" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">创建态</text>
+
+  <!-- 活动就绪 -->
+  <rect x="148" y="54" width="114" height="44" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="205" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--teal2)">活动就绪</text>
+
+  <!-- 执行态 -->
+  <rect x="478" y="54" width="114" height="44" rx="8" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="2"/>
+  <text x="535" y="81" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--teal2)">执行态</text>
+
+  <!-- 终止态 -->
+  <rect x="668" y="54" width="76" height="40" rx="8" fill="var(--surface)" stroke="var(--ink2)" stroke-width="1.4"/>
+  <text x="706" y="79" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">终止态</text>
+
+  <!-- 活动阻塞 -->
+  <rect x="330" y="132" width="114" height="44" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.8"/>
+  <text x="387" y="159" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--amber)">活动阻塞</text>
+
+  <!-- 静止就绪 -->
+  <rect x="148" y="226" width="114" height="44" rx="8" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.6"/>
+  <text x="205" y="253" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">静止就绪</text>
+
+  <!-- 静止阻塞 -->
+  <rect x="330" y="226" width="114" height="44" rx="8" fill="var(--surface)" stroke="var(--amber)" stroke-width="1.6"/>
+  <text x="387" y="253" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">静止阻塞</text>
+
+  <!-- Core 5-state arrows -->
+  <line x1="90" y1="74" x2="145" y2="74" stroke="var(--ink2)" stroke-width="1.5" marker-end="url(#c2st-arr-ink)"/>
+  <line x1="592" y1="74" x2="665" y2="74" stroke="var(--ink2)" stroke-width="1.5" marker-end="url(#c2st-arr-ink)"/>
+  <text x="628" y="67" text-anchor="middle" font-size="10.5" fill="var(--muted)">完成/出错</text>
+
+  <!-- 就绪 <-> 执行 -->
+  <line x1="262" y1="67" x2="475" y2="67" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#c2st-arr)"/>
+  <text x="368" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--teal2)">进程调度（分派 CPU）</text>
+  <line x1="478" y1="86" x2="265" y2="86" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#c2st-arr)"/>
+  <text x="368" y="102" text-anchor="middle" font-size="11" fill="var(--muted)">时间片用完 / 高优先级抢占</text>
+
+  <!-- 执行 -> 活动阻塞 (RED highlight: self-initiated!) -->
+  <path d="M518 98 L448 142" stroke="var(--red)" stroke-width="2" fill="none" marker-end="url(#c2st-arr-red)"/>
+  <text x="488" y="136" font-size="11" font-weight="700" fill="var(--red)">I/O请求/wait(仅自身)</text>
+
+  <!-- 活动阻塞 -> 活动就绪 -->
+  <path d="M330 148 L244 101" stroke="var(--amber)" stroke-width="1.7" fill="none" marker-end="url(#c2st-arr-amb)"/>
+  <text x="275" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="var(--amber)">I/O完成/唤醒</text>
+
+  <!-- 挂起 / 激活 arrows -->
+  <!-- 活动就绪 <-> 静止就绪 -->
+  <line x1="186" y1="98" x2="186" y2="223" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#c2st-arr)"/>
+  <text x="172" y="170" text-anchor="end" font-size="11" fill="var(--teal)">挂起</text>
+  <line x1="224" y1="226" x2="224" y2="101" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#c2st-arr)"/>
+  <text x="234" y="170" font-size="11" fill="var(--teal)">激活</text>
+
+  <!-- 活动阻塞 <-> 静止阻塞 -->
+  <line x1="368" y1="176" x2="368" y2="223" stroke="var(--amber)" stroke-width="1.5" marker-end="url(#c2st-arr-amb)"/>
+  <text x="360" y="205" text-anchor="end" font-size="11" fill="var(--amber)">挂起</text>
+  <line x1="406" y1="226" x2="406" y2="179" stroke="var(--red)" stroke-width="1.8" marker-end="url(#c2st-arr-red)"/>
+  <text x="414" y="205" font-size="11" font-weight="700" fill="var(--red)">激活(→活动阻塞!)</text>
+
+  <!-- 静止阻塞 -> 静止就绪 -->
+  <line x1="330" y1="248" x2="265" y2="248" stroke="var(--amber)" stroke-width="1.6" marker-end="url(#c2st-arr-amb)"/>
+  <text x="297" y="241" text-anchor="middle" font-size="10.5" fill="var(--amber)">I/O完成</text>
+
+  <!-- 执行 -> 静止就绪 (挂起) -->
+  <path d="M560 98 C606 175, 578 282, 265 264" stroke="var(--teal)" stroke-width="1.4" stroke-dasharray="5 3" fill="none" marker-end="url(#c2st-arr)"/>
+  <text x="535" y="246" text-anchor="middle" font-size="11" fill="var(--teal2)">执行态挂起→静止就绪</text>
+</svg>
+<figcaption>图 2-2 · 进程七态模型完整转换图（严记两铁坑：① 静止阻塞激活→活动阻塞；② 执行态挂起→静止就绪）</figcaption>
+</figure>
 <div class="table-wrap">
   <table>
     <thead>

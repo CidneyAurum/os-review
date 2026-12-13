@@ -127,6 +127,84 @@
   <div class="fx">【单缓冲】每块平均处理时间 = max(C, T) + M<br>【双缓冲】每块平均处理时间 = max(C + M, T)</div>
   <div class="fx-note">⚠️ 极易写反！单缓冲是 max(C, T) 在外加 M；双缓冲是 C+M 在括号里面和 T 取 max！</div>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg">
+  <!-- Section 1: Single Buffer -->
+  <text x="16" y="24" font-size="13" font-weight="700" fill="var(--teal2)">① 单缓冲（T=100, M=50, C=50）→ 每块周期 = max(C, T) + M = 150μs</text>
+  <text x="16" y="58" font-size="11.5" fill="var(--muted)">磁盘读 T</text>
+  <text x="16" y="90" font-size="11.5" fill="var(--muted)">传送 M</text>
+  <text x="16" y="122" font-size="11.5" fill="var(--muted)">CPU 算 C</text>
+
+  <!-- Scale: 50us = 70px, x0 = 90 -->
+  <!-- Block 1: T[0..100] x=90..230, M[100..150] x=230..300, C[150..200] x=300..370 -->
+  <rect x="90" y="40" width="140" height="24" rx="4" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="160" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal2)">T1 (100)</text>
+  <rect x="230" y="72" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="265" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="var(--amber)">M1(50)</text>
+  <rect x="300" y="104" width="70" height="24" rx="4" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="335" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">C1(50)</text>
+
+  <!-- Block 2: T2[150..250] x=300..440 (parallel with C1!), M2[250..300] x=440..510, C2[300..350] x=510..580 -->
+  <rect x="300" y="40" width="140" height="24" rx="4" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="370" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal2)">T2 (100) ∥ C1</text>
+  <rect x="440" y="72" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="475" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="var(--amber)">M2(50)</text>
+  <rect x="510" y="104" width="70" height="24" rx="4" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="545" y="120" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">C2(50)</text>
+
+  <!-- Block 3 start -->
+  <rect x="510" y="40" width="140" height="24" rx="4" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="580" y="56" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal2)">T3 (100) ∥ C2</text>
+  <rect x="650" y="72" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="685" y="88" text-anchor="middle" font-size="11" font-weight="600" fill="var(--amber)">M3(50)</text>
+
+  <line x1="16" y1="145" x2="744" y2="145" stroke="var(--line2)" stroke-dasharray="5 4"/>
+
+  <!-- Section 2: Double Buffer -->
+  <text x="16" y="170" font-size="13" font-weight="700" fill="var(--amber)">② 双缓冲（Buf1 / Buf2 交替）→ 每块周期 = max(C + M, T) = 100μs（完全流水！）</text>
+  <text x="16" y="204" font-size="11.5" fill="var(--muted)">磁盘读 T</text>
+  <text x="16" y="236" font-size="11.5" fill="var(--muted)">M + C</text>
+
+  <!-- Continuous T1, T2, T3, T4 -->
+  <rect x="90" y="186" width="140" height="24" rx="4" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="160" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal2)">T1→Buf1 (100)</text>
+  <rect x="230" y="186" width="140" height="24" rx="4" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="300" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal)">T2→Buf2 (100)</text>
+  <rect x="370" y="186" width="140" height="24" rx="4" fill="var(--tealsoft)" stroke="var(--teal)"/>
+  <text x="440" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal2)">T3→Buf1 (100)</text>
+  <rect x="510" y="186" width="140" height="24" rx="4" fill="var(--wash)" stroke="var(--teal)"/>
+  <text x="580" y="202" text-anchor="middle" font-size="11" font-weight="600" fill="var(--teal)">T4→Buf2 (100)</text>
+
+  <!-- Continuous M+C in parallel -->
+  <rect x="230" y="218" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="265" y="234" text-anchor="middle" font-size="10.5" fill="var(--amber)">M1</text>
+  <rect x="300" y="218" width="70" height="24" rx="4" fill="var(--surface2)" stroke="var(--ink2)"/>
+  <text x="335" y="234" text-anchor="middle" font-size="10.5" fill="var(--ink)">C1</text>
+
+  <rect x="370" y="218" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="405" y="234" text-anchor="middle" font-size="10.5" fill="var(--amber)">M2</text>
+  <rect x="440" y="218" width="70" height="24" rx="4" fill="var(--surface2)" stroke="var(--ink2)"/>
+  <text x="475" y="234" text-anchor="middle" font-size="10.5" fill="var(--ink)">C2</text>
+
+  <rect x="510" y="218" width="70" height="24" rx="4" fill="var(--ambersoft)" stroke="var(--amber)"/>
+  <text x="545" y="234" text-anchor="middle" font-size="10.5" fill="var(--amber)">M3</text>
+  <rect x="580" y="218" width="70" height="24" rx="4" fill="var(--surface2)" stroke="var(--ink2)"/>
+  <text x="615" y="234" text-anchor="middle" font-size="10.5" fill="var(--ink)">C3</text>
+
+  <!-- Time labels -->
+  <g font-size="11" fill="var(--muted)" text-anchor="middle" font-family="var(--mono)">
+    <text x="90" y="268">0</text>
+    <text x="230" y="268">100</text>
+    <text x="300" y="268">150</text>
+    <text x="370" y="268">200</text>
+    <text x="440" y="268">250</text>
+    <text x="510" y="268">300</text>
+    <text x="580" y="268">350</text>
+    <text x="650" y="268">400μs</text>
+  </g>
+</svg>
+<figcaption>图 7-1 · 教材 P242–243 单缓冲 vs 双缓冲并行时间轴对比（一眼看懂为何单缓冲 M 在 max 外、双缓冲 M 在 max 内！）</figcaption>
+</figure>
 
 <h3>为什么是这两个公式？（30 秒秒懂不死背）</h3>
 <ul>
@@ -178,6 +256,43 @@
   <div class="callout-title">🔥 往年真题判断改错第 1 题原考点：设备分配顺序绝不能反！</div>
   <p>设备分配过程<strong>只能严格按「先分配设备 → 再分配设备控制器 → 最后分配通道」</strong>的固定顺序执行，<strong>绝不能反向</strong>（先通道→再控制器→最后设备）！否则：① 交叉逆序申请不可抢占资源会破坏按序分配原则，极易形成循环等待引发<strong>死锁</strong>；② 先占着共享稀缺的通道等待慢速设备会极大浪费通道资源。</p>
 </div>
+<figure class="diagram">
+<svg viewBox="0 0 720 130" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c7a-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c7a-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c7a-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c7a-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <rect x="20" y="24" width="110" height="44" rx="8" fill="var(--surface2)" stroke="var(--ink2)"/>
+  <text x="75" y="51" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">请求进程</text>
+
+  <rect x="184" y="24" width="132" height="44" rx="8" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="250" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal2)">① 分配物理设备</text>
+
+  <rect x="370" y="24" width="144" height="44" rx="8" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="442" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--teal2)">② 分配设备控制器</text>
+
+  <rect x="568" y="24" width="132" height="44" rx="8" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.8"/>
+  <text x="634" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--amber)">③ 分配通道</text>
+
+  <line x1="130" y1="46" x2="180" y2="46" stroke="var(--teal)" stroke-width="2" marker-end="url(#c7a-arr)"/>
+  <line x1="316" y1="46" x2="366" y2="46" stroke="var(--teal)" stroke-width="2" marker-end="url(#c7a-arr)"/>
+  <line x1="514" y1="46" x2="564" y2="46" stroke="var(--amber)" stroke-width="2" marker-end="url(#c7a-arr-amb)"/>
+
+  <path d="M634 74 C634 102, 250 102, 250 74" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 3" fill="none" marker-end="url(#c7a-arr-red)"/>
+  <text x="442" y="118" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--red)">✕ 严禁反向（先通道→再控制器→后设备），破坏按序分配极易死锁！</text>
+</svg>
+<figcaption>图 7-2 · 设备分配唯一合法顺序（往年 A 卷判断改错第 1 题原考点）</figcaption>
+</figure>
 
 <h2 id="s5">本章必考计算与简答大题</h2>
 

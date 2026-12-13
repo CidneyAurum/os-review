@@ -929,6 +929,38 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface2) 42%, t
   text-align: center;
 }
 
+/* 原理图示卡片 <figure class="diagram"> */
+figure.diagram {
+  margin: 20px 0 24px;
+  padding: 16px 18px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 6px 20px rgba(16, 32, 29, .04);
+  overflow-x: auto;
+  break-inside: avoid;
+}
+
+figure.diagram svg {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  font-family: var(--sans);
+}
+
+figure.diagram figcaption {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
 .formula .fx {
   font-family: var(--mono);
   font-size: 16px;
@@ -1632,7 +1664,7 @@ html[data-theme="dark"] .chip.is-active { color: #07110f; }
   .page { max-width: 100% !important; padding: 0 !important; }
   details { border: 1px solid #ccc; }
   details > .details-body { display: block !important; }
-  .card, .sheet, .exam, .qcard, .callout, .formula {
+  .card, .sheet, .exam, .qcard, .callout, .formula, figure.diagram {
     break-inside: avoid;
     box-shadow: none !important;
   }

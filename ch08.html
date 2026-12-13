@@ -135,6 +135,75 @@
 </div>
 
 <h3>多级目录按路径查找步骤（课件第 63 页 <code>/usr/ast/mbox</code> 模板）</h3>
+<figure class="diagram">
+<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="c8d-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--teal)"/>
+    </marker>
+    <marker id="c8d-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--amber)"/>
+    </marker>
+    <marker id="c8d-arr-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--red)"/>
+    </marker>
+    <marker id="c8d-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L9 5L1 8.5z" fill="var(--ink2)"/>
+    </marker>
+  </defs>
+  <!-- Box 1: Root Dir -->
+  <rect x="14" y="28" width="112" height="114" rx="8" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="70" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal2)">根目录 /</text>
+  <line x1="14" y1="56" x2="126" y2="56" stroke="var(--line)"/>
+  <text x="70" y="76" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">4 | bin</text>
+  <rect x="22" y="86" width="96" height="22" rx="4" fill="var(--tealsoft)"/>
+  <text x="70" y="101" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--teal2)">6 | usr</text>
+  <text x="70" y="126" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">8 | tmp</text>
+
+  <!-- Box 2: inode 6 -->
+  <rect x="156" y="64" width="84" height="58" rx="8" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="198" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">inode 6</text>
+  <text x="198" y="106" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">块号: 132</text>
+
+  <!-- Box 3: Block 132 (/usr) -->
+  <rect x="270" y="28" width="114" height="114" rx="8" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="327" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal2)">块 132 (/usr)</text>
+  <line x1="270" y1="56" x2="384" y2="56" stroke="var(--line)"/>
+  <text x="327" y="76" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">19 | dick</text>
+  <rect x="278" y="86" width="98" height="22" rx="4" fill="var(--tealsoft)"/>
+  <text x="327" y="101" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--teal2)">26 | ast</text>
+  <text x="327" y="126" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">45 | bal</text>
+
+  <!-- Box 4: inode 26 -->
+  <rect x="414" y="64" width="84" height="58" rx="8" fill="var(--ambersoft)" stroke="var(--amber)" stroke-width="1.5"/>
+  <text x="456" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--amber)">inode 26</text>
+  <text x="456" y="106" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--ink)">块号: 496</text>
+
+  <!-- Box 5: Block 496 (/usr/ast) -->
+  <rect x="528" y="28" width="120" height="114" rx="8" fill="var(--surface2)" stroke="var(--teal)" stroke-width="1.5"/>
+  <text x="588" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal2)">块 496 (/usr/ast)</text>
+  <line x1="528" y1="56" x2="648" y2="56" stroke="var(--line)"/>
+  <text x="588" y="76" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">64 | grants</text>
+  <rect x="536" y="86" width="104" height="22" rx="4" fill="var(--redsoft)"/>
+  <text x="588" y="101" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--mono)" fill="var(--red)">60 | mbox</text>
+  <text x="588" y="126" text-anchor="middle" font-size="11" font-family="var(--mono)" fill="var(--muted)">17 | src</text>
+
+  <!-- Box 6: inode 60 -->
+  <rect x="674" y="64" width="74" height="58" rx="8" fill="var(--tealsoft)" stroke="var(--teal)" stroke-width="1.8"/>
+  <text x="711" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal2)">inode 60</text>
+  <text x="711" y="106" text-anchor="middle" font-size="10.5" fill="var(--ink)">目标文件</text>
+
+  <!-- Arrows -->
+  <line x1="126" y1="95" x2="153" y2="95" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#c8d-arr)"/>
+  <line x1="240" y1="95" x2="267" y2="95" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#c8d-arr-amb)"/>
+  <line x1="384" y1="95" x2="411" y2="95" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#c8d-arr)"/>
+  <line x1="498" y1="95" x2="525" y2="95" stroke="var(--amber)" stroke-width="1.8" marker-end="url(#c8d-arr-amb)"/>
+  <line x1="648" y1="95" x2="671" y2="95" stroke="var(--red)" stroke-width="1.8" marker-end="url(#c8d-arr-red)"/>
+
+  <text x="380" y="174" text-anchor="middle" font-size="11.5" fill="var(--muted)">目录项仅存「文件名 + inode 号」，逐级交替读“目录数据块 → 磁盘 inode”</text>
+</svg>
+<figcaption>图 8-1 · UNIX 多级树形目录按路径查找 /usr/ast/mbox 的访盘链路（课件第 63 页经典图）</figcaption>
+</figure>
 <ol class="steps">
   <li>从内存根目录（或根目录 inode 1）读根目录数据块，查找 <code>usr</code>，获得其索引节点号 <code>6</code>；</li>
   <li>读磁盘 <code>6</code> 号索引节点，获得 <code>/usr</code> 目录文件所在数据块号（如块 <code>132</code>）；</li>
