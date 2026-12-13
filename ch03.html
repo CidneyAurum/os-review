@@ -112,12 +112,12 @@
 
 <h2 id="s1">三级调度与核心计算公式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：三级调度 &amp; 这几个时间指标是什么意思</div>
+  <div class="callout-title">打个比方：三级调度 &amp; 客服小祥的时间指标</div>
   <ul>
-    <li><strong>三级调度</strong>：<strong>高级调度</strong>决定把哪个外存作业放进内存（频率最低）；<strong>中级调度</strong>负责内存不够时把进程换出到外存、空了再换回来；<strong>低级调度</strong>每几毫秒挑一个就绪进程上 CPU（频率最高）。</li>
-    <li><strong>周转时间 T</strong> = 完成时刻 − 到达时刻（从进门到办完总共耗了多久）。</li>
-    <li><strong>带权周转时间 W = T / S</strong> = 总耗时 ÷ 真正干活的时间。打客服本来 1 分钟就能问完的事，硬让你听 9 分钟彩铃（总耗 10 分钟），<code>W = 10</code>，体验极差；办 10 分钟的复杂业务总耗 12 分钟，<code>W = 1.2</code>，其实挺合理。所以 W 越接近 1 越好。</li>
-    <li><strong>响应比 R = 1 + (已等待 / 需服务)</strong>：等得越久分子越大，本身越短分母越小，综合衡量谁最该先上。</li>
+    <li><strong>三级调度</strong>：大祥老师进客服中心签合同入职 = <strong>高级调度</strong>（外存→内存，频率最低）；工位满了让部分人先居家待命 = <strong>中级调度</strong>；戴上耳麦毫秒级切下一个投诉电话 = <strong>低级调度</strong>（频率最高）。</li>
+    <li><strong>周转时间 T</strong> = 挂断时刻 − 进线时刻（总共耗了多久）。</li>
+    <li><strong>带权周转时间 W = T / S</strong> = 总耗时 ÷ 实际解决时间。本来 1 分钟就能问完的快递，硬让你听 9 分钟彩铃（总耗 10m），<code>W = 10</code>，谁听了不红温；办 10 分钟复杂业务总耗 12m，<code>W = 1.2</code>，其实挺合理。所以 W 越接近 1 越好。</li>
+    <li><strong>响应比 R = 1 + (已等待 / 需服务)</strong> = 客户的“红温倍数”，等越久分子越大、本身越短分母越小。</li>
   </ul>
 </div>
 <ul>
@@ -188,13 +188,13 @@
 
 <h2 id="s2">经典调度算法全对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：6 种调度算法的区别</div>
+  <div class="callout-title">打个比方：6 种调度算法（客服小祥接单）</div>
   <ul>
-    <li><strong>FCFS</strong>：先来先办。前面来个大任务占一小时，后面十个一分钟的小任务全干等。</li>
-    <li><strong>SJF</strong>：专挑短的先做，平均周转时间最短；但如果不断来短任务，长任务会一直被插队到饿死。</li>
-    <li><strong>HRRN</strong>：比 <code>R = 1 + 等待/运行</code>。等得一样久时倾向短作业，一样长时倾向早到的；就算任务大一点，只要等得够久（比如例题里 30m 的 B 反超刚来 10m 的 20m 任务 D），R 涨上去照样排前面，不会饿死。</li>
-    <li><strong>RR（时间片轮转）</strong>：每人轮流用一小段时间片，时间一到不管干完没，礼貌切下一个。</li>
-    <li><strong>MFQ（多级反馈队列）</strong>：设几级队列，优先级从高到低、时间片从短到长。新进程先进 Q1，短任务一个时间片就跑完走了；跑不完的长任务自动降级去下面慢慢跑——不用提前预测运行时间，短任务和长任务自动分流。</li>
+    <li><strong>FCFS</strong>：死板按顺序接。排头遇到孙笑川打进来胡扯 1 小时，后面十个只问一句“发货没”的全堵死。</li>
+    <li><strong>SJF</strong>：专挑 1 分钟小单接，平均周转时间最短；但如果源源不断来小单，大单子会被插队到饿死。</li>
+    <li><strong>HRRN</strong>：比红温倍数 <code>R = 1 + 等待/运行</code>。等得一样久时倾向小单，一样大时倾向早到的；就算单子大一点，只要晾得够久（比如例题里 30m 的 B 反超刚来 10m 的 20m 小单 D），R 涨上去照样排前面，谁都不饿死。</li>
+    <li><strong>RR（时间片轮转）</strong>：每人轮流聊完一个时间片，时间一到不管讲完没，客服小祥礼貌挂起切下一位。</li>
+    <li><strong>MFQ（多级反馈队列）</strong>：开几条优先级递减、时间片递增的通道（Q1/Q2/Q3）。新来电全进 Q1，一句话能解决的直接走人；扯皮超 1 分钟的自动降级转接去 Q2、Q3 慢慢耗——不用提前猜要聊多久，短单和长单自动分流。</li>
   </ul>
   <figure class="meme-card">
     <img src="assets/memes/ch03.jpg" alt="客服小祥：感谢您让我占用的宝贵时间" loading="lazy">

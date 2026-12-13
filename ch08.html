@@ -112,9 +112,9 @@
 
 <h2 id="s1">文件目录的两种形式：FCB vs 索引节点（inode）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：为什么把 FCB 拆成「目录项 + inode」能省这么多访盘</div>
-  <p>传统目录把每个文件 64B 的完整属性全塞进目录里，一块 512B 盘块只能放 8 项，查 256 个文件平均要翻 16.5 块硬盘。</p>
-  <p>UNIX 把文件名和详细属性拆开：目录里<strong>只放「文件名 + inode 编号」</strong>（比如 10B），一块盘块能塞 51 项，查目录平均只翻 3 块左右，找到编号后再读 1 次磁盘 inode 就行，访盘次数直接砍到 4 次。</p>
+  <div class="callout-title">打个比方：查「孙笑川的背锅档案」（FCB vs inode）</div>
+  <p>老 FCB 目录相当于把每个人的 64B 全套体检报告和黑历史全印在通讯录里，厚得像砖头，一块 512B 盘块只印 8 人，查 256 人平均翻 16.5 块硬盘。</p>
+  <p>UNIX 把名字和详细档案拆开：通讯录里<strong>只印「姓名 + inode 编号」</strong>（10B），一块盘块能塞 51 人，翻 3 块找到编号再去档案柜抽 1 次详细档案就行，访盘次数直接砍到 4 次。</p>
   <figure class="meme-card">
     <img src="assets/memes/ch08.jpg" alt="懒得喷" loading="lazy">
     <figcaption>UNIX 看完“把 64B 全套属性直接塞进目录里翻 16.5 块盘”的老设计后</figcaption>
@@ -133,11 +133,11 @@
 
 <h2 id="s2">文件目录的三种组织方式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：目录结构、相对路径、硬链接与软链接</div>
+  <div class="callout-title">打个比方：目录结构 &amp; 侯国玉的外号（硬链接 vs 软链接）</div>
   <ul>
     <li><strong>单级 → 二级 → 多级树形</strong>：全系统扔一个文件夹（不能重名）→ 按用户分文件夹 → 文件夹套文件夹。</li>
-    <li><strong>相对路径</strong>：从当前所在目录往下找，少走前面几层，目的是加快检索速度。</li>
-    <li><strong>硬链接 vs 软链接</strong>：硬链接是给同一个文件起多个名字，全指向<strong>同一个 inode</strong>，只有把所有名字都删光（<code>count = 0</code>）文件才真删；软链接就是 Windows 桌面快捷方式，里头只存了路径字符串，原文件一删就失效。</li>
+    <li><strong>相对路径</strong>：从当前目录往下找，少走前面几层，加快检索速度。</li>
+    <li><strong>硬链接 vs 软链接</strong>：<strong>硬链接</strong>就像侯国玉同时挂着“电棍 / otto / 稳健棍”几个外号，底层全指向<strong>同一张身份证（同一个 inode）</strong>，注销一个马甲本人照样直播，全注销（<code>count = 0</code>）才真删；<strong>软链接</strong>就是桌面快捷方式，里头只存路径字符串，原文件一删直接 404。</li>
   </ul>
 </div>
 <div class="table-wrap">

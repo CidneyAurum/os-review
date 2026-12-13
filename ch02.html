@@ -114,9 +114,9 @@
 
 <h2 id="s1">前趋图与程序的并发执行</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：前趋图 &amp; 为什么并发会算错数</div>
-  <p><strong>前趋图</strong>就是任务依赖图，箭头表示“干完前面才能干后面”，<strong>绝不能画成环</strong>（不然互相死等，谁也开不了头）。没被箭头连在一起的两个节点可以并发执行。</p>
-  <p><strong>为什么并发会不可再现？</strong>假如共享变量 <code>counter = 100</code>，进程 A 想 <code>+1</code>，进程 B 想 <code>-1</code>。如果不加控制，俩人同时读到 <code>100</code>，A 算完写回 <code>101</code>，B 后写回 <code>99</code> 把 A 覆盖了——明明加一次减一次，结果变成了 <code>99</code>。谁先写谁后写全看调度运气，结果每次可能都不一样。</p>
+  <div class="callout-title">打个比方：前趋图 &amp; 并发为什么会算错账</div>
+  <p><strong>前趋图</strong>就像大祥老师组乐队的排练顺序：先拉人 → 再写歌 → 最后登台，<strong>绝不能画成环</strong>（总不能要求先登台再拉人）。没被箭头连在一起的两件事可以并发干。</p>
+  <p><strong>并发为什么会不可再现？</strong>假如乐队经费账本上写着 <code>100</code> 块，爱音想存 1 块、爽世想扣 1 块。俩人没商量同时看账本都读到 <code>100</code>，爱音写回 <code>101</code>，爽世后写回 <code>99</code> 把爱音覆盖了——明明一加一减，账本莫名其妙少一块，结果全看谁后写。</p>
 </div>
 <ul>
   <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
@@ -190,11 +190,11 @@
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：七态模型 &amp; 最容易错的「静止阻塞激活」</div>
+  <div class="callout-title">打个比方：七态模型 &amp; 最容易错的「静止阻塞激活」</div>
   <ul>
-    <li><strong>就绪 / 执行 / 阻塞</strong>：就绪是“万事俱备，就差 CPU 叫号”；执行是“正在占着 CPU 干活”；阻塞是“干到一半等 I/O 或等资源卡住了”，只能<strong>自己主动交出 CPU</strong>（所以「执行→阻塞」仅由进程自身决定，而且必定触发重新调度）。等事件到了被唤醒，也得先回<strong>就绪态</strong>排队，绝不能直接跳进执行态。</li>
-    <li><strong>挂起（静止态）</strong>：内存实在塞不下了，系统把一部分进程先挪到硬盘（外存）里歇着。</li>
-    <li><strong>最容易选错的坑：静止阻塞执行「激活」后变什么？</strong>答案是<strong>活动阻塞</strong>！道理很简单：你本来就在等快递（阻塞），只是临时被请到门外坐着（静止）；现在叫你回屋里（激活），你的快递还没到呢，当然还是在屋里继续等快递（活动阻塞），怎么可能直接进执行态。</li>
+    <li><strong>就绪 / 执行 / 阻塞</strong>：波奇酱背着吉他站在 STARRY 后台发抖等上台 = <strong>活动就绪</strong>；上台开弹 = <strong>执行态</strong>；弹到一半弦断了只能自己主动下台修弦 = <strong>活动阻塞</strong>（所以「执行→阻塞」仅由自身决定，让出舞台必触发调度）。修好弦被虹夏喊醒也得先回后台排队（就绪），不可能直接把台上主唱踹下去。</li>
+    <li><strong>挂起（静止态）</strong>：后台人太多太挤（内存告急），波奇酱钻进<strong>完熟芒果纸箱</strong>滚到店外马路牙子（外存）。</li>
+    <li><strong>必考坑点「静止阻塞激活 → 活动阻塞」</strong>：她本来<strong>弦就断着（阻塞）</strong>缩在店外芒果箱里（静止阻塞）。现在后台空了，虹夏把她连人带箱子搬回店里（激活）——<strong>弦还没换呢！</strong> 进屋照样得先修弦（活动阻塞），怎么可能直接上台弹。</li>
   </ul>
 </div>
 <figure class="diagram">
@@ -335,9 +335,9 @@
 
 <h2 id="s5">线程（轻量级进程）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：进程 vs 线程，ULT vs KLT</div>
-  <p>把<strong>进程</strong>看成一家公司（占独立内存空间和资源），<strong>线程</strong>看成公司里的员工（共用办公室，真正干活的调度单位）。只切换同公司员工，比重新注册一家新公司（切进程）省事得多。</p>
-  <p><strong>用户级线程（ULT）</strong>是公司内部自己排班，操作系统内核压根看不见里面的员工，只要有一个员工做系统调用卡住了，内核直接把整个公司全挂起；<strong>内核级线程（KLT）</strong>是内核亲自给每个员工建档，一个卡住不影响同事，还能分到多核 CPU 上真并行。</p>
+  <div class="callout-title">打个比方：进程 vs 线程，ULT vs KLT</div>
+  <p><strong>进程</strong>是一整支乐队（独立租排练房和预算 = 资源分配单位），<strong>线程</strong>是队里的 5 个乐手（共用排练房、各干各的 = 调度单位）。换歌时让同队乐手轮流上，比每次都解散重组一支新乐队省事得多。</p>
+  <p><strong>用户级线程（ULT）</strong>是乐队私下排班，Livehouse 老板（内核）只认乐队整体，主唱一卡壳老板直接拉全队闸；<strong>内核级线程（KLT）</strong>是老板给每个乐手单独签合同，一个请假不影响队友，还能分到多核舞台真并行。</p>
 </div>
 <p>引入线程的目的是<strong>降低进程并发创建与切换的系统开销，提高系统并发度</strong>。<strong>进程是系统资源分配的基本单位，线程是 CPU 调度的基本单位</strong>。线程不拥有独立地址空间，仅持有少量必需资源（TCB、PC、寄存器、栈）。</p>
 <div class="table-wrap">
