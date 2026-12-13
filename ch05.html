@@ -112,19 +112,15 @@
 
 <h2 id="s1">动态分区分配、回收与算法对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：动态分区 &amp; 静态重定位</div>
-  <p>动态分区像房东拿隔板把长廊按需切成单间：</p>
+  <div class="callout-title">通俗理解：拿具体数字看懂 FF/BF/WF、静态重定位与紧凑</div>
+  <p><strong>1. FF / BF / WF 怎么挑空闲区</strong>：假设内存空着 3 块：1 号 <code>30KB</code>、2 号 <code>100KB</code>、3 号 <code>20KB</code>，现在来了个进程要 <strong><code>18KB</code></strong>：</p>
   <ul>
-    <li><strong>首次适应（FF）</strong>：从 1 号门往后找，遇到第一间够大的就切，顺便把后头的大客厅留下来了。</li>
-    <li><strong>最佳适应（BF）</strong>：专挑最贴身的小房间切，看着很省，结果切完走廊里全是连床都塞不进的边角缝（微小外部碎片）。</li>
-    <li><strong>最坏适应（WF）</strong>：专挑大客厅下手，三两下把大房间全切碎，大客户来了没地方住。</li>
-    <li><strong>静态重定位 vs 紧凑</strong>：静态重定位装进去就把地址写死了，就像拉着物理内存说<strong>「是一輩子喔？一輩子」</strong>，装完就再也不能挪窝；动态运行时装入靠重定位寄存器，内存碎了改个基址就能整体挪齐（紧凑）。</li>
-    <li><strong>回收 4 种合并</strong>：退房时瞄一眼上下邻居空不空，空着就一锤子拆墙合并成大间。</li>
+    <li><strong>首次适应（FF）</strong>：从头往后找第一个 ≥ 18KB 的 → 选 <strong>1 号(30KB)</strong>，切完剩 12KB，顺便保住了 100KB 大块；</li>
+    <li><strong>最佳适应（BF）</strong>：挑最小但刚好够装的 → 选 <strong>3 号(20KB)</strong>，切完<strong>只剩 2KB 碎缝</strong>，谁也塞不进去（微小外部碎片）；</li>
+    <li><strong>最坏适应（WF）</strong>：挑最大的切 → 选 <strong>2 号(100KB)</strong>，切几次全内存就没完整大块了。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch05.jpg" alt="是一辈子喔？一辈子" loading="lazy">
-    <figcaption>静态重定位（可重定位装入）：一旦装进内存地址就定死了，装入后一辈子都不能移动</figcaption>
-  </figure>
+  <p><strong>2. 静态重定位 vs 动态运行时装入 + 紧凑</strong>：代码要访问逻辑地址 <code>5</code>，装进内存起点 <code>1000</code> 后实际物理地址是 <code>1005</code>。<strong>静态重定位</strong>装入时直接把代码里的 <code>5</code> 永久改死成 <code>1005</code>，装完就再也不能移动；<strong>动态运行时装入</strong>不改代码，只在<strong>重定位寄存器</strong>里存起点 <code>1000</code>，每次运行现算 <code>1000 + 5</code>。内存碎了可以把程序整体挪到 <code>2000</code> 拼出大空地（<strong>紧凑</strong>），只把重定位寄存器改成 <code>2000</code> 即可。</p>
+  <p><strong>3. 回收 4 种合并</strong>：释放一块内存时看紧挨着的上邻居和下邻居空不空——仅上空或仅下空就合入（表项数不变），<strong>上下都空就三合一（表项数 -1）</strong>，上下都占着就单增一条空闲项（表项数 +1）。</p>
 </div>
 <ul>
   <li><strong>三种装入与重定位</strong>：绝对装入（编译定死）；可重定位装入/静态重定位（装入时一次改完，<strong>装入后不可移动</strong>）；<strong>动态运行时装入</strong>（指令执行访存时由硬件<strong>重定位寄存器 = 基址 + 逻辑地址</strong>转换，<strong>支持紧凑移动</strong>）。</li>

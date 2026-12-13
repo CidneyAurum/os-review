@@ -113,8 +113,8 @@
 
 <h2 id="s1">核心概念与三大作用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方</div>
-  <p>刚装好的电脑硬件就是裸机，连开机先干嘛都不知道。<strong>操作系统</strong>就像电棍直播间的房管：对外给水友提供发弹幕点歌的入口（用户接口），对内管带宽、麦序和内存怎么分（资源管理），让你点个图标就能用，不用自己去焊电路板（硬件抽象）。</p>
+  <div class="callout-title">通俗理解</div>
+  <p>刚装好的电脑硬件就是裸机，连开机后先运行哪段代码都不知道。<strong>操作系统</strong>就是夹在硬件和应用软件之间的大管家：对下管理 CPU、内存、硬盘和外设怎么分配（资源管理），对上提供桌面、命令行和系统调用（用户接口），让你点图标就能用，不用操心底层硬件怎么操作（硬件抽象）。</p>
 </div>
 <p><strong>操作系统（OS）</strong>是紧贴在<strong>裸机</strong>（没有任何软件支持的计算机）之上的最底层<strong>系统软件</strong>。计算机软件自底向上层次为：<code>裸机 → 操作系统 → 编译/编辑/装配等系统工具 → 各类应用软件</code>。</p>
 <ul>
@@ -125,12 +125,12 @@
 
 <h2 id="s2">发展历程与四大类型</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：四种系统（电棍直播视角）</div>
+  <div class="callout-title">通俗理解：四种系统怎么区分</div>
   <ul>
-    <li><strong>单道批处理</strong>：侯国玉打把大乱斗，等外卖那半小时直接挂机黑屏干坐着，CPU 白白闲着。</li>
-    <li><strong>多道批处理</strong>：等外卖爬楼（I/O）的工夫顺手切屏开把斗地主（CPU）。注意<strong>只有一个侯国玉，同一秒只能按一个键盘（微观串行）</strong>，但一晚上俩活全干完了（宏观并行），缺点是交上去水友没法中途插嘴指挥（无交互）。</li>
-    <li><strong>分时系统</strong>：直播间 100 条弹幕每人轮流念 <strong>20ms（时间片）</strong>，切得快到每个水友都以为棍哥在跟自己单聊。</li>
-    <li><strong>实时系统</strong>：残血按金身/闪现，必须在<strong>截止时间</strong>前按出来，晚 1ms 直接黑白屏回泉水（硬实时），赛后战犯统一算孙笑川头上；订票晚半秒顶多挨骂，叫软实时。</li>
+    <li><strong>单道批处理</strong>：内存一次只装 1 个作业。作业等硬盘读写（I/O）时，CPU 就在旁边闲等，资源利用率很低。</li>
+    <li><strong>多道批处理</strong>：内存同时装多个作业。A 在做 I/O 时，CPU 马上切去算 B。注意<strong>单核 CPU 同一瞬间只能算 1 个作业（微观串行）</strong>，但在一段时间里多个作业交替推进（宏观并行），吞吐量大；缺点是提交后不能中途干预（无交互）。</li>
+    <li><strong>分时系统</strong>：把 CPU 切成很短的<strong>时间片</strong>（如 20ms），轮流分给每个用户终端。切换极快，每个人都感觉独占一台电脑，交互性强。</li>
+    <li><strong>实时系统</strong>：必须在严格的<strong>截止时间</strong>前完成响应。错过截止时间会出严重事故的叫硬实时（如工业控制、飞控）；偶尔慢一点只影响体验的叫软实时（如订票系统）。</li>
   </ul>
 </div>
 <p>手工阶段存在两大根本矛盾：<strong>人机矛盾</strong>（人工装卸纸带使 CPU 长期空等）和 <strong>CPU 与 I/O 速度不匹配矛盾</strong>（由此催生了脱机 I/O、通道技术与缓冲技术；注意脱机 I/O 在外围控制机控制下完成，脱离主机控制）。</p>
@@ -216,12 +216,12 @@
 
 <h2 id="s3">操作系统的四大基本特征</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：四大特征</div>
+  <div class="callout-title">通俗理解：四大基本特征</div>
   <ul>
-    <li><strong>并发 vs 并行</strong>：侯国玉<strong>一个人</strong>边补刀边喷弹幕（这一秒按 Q、下一秒喊“说的道理”，轮流交替）= <strong>并发</strong>；和山泥若双排<strong>同一秒一起开大</strong> = <strong>并行</strong>。单核 CPU 跑多个程序只能叫并发。</li>
-    <li><strong>共享</strong>：直播间只有一个连麦位必须排队 = <strong>互斥共享</strong>（打印机）；十万水友一起看同一块屏幕 = <strong>同时访问</strong>（磁盘、只读文件）。</li>
-    <li><strong>虚拟</strong>：明明只有 1 颗 CPU，轮流切得快到让你以为独享（时分复用）；内存不够用硬盘顶着让你以为内存很大（空分复用）。</li>
-    <li><strong>异步</strong>：打排位一会儿拿外卖一会儿看私信，走走停停，谁也没法提前算准几点几分推掉基地。</li>
+    <li><strong>并发 vs 并行</strong>：一个人轮流交替干两件事（这一毫秒跑 A，下一毫秒跑 B）= <strong>并发</strong>；两个核心同一时刻真正同时干两件事 = <strong>并行</strong>。单核 CPU 上多个进程只能并发。</li>
+    <li><strong>共享</strong>：打印机一次只能供一个进程使用 = <strong>互斥共享</strong>；磁盘、只读文件多个进程可交替访问 = <strong>同时访问</strong>。</li>
+    <li><strong>虚拟</strong>：把 1 颗物理 CPU 通过时间片轮转变成看似多颗逻辑 CPU（时分复用）；把小内存配外存变成看似很大的逻辑内存（空分复用）。</li>
+    <li><strong>异步</strong>：进程运行中随时会等 I/O 或被抢占，走走停停，推进速度不可预知。</li>
   </ul>
 </div>
 <ul>
@@ -238,16 +238,12 @@
 
 <h2 id="s4">运行环境、引导顺序与系统调用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：用户态/内核态、系统调用与原语</div>
+  <div class="callout-title">通俗理解：用户态/内核态、系统调用与原语</div>
   <ul>
-    <li><strong>用户态 vs 内核态 &amp; 系统调用</strong>：观众（用户态）想直接封别人号或关中断、清内存（特权指令）？OS 内核直接甩你一张立希脸：<strong>「蛤？」</strong> 必须先填举报单（调用号和参数放寄存器），执行自陷指令（<code>int 0x80</code>）切进超管后台（内核态），让内核替你办完再把结果吐回来。</li>
-    <li><strong>原语</strong>：就是奥拉夫开 R「诸神黄昏」的不可阻挡——几条指令绑成一块，执行期间绝不允许被任何中断插队打断。</li>
-    <li><strong>开机引导 4 步</strong>：先跑主板写死的 <strong>ROM(BIOS)</strong> 自检 → 读硬盘开头的 <strong>磁盘引导程序(MBR)</strong> 找活动分区 → 读该分区的 <strong>分区引导程序(PBR)</strong> → 最后把 <strong>OS 内核</strong> 加载进内存。</li>
+    <li><strong>为什么分用户态和内核态？</strong>如果普通应用程序能直接关中断、清内存、操作磁盘，一个写错的程序就能把整台机器弄崩。所以普通程序运行在<strong>用户态</strong>，想让硬件干活必须把调用号和参数放进寄存器，执行自陷指令（<code>int 0x80</code>）切换到<strong>内核态</strong>，由操作系统代为执行再返回结果。</li>
+    <li><strong>原语</strong>：把几条关键指令捆成不可分割的一整块，在内核态执行，期间<strong>绝对不允许被任何中断打断</strong>（比如修改进程队列指针做到一半绝不能停）。</li>
+    <li><strong>开机引导 4 步</strong>：先执行主板固化的 <strong>ROM(BIOS)</strong> 自检 → 读硬盘第 1 扇区 <strong>磁盘引导程序(MBR)</strong> 找活动分区 → 读该分区第 1 扇区 <strong>分区引导程序(PBR)</strong> → 把 <strong>OS 内核</strong> 加载到内存初始化。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch01.jpg" alt="立希：蛤？" loading="lazy">
-    <figcaption>当用户态进程试图绕过系统调用直接执行特权指令时，OS 内核的表情</figcaption>
-  </figure>
 </div>
 
 <h3>1. 内核、原语与 CPU 运行模式</h3>

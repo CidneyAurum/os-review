@@ -126,16 +126,12 @@
 
 <h2 id="s2">单缓冲与双缓冲每块处理时间公式（⭐ 教材 P242–243 必考计算！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：1 个洗菜盆 vs 2 个洗菜盆（单/双缓冲）</div>
-  <p>每块数据要过三步：水龙头接满盆（磁盘读进缓冲区 <code>T</code>）→ 端进厨房倒锅里（拷给用户区 <code>M</code>）→ 大厨炒熟（CPU 计算 <code>C</code>）。</p>
+  <div class="callout-title">通俗理解：单缓冲 vs 双缓冲公式为什么长这样</div>
+  <p>每块数据经过三步：磁盘读进缓冲区（<code>T</code>）→ 从缓冲区拷给用户区（<code>M</code>）→ CPU 计算（<code>C</code>）。</p>
   <ul>
-    <li><strong>单缓冲（只有 1 个盆）</strong>：接水（<code>T</code>）和端盆（<code>M</code>）抢同一个盆，<strong>不能重叠</strong>。只有倒空腾出盆后，接下一盆（<code>T</code>）和炒刚才那锅（<code>C</code>）才能并行。所以 <code>M</code> 没法被盖住，必须单独露在外面：<strong><code>max(C, T) + M</code></strong>。</li>
-    <li><strong>双缓冲（有 2 个盆）</strong>：2 号盆接水（<code>T</code>）的同时，1 号盆端进锅加炒熟（<code>M + C</code>）一整条并行跑完，<code>M</code> 直接塞进括号里：<strong><code>max(C + M, T)</code></strong>。</li>
+    <li><strong>单缓冲（只有 1 个缓冲区）</strong>：读进缓冲（<code>T</code>）和拷出缓冲（<code>M</code>）争用同一个缓冲区，<strong>不能重叠</strong>；只有拷完 <code>M</code> 腾空缓冲区后，读下一块（<code>T</code>）和算当前块（<code>C</code>）才能同时进行。所以 <code>M</code> 没法被并行藏掉，必须加在外面：<strong><code>max(C, T) + M</code></strong>。</li>
+    <li><strong>双缓冲（有 2 个缓冲区）</strong>：磁盘往 2 号缓冲读下一块（<code>T</code>）的同时，1 号缓冲的拷出和计算（<code>M + C</code>）可以完整并行执行，<code>M</code> 被并进了括号里面：<strong><code>max(C + M, T)</code></strong>。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch07.jpg" alt="芙莉莲：优势在我" loading="lazy">
-    <figcaption>单缓冲还在干等 M 露在外面，双缓冲直接把 M+C 塞进并行流水线</figcaption>
-  </figure>
 </div>
 <p>设从磁盘把一块数据输入到缓冲区所需时间为 <strong><code>T</code></strong>，操作系统把该块数据从缓冲区传送到用户工作区所需时间为 <strong><code>M</code></strong>，CPU 对该块数据进行计算处理的时间为 <strong><code>C</code></strong>：</p>
 
@@ -254,12 +250,12 @@
 
 <h2 id="s4">四种 I/O 控制方式与中断/陷阱精要（配合课件）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：让孙笑川烧 100 壶开水（四种 I/O 方式）</div>
+  <div class="callout-title">通俗理解：四种 I/O 控制方式的演进</div>
   <ul>
-    <li><strong>程序直接控制</strong>：蹲在水壶前干瞪眼，每秒问一次“开了没”，CPU 全程啥也干不了。</li>
-    <li><strong>中断驱动</strong>：换个吹哨水壶，每烧开 <strong>1 杯水（1 字节）</strong>吹一次哨叫你倒水，倒一万杯喊一万次，CPU 光应付中断就废了。</li>
-    <li><strong>DMA 方式</strong>：雇个小弟，交代他“把这一整桶水（一整个数据块）全倒进缸里再喊我”，只在开头结尾打扰一次。</li>
-    <li><strong>通道方式</strong>：请个全自动管家（I/O 专用处理机），塞给他一张日程表（通道程序），他自己同时管烧水壶、咖啡机、净水器，全弄完才汇报。</li>
+    <li><strong>程序直接控制</strong>：CPU 不断循环询问设备状态位“好了没”，全程忙等啥也干不了。</li>
+    <li><strong>中断驱动</strong>：设备每传完 <strong>1 个字节/字</strong>发一次中断通知 CPU；高速设备中断过于频繁，CPU 负担太重。</li>
+    <li><strong>DMA 方式</strong>：由 DMA 控制器按<strong>整个数据块</strong>直接和内存传数据，只在开始和整块传完时干预 CPU 一次。</li>
+    <li><strong>通道方式</strong>：通道是专门负责 I/O 的专用处理机，CPU 交给它一段<strong>通道程序</strong>，通道独立控制多台设备传输，全部做完再中断 CPU。</li>
   </ul>
 </div>
 <div class="table-wrap">

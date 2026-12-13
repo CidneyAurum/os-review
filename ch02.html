@@ -114,9 +114,9 @@
 
 <h2 id="s1">前趋图与程序的并发执行</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：前趋图 &amp; 并发为什么会算错账</div>
-  <p><strong>前趋图</strong>就像大祥老师组乐队的排练顺序：先拉人 → 再写歌 → 最后登台，<strong>绝不能画成环</strong>（总不能要求先登台再拉人）。没被箭头连在一起的两件事可以并发干。</p>
-  <p><strong>并发为什么会不可再现？</strong>假如乐队经费账本上写着 <code>100</code> 块，爱音想存 1 块、爽世想扣 1 块。俩人没商量同时看账本都读到 <code>100</code>，爱音写回 <code>101</code>，爽世后写回 <code>99</code> 把爱音覆盖了——明明一加一减，账本莫名其妙少一块，结果全看谁后写。</p>
+  <div class="callout-title">通俗理解：前趋图 &amp; 并发为什么会算错数</div>
+  <p><strong>前趋图</strong>就是任务先后依赖图，箭头表示“做完前面才能做后面”，<strong>绝不能出现环</strong>（否则互相等待谁都无法开始）。没有箭头连接的节点可以并发执行。</p>
+  <p><strong>为什么并发会不可再现？</strong>假如共享变量 <code>counter = 100</code>，进程 A 要做 <code>+1</code>、进程 B 要做 <code>-1</code>。若无同步，俩人同时读到 <code>100</code>，A 写回 <code>101</code>，B 后写回 <code>99</code> 覆盖了 A——明明一加一减，结果错成 <code>99</code>，运行结果随调度顺序变化。</p>
 </div>
 <ul>
   <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
@@ -171,15 +171,11 @@
 
 <h2 id="s2">进程定义、PCB 与组织方式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：程序、进程和 PCB 的区别</div>
+  <div class="callout-title">通俗理解：程序、进程和 PCB 的区别</div>
   <ul>
-    <li><strong>程序</strong>是静态文件（好比躺在琴盒里的《春日影》乐谱，不演它就一直静静躺着）；<strong>进程</strong>是动态的运行过程（真上台演奏起来的那一整个过程）。同一份乐谱，CRYCHIC 演过一遍、MyGO 上台又演了一遍——说明<strong>同一个程序可以跑出多个不同的进程</strong>。</li>
-    <li><strong>PCB</strong> 就是操作系统给进程建的档案卡，记着它的编号、状态、跑到哪一行、占了什么资源。系统只认这张卡，卡建了进程才算存在，卡删了进程就彻底没了。</li>
+    <li><strong>程序</strong>是存在硬盘里的静态代码文件（如 <code>WeChat.exe</code>）；<strong>进程</strong>是双击打开后正在内存里跑起来的动态运行过程。同一个程序双击开两个窗口，就能同时创建两个独立的进程。</li>
+    <li><strong>PCB（进程控制块）</strong>是操作系统给每个进程建的档案卡，记着它的 PID、当前状态、跑到哪行指令、占用了哪些资源。系统只认 PCB——建 PCB 进程才诞生，删 PCB 进程就彻底消失。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch02.jpg" alt="为什么要演奏春日影" loading="lazy">
-    <figcaption>同一份程序（乐谱）被再次拉起来创建一个新进程时，老进程（爽世）的反应</figcaption>
-  </figure>
 </div>
 <ul>
   <li><strong>进程实体（进程映像）</strong>由三部分构成：<strong>程序段 + 相关数据段 + 进程控制块（PCB）</strong>。</li>
@@ -190,11 +186,11 @@
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：七态模型 &amp; 最容易错的「静止阻塞激活」</div>
+  <div class="callout-title">通俗理解：七态模型 &amp; 最易错的「静止阻塞激活」</div>
   <ul>
-    <li><strong>就绪 / 执行 / 阻塞</strong>：波奇酱背着吉他站在 STARRY 后台发抖等上台 = <strong>活动就绪</strong>；上台开弹 = <strong>执行态</strong>；弹到一半弦断了只能自己主动下台修弦 = <strong>活动阻塞</strong>（所以「执行→阻塞」仅由自身决定，让出舞台必触发调度）。修好弦被虹夏喊醒也得先回后台排队（就绪），不可能直接把台上主唱踹下去。</li>
-    <li><strong>挂起（静止态）</strong>：后台人太多太挤（内存告急），波奇酱钻进<strong>完熟芒果纸箱</strong>滚到店外马路牙子（外存）。</li>
-    <li><strong>必考坑点「静止阻塞激活 → 活动阻塞」</strong>：她本来<strong>弦就断着（阻塞）</strong>缩在店外芒果箱里（静止阻塞）。现在后台空了，虹夏把她连人带箱子搬回店里（激活）——<strong>弦还没换呢！</strong> 进屋照样得先修弦（活动阻塞），怎么可能直接上台弹。</li>
+    <li><strong>就绪 / 执行 / 阻塞</strong>：就绪 = 万事俱备只等 CPU；执行 = 正占着 CPU 跑；阻塞 = 运行中自己发起 I/O 或等资源卡住了，只能<strong>主动交出 CPU</strong>（所以「执行→阻塞」仅由进程自身决定，且必定触发调度）。等事件完成被唤醒，必须先回<strong>就绪态</strong>排队，绝不能直接跳进执行态。</li>
+    <li><strong>挂起（静止态）</strong>：内存空间紧张，系统把部分进程暂时调出到外存硬盘里歇着。</li>
+    <li><strong>高频陷阱「静止阻塞激活 → 活动阻塞」</strong>：进程本来就在等某个 I/O 事件（阻塞），同时又被调出到了外存（静止阻塞）。现在系统把它调回内存（激活），但它等的那件 I/O 还没完成，所以回到内存后依然只能处于<strong>活动阻塞</strong>，绝不会直接进入执行态。</li>
   </ul>
 </div>
 <figure class="diagram">
@@ -335,9 +331,9 @@
 
 <h2 id="s5">线程（轻量级进程）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：进程 vs 线程，ULT vs KLT</div>
-  <p><strong>进程</strong>是一整支乐队（独立租排练房和预算 = 资源分配单位），<strong>线程</strong>是队里的 5 个乐手（共用排练房、各干各的 = 调度单位）。换歌时让同队乐手轮流上，比每次都解散重组一支新乐队省事得多。</p>
-  <p><strong>用户级线程（ULT）</strong>是乐队私下排班，Livehouse 老板（内核）只认乐队整体，主唱一卡壳老板直接拉全队闸；<strong>内核级线程（KLT）</strong>是老板给每个乐手单独签合同，一个请假不影响队友，还能分到多核舞台真并行。</p>
+  <div class="callout-title">通俗理解：进程 vs 线程，ULT vs KLT</div>
+  <p>把<strong>进程</strong>看作一家独立租办公室、有独立资金账户的公司（资源分配的基本单位）；<strong>线程</strong>是公司里的员工，共用同一间办公室和内存（CPU 调度的基本单位）。切换同进程内的线程，比切换进程（整套地址空间重切）开销小得多。</p>
+  <p><strong>用户级线程（ULT）</strong>由用户库自己管理，内核根本不知道里面有几个线程，只要一个线程做系统调用阻塞，内核就会把整个进程挂起；<strong>内核级线程（KLT）</strong>由内核直接管理，一个线程阻塞不影响同进程其他线程，且可分配到多核真正并行。</p>
 </div>
 <p>引入线程的目的是<strong>降低进程并发创建与切换的系统开销，提高系统并发度</strong>。<strong>进程是系统资源分配的基本单位，线程是 CPU 调度的基本单位</strong>。线程不拥有独立地址空间，仅持有少量必需资源（TCB、PC、寄存器、栈）。</p>
 <div class="table-wrap">

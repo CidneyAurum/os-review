@@ -159,12 +159,12 @@
 
 <h2 id="s3">请求分页中的内存分配与回收（考纲特别点名！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：宿舍抢桌位（三种分配 &amp; 抖动）</div>
+  <div class="callout-title">通俗理解：三种分配策略 &amp; 抖动</div>
   <ul>
-    <li><strong>固定 vs 可变</strong>：给每人分的桌位格数是焊死的，还是按需增减。</li>
-    <li><strong>局部 vs 全局</strong>：桌子满了只能扔自己的旧书（局部），还是顺手把<strong>室友孙笑川桌上的书</strong>扫回书柜占他地盘（全局）。</li>
-    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>你都把室友的桌位抢过来了，你占的格数肯定变多，跟“固定”自相矛盾。</li>
-    <li><strong>抖动</strong>：桌位分太少（装不下工作集），整晚一题没写出来，光在书桌和书柜之间来回折返跑换书。</li>
+    <li><strong>固定 vs 可变</strong>：给进程分的物理块总数是否固定不变。</li>
+    <li><strong>局部 vs 全局</strong>：缺页时只能淘汰本进程自己的页面（局部），还是可以淘汰系统里其他进程的页面（全局）。</li>
+    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>全局置换会从其他进程抢走物理块，导致本进程所占块数增加，与“固定分配”矛盾。</li>
+    <li><strong>抖动</strong>：分配给进程的物理块少于它的工作集（当前频繁使用的页面数），导致刚换出去的页马上又缺页调回来，系统时间全花在来回换页上，CPU 利用率暴跌。</li>
   </ul>
 </div>
 <h3>1. 最小物理块数</h3>
@@ -191,17 +191,13 @@
 
 <h2 id="s4">考纲点名置换算法：FIFO、LRU 与改进时钟</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">打个比方：4 种置换算法怎么选淘汰页</div>
+  <div class="callout-title">通俗理解：4 种置换算法怎么选淘汰页</div>
   <ul>
-    <li><strong>OPT</strong>：开全图透视挂看未来，扔以后最久才用的页（现实用不了，只当理论标杆）。</li>
-    <li><strong>FIFO</strong>：谁最早放进来就扔谁，哪怕一秒前刚用过照扔不误。而且会出现离谱的 <strong>Belady 异常</strong>——分给它的内存块变多了，缺页次数反而变多。</li>
-    <li><strong>LRU</strong>：往左翻历史，谁吃灰最久扔谁，符合局部性，不会出现 Belady 异常。</li>
-    <li><strong>改进型 Clock</strong>：看 <code>(访问位A, 修改位M)</code>，最优先扔 <code>(0,0)</code>（没用过也没改过，不用写盘），其次 <code>(0,1)</code>；全看过就转一圈把 <code>A</code> 清 0 再扫。</li>
+    <li><strong>OPT</strong>：往右看未来，淘汰以后最久才用的页（理论最优，现实无法预知未来）。</li>
+    <li><strong>FIFO</strong>：谁最早调入内存就淘汰谁，哪怕刚刚才访问过照样淘汰；因此唯一会出现 <strong>Belady 异常</strong>（分给的物理块增多，缺页次数反而增加）。</li>
+    <li><strong>LRU</strong>：往左看历史，淘汰过去最长时间没被访问过的页，符合局部性原理，无 Belady 异常。</li>
+    <li><strong>改进型 Clock</strong>：看 <code>(访问位A, 修改位M)</code>，第 1 轮优先淘汰 <code>(0,0)</code>（未访问且未修改，无需写盘），第 2 轮找 <code>(0,1)</code> 并把扫过的页置 <code>A=0</code>，再重复扫。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch06.jpg" alt="乐奈：真的毫无品味" loading="lazy">
-    <figcaption>给 FIFO 多分了一块内存结果缺页次数反而暴涨（Belady 异常）时的评价</figcaption>
-  </figure>
 </div>
 <div class="table-wrap">
   <table>
