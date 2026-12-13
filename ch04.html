@@ -137,10 +137,10 @@
 </div>
 
 <div class="callout callout-tip">
-  <div class="callout-title">信号量高频计算口诀</div>
+  <div class="callout-title">信号量高频计算口诀（一秒推导不死背）</div>
   <ul>
-    <li>执行 <code>signal(S)</code> 唤醒了另一个阻塞进程 → 说明执行前 <code>S ≤ -1</code>，执行后 <strong><code>S ≤ 0</code></strong>！</li>
-    <li>5 位哲学家每根筷子只被左右相邻 2 人争用 → 每根筷子信号量取值范围是 <strong><code>1 ~ -1</code></strong>（绝非 <code>1 ~ -4</code>）。</li>
+    <li><strong>执行 <code>signal(S)</code> 唤醒了另一个阻塞进程</strong>：既然“有阻塞进程可唤醒”，说明执行前门口至少排着 1 个人（<code>S = -1, -2, ...</code> 即 <strong>执行前 <code>S ≤ -1</code></strong>）；执行 <code>S++</code> 加 1 后，变成 <code>0, -1, ...</code>，即 <strong>执行后 <code>S ≤ 0</code></strong>！（若执行前 <code>S ≥ 0</code> 说明根本没人排队，不会唤醒任何人）。</li>
+    <li><strong>5 位哲学家每根筷子的信号量范围</strong>：每根筷子只夹在<strong>左右相邻 2 人</strong>中间，对面 3 人根本不碰它！最多只有 2 个人会执行 <code>wait</code>：无人拿时 <code>S = 1</code> → 1 人拿走时 <code>S = 0</code> → 另 1 人来抢被阻塞时 <code>S = -1</code>（不会再有第 3 人来抢）。故每根筷子信号量取值范围是 <strong><code>1 ~ -1</code></strong>（绝非 <code>1 ~ -4</code>；只有 5 人共抢 1 个公共资源才是 <code>1 ~ -4</code>）。</li>
   </ul>
 </div>
 
