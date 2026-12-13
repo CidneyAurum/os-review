@@ -114,9 +114,9 @@
 
 <h2 id="s1">前趋图与程序的并发执行</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：前趋图 = 组建 Ave Mujica 的流程；并发算错账 = 乐队经费被覆盖</div>
-  <p><strong>前趋图</strong>就像<strong>丰川祥子（大祥老师）组新乐队的日程表</strong>：必须先拉成员 → 再写曲子 → 最后登台首演，箭头指明谁必须先做；而且<strong>绝对不能画成死循环的环</strong>（不可能要求先演出再组队）。没有先后箭头的两件事（比如做面具和租场地）就可以<strong>同时并发干</strong>。</p>
-  <p><strong>为什么并发会失去封闭性、不可再现？</strong>假如 MyGO 乐队经费账本上写着 <code>100</code> 元，爱音想存 1 块、爽世想扣 1 块，按理结果还是 <code>100</code>。但俩人没同步同时看账本都读到 <code>100</code>，爱音写完 <code>101</code>，爽世后写 <code>99</code> 直接把爱音覆盖了——结果莫名其妙变成 <code>99</code>！两次执行结果不同，这就是并发不加同步导致的<strong>不可再现性</strong>。</p>
+  <div class="callout-title">说人话：前趋图 &amp; 为什么并发会算错数</div>
+  <p><strong>前趋图</strong>就是任务依赖图，箭头表示“干完前面才能干后面”，<strong>绝不能画成环</strong>（不然互相死等，谁也开不了头）。没被箭头连在一起的两个节点可以并发执行。</p>
+  <p><strong>为什么并发会不可再现？</strong>假如共享变量 <code>counter = 100</code>，进程 A 想 <code>+1</code>，进程 B 想 <code>-1</code>。如果不加控制，俩人同时读到 <code>100</code>，A 算完写回 <code>101</code>，B 后写回 <code>99</code> 把 A 覆盖了——明明加一次减一次，结果变成了 <code>99</code>。谁先写谁后写全看调度运气，结果每次可能都不一样。</p>
 </div>
 <ul>
   <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
@@ -171,12 +171,15 @@
 
 <h2 id="s2">进程定义、PCB 与组织方式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：《春日影》乐谱 vs 现场演奏 vs 乐队档案卡（程序/进程/PCB）</div>
+  <div class="callout-title">说人话：程序、进程和 PCB 的区别</div>
   <ul>
-    <li><strong>程序</strong> = 躺在琴盒里的<strong>《春日影》静态乐谱</strong>（你不演它，它一万年都不动）。</li>
-    <li><strong>进程</strong> = 乐队在台上<strong>正在演奏《春日影》的动态过程</strong>！同一张乐谱 Crychic 演过一遍、MyGO 在台上又演了一遍（气得爽世当场破防“为什么要演奏春日影！”）——说明<strong>同一个程序可以同时/多次创建出不同的进程</strong>！</li>
-    <li><strong>PCB（进程控制块）</strong> = 成员的<strong>乐队档案卡</strong>（记着工号 PID、当前状态、弹到第几小节、占了啥设备）。系统只认档案卡：<strong>建卡 = 入队存在，撕卡 = 退队彻底消失</strong>，所以 PCB 是进程存在的<strong>唯一标志</strong>。</li>
+    <li><strong>程序</strong>是静态文件（好比躺在琴盒里的《春日影》乐谱，不演它就一直静静躺着）；<strong>进程</strong>是动态的运行过程（真上台演奏起来的那一整个过程）。同一份乐谱，CRYCHIC 演过一遍、MyGO 上台又演了一遍——说明<strong>同一个程序可以跑出多个不同的进程</strong>。</li>
+    <li><strong>PCB</strong> 就是操作系统给进程建的档案卡，记着它的编号、状态、跑到哪一行、占了什么资源。系统只认这张卡，卡建了进程才算存在，卡删了进程就彻底没了。</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch02.jpg" alt="为什么要演奏春日影" loading="lazy">
+    <figcaption>同一份程序（乐谱）被再次拉起来创建一个新进程时，老进程（爽世）的反应</figcaption>
+  </figure>
 </div>
 <ul>
   <li><strong>进程实体（进程映像）</strong>由三部分构成：<strong>程序段 + 相关数据段 + 进程控制块（PCB）</strong>。</li>
@@ -187,18 +190,12 @@
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：用「波奇酱钻纸箱 &amp; Livehouse 演出」秒懂七态模型！（附梗图）</div>
+  <div class="callout-title">说人话：七态模型 &amp; 最容易错的「静止阻塞激活」</div>
   <ul>
-    <li><strong>活动就绪</strong> = 波奇酱背着吉他站在<strong>店里后台</strong>等上台（万事俱备只欠舞台 CPU）。</li>
-    <li><strong>执行态</strong> = 站在聚光灯下<strong>正在飙吉他</strong>（正占 CPU）。</li>
-    <li><strong>活动阻塞</strong> = 弹到一半<strong>吉他弦断了</strong>（或大祥老师接客服电话），<strong>只能自己主动下台</strong>修弦（所以「执行→阻塞」<strong>仅由进程自身决定，且让出舞台必触发调度</strong>）。修好弦被队友唤醒后，只能先回后台排队（就绪），<strong>绝不能直接一脚把台上正唱的人踹飞（没有阻塞→执行！）</strong>。</li>
-    <li><strong>挂起（静止态）</strong> = Livehouse 后台太挤（内存告急），社恐波奇酱直接<strong>钻进店外人行道的纸箱里（外存硬盘）</strong>缩着！</li>
-    <li><strong>🔥 必考神坑「静止阻塞激活 → 活动阻塞」</strong>：波奇酱本来<strong>吉他弦就断着（阻塞）</strong>，还缩在店外纸箱里（静止阻塞）。现在后台不挤了，店员把她连人带纸箱抬回店里（<strong>激活</strong>）——<strong>可她的弦还是断的呀！</strong>所以回店里依然得先修弦（<strong>活动阻塞</strong>），绝不可能直接冲上台开弹！</li>
+    <li><strong>就绪 / 执行 / 阻塞</strong>：就绪是“万事俱备，就差 CPU 叫号”；执行是“正在占着 CPU 干活”；阻塞是“干到一半等 I/O 或等资源卡住了”，只能<strong>自己主动交出 CPU</strong>（所以「执行→阻塞」仅由进程自身决定，而且必定触发重新调度）。等事件到了被唤醒，也得先回<strong>就绪态</strong>排队，绝不能直接跳进执行态。</li>
+    <li><strong>挂起（静止态）</strong>：内存实在塞不下了，系统把一部分进程先挪到硬盘（外存）里歇着。</li>
+    <li><strong>最容易选错的坑：静止阻塞执行「激活」后变什么？</strong>答案是<strong>活动阻塞</strong>！道理很简单：你本来就在等快递（阻塞），只是临时被请到门外坐着（静止）；现在叫你回屋里（激活），你的快递还没到呢，当然还是在屋里继续等快递（活动阻塞），怎么可能直接进执行态。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch02.jpg" alt="社恐吉他手断弦钻纸箱外存挂起梗图" loading="lazy">
-    <figcaption>配图 · 静止阻塞（断弦缩在店外纸箱）被抬回店里激活 → 弦还是断的 → 只能进「活动阻塞」！</figcaption>
-  </figure>
 </div>
 <figure class="diagram">
 <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
@@ -338,9 +335,9 @@
 
 <h2 id="s5">线程（轻量级进程）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：进程 = 整支乐队；线程 = 5 位乐手（ULT vs KLT）</div>
-  <p><strong>进程</strong>就像<strong>一整支乐队（如 Ave Mujica）</strong>，独立租排练房和支配经费（<strong>资源分配的基本单位</strong>）；<strong>线程</strong>就是乐队里的<strong>5 个乐手</strong>，共用同一间排练房，自己只带乐器和谱子（<strong>CPU 调度的基本单位</strong>）。以前换首歌都要解散重组一支新乐队（建进程）开销太大，现在直接让同队乐手轮流上场（建线程）省几十倍开销！</p>
-  <p>至于 <strong>ULT vs KLT</strong>：ULT 是乐队私下排班，场馆大老板（OS 内核）只认乐队名头，主唱一卡壳忘词（系统调用阻塞）老板直接拉闸让全队停演；KLT 是大老板给每个乐手单独签合同，键盘手请假完全不影响吉他手在多核舞台上继续狂飙！</p>
+  <div class="callout-title">说人话：进程 vs 线程，ULT vs KLT</div>
+  <p>把<strong>进程</strong>看成一家公司（占独立内存空间和资源），<strong>线程</strong>看成公司里的员工（共用办公室，真正干活的调度单位）。只切换同公司员工，比重新注册一家新公司（切进程）省事得多。</p>
+  <p><strong>用户级线程（ULT）</strong>是公司内部自己排班，操作系统内核压根看不见里面的员工，只要有一个员工做系统调用卡住了，内核直接把整个公司全挂起；<strong>内核级线程（KLT）</strong>是内核亲自给每个员工建档，一个卡住不影响同事，还能分到多核 CPU 上真并行。</p>
 </div>
 <p>引入线程的目的是<strong>降低进程并发创建与切换的系统开销，提高系统并发度</strong>。<strong>进程是系统资源分配的基本单位，线程是 CPU 调度的基本单位</strong>。线程不拥有独立地址空间，仅持有少量必需资源（TCB、PC、寄存器、栈）。</p>
 <div class="table-wrap">

@@ -113,13 +113,9 @@
 
 <h2 id="s1">程序的局部性原理与虚拟存储器特征</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：虚拟内存 = 考前抱佛脚的「小书桌 + 大书柜」（附梗图）</div>
-  <p>物理内存就像宿舍那张<strong>只能摊开 3 本书的小书桌</strong>，硬盘就是背后装满几百本书的<strong>大书柜</strong>。以前老办法非要你把整套 500 页全摊桌上（<strong>一次性</strong>）且考完前不许收（<strong>驻留性</strong>），直接把桌子压塌！</p>
-  <p><strong>虚拟存储器</strong>抓住了人类抱佛脚的<strong>局部性原理</strong>：刚背过的公式 2 秒后还要瞄一眼（<strong>时间局部性</strong>，因为有循环）；看完第 10 页大概率翻第 11 页（<strong>空间局部性</strong>，顺序执行）。所以<strong>只拿眼前要看的 3 页放桌上（多次性）</strong>，桌满了就把落灰最久的放回书柜腾地方（<strong>对换性</strong>），让你产生“我的书桌无穷大”的错觉（<strong>虚拟性</strong>）！</p>
-  <figure class="meme-card">
-    <img src="assets/memes/ch06.jpg" alt="熊猫头在三本书小桌与巨型书柜间光速折返跑抖动梗图" loading="lazy">
-    <figcaption>配图 · 物理块分太少小于工作集 → 像电棍冲刺一样在书桌和书柜间光速折返跑 = 系统「抖动」！</figcaption>
-  </figure>
+  <div class="callout-title">说人话：虚拟存储器 &amp; 局部性原理</div>
+  <p>物理内存像一张只能摊 3 本书的书桌，硬盘是背后的大书柜。传统方式非要先把整套书全摊桌上（一次性）且用完前不许收（驻留性），根本放不下。</p>
+  <p>但程序有<strong>局部性</strong>：循环代码会反复用同一块（时间局部性），顺序执行和遍历数组会接着用隔壁那块（空间局部性）。所以只把当前要用的几页放桌上（多次性），满了对换回书柜（对换性），就能用小内存跑大程序。</p>
 </div>
 <ul>
   <li><strong>传统存储两大弊端</strong>：<strong>一次性</strong>（全部装入内存）与<strong>驻留性</strong>（常驻直到运行结束）。</li>
@@ -139,9 +135,9 @@
 
 <h2 id="s2">请求分页的硬件支持与缺页中断</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：缺页中断 &amp; 为什么特别看重「修改位 M」？</div>
-  <p>你在书桌上找第 3 页，发现页表里写着 <code>状态位 P = 0</code>（书桌上没有，还在书柜里），这时候你必须先停下笔起身去书柜拿——这就是<strong>缺页中断</strong>（所以它发生在一条指令执行到<strong>中间</strong>的时候，拿回来之后再继续把刚才没做完的指令重做一遍）。</p>
-  <p>如果书桌满了要腾走一页旧书，先看它的<strong>修改位 M（脏位）</strong>：如果这页书你在上面写了密密麻麻的新笔记（<code>M = 1</code>），扔之前<strong>必须先拍照/抄回书柜保存（写回外存）</strong>，不然笔记全丢；如果这页书干干净净一笔没改（<code>M = 0</code>），书柜里本来就有原版，直接把桌上这张复印件扔垃圾桶覆盖掉就行，<strong>省了一次极慢的写硬盘操作！</strong></p>
+  <div class="callout-title">说人话：缺页中断 &amp; 修改位 M</div>
+  <p>查页表发现状态位 <code>P = 0</code>（不在内存），就触发<strong>缺页中断</strong>去硬盘调页，调完回来重新执行刚被打断的那条指令。</p>
+  <p>内存满了要踢走一页时，看它的<strong>修改位 M</strong>：如果这页在内存里被改过（<code>M = 1</code>），踢走前必须写回硬盘保存；如果根本没改过（<code>M = 0</code>），硬盘里本来就有原件，直接覆盖就行，省一次写盘。</p>
 </div>
 <p>请求分页需要三大硬件支持：<strong>① 请求分页页表机制；② 缺页中断机构；③ 地址变换机构</strong>。</p>
 <div class="table-wrap">
@@ -163,12 +159,12 @@
 
 <h2 id="s3">请求分页中的内存分配与回收（考纲特别点名！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：3 种分配置换策略 = 宿舍抢桌位（孙笑川惨遭全局置换）</div>
+  <div class="callout-title">说人话：三种分配策略 &amp; 抖动</div>
   <ul>
-    <li><strong>固定分配</strong> = 开学给每人焊死 3 格桌位，绝不增减；<strong>可变分配</strong> = 书多加桌位、书少收回。</li>
-    <li><strong>局部置换</strong> = 桌子满了只能扔<strong>自己</strong>的旧书；<strong>全局置换</strong> = 桌子满了直接顺手把<strong>室友孙笑川桌上的书</strong>扔回书柜占他的格！</li>
-    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>你都把孙笑川的桌位抢过来了，你的桌位变多了，还固定个锤子呀！</li>
-    <li><strong>什么叫「抖动（Thrashing）」？</strong>桌位分太少（小于当前工作集），导致你一整晚光在书桌和书柜之间折返跑换书，一道题没写出来，CPU 利用率直接跌成负！</li>
+    <li><strong>固定 vs 可变</strong>：给进程分的物理块数量是焊死的还是能动态增减。</li>
+    <li><strong>局部 vs 全局</strong>：缺页时只能换自己手里的页，还是能顺手把其他进程的页换出去。</li>
+    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>既然能从别人那里抢物理块过来，你占的块数就会变，跟“固定分配”自相矛盾。</li>
+    <li><strong>抖动</strong>：物理块分得太少（装不下当前工作集），刚换出去的页下一秒又要读回来，系统全把时间耗在来回换页上，正事干不动。</li>
   </ul>
 </div>
 <h3>1. 最小物理块数</h3>
@@ -195,13 +191,17 @@
 
 <h2 id="s4">考纲点名置换算法：FIFO、LRU 与改进时钟</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：4 种扔书哲学（OPT 开挂 / FIFO 最呆 / LRU 念旧 / Clock 懒人）</div>
+  <div class="callout-title">说人话：4 种置换算法怎么选淘汰页</div>
   <ul>
-    <li><strong>OPT（开全图透视挂）</strong>：提前预知未来，扔掉“以后最久才用到”的那本（理论天花板，现实开不了挂）。</li>
-    <li><strong>FIFO（最呆队列）</strong>：谁最早放上桌就扔谁，<strong>哪怕你一秒钟前刚翻过它</strong>！因为太呆，甚至会出现奇葩的 <strong>Belady 异常</strong>（桌子变大一格，找书次数反倒变多，离谱到家）。</li>
-    <li><strong>LRU（最久没碰就扔，最合直觉）</strong>：往<strong>左边</strong>历史记录倒着看，哪本书<strong>落灰最久</strong>就扔哪本！</li>
-    <li><strong>改进型 Clock（省写盘懒人法）</strong>：给每页贴两张贴纸 <code>(最近看过吗 A, 改过字吗 M)</code>。最先扔 <code>(0,0)</code>（既没看又没改的白纸，直接覆盖白嫖省一次写盘！）；其次扔 <code>(0,1)</code>；全看过就顺时针转一圈把 <code>A</code> 清 0 再扫一遍！</li>
+    <li><strong>OPT</strong>：往右看未来，淘汰以后最久才用的页（现实无法预知未来，只用来当理论标准）。</li>
+    <li><strong>FIFO</strong>：谁最早进来就扔谁，哪怕一秒前刚用过照扔不误。因为它不管访问热度，会出现离谱的 <strong>Belady 异常</strong>——分给它的物理块变多了，缺页次数反而变多。</li>
+    <li><strong>LRU</strong>：往左看历史，淘汰最久没被碰过的那页，符合局部性，不会出现 Belady 异常。</li>
+    <li><strong>改进型 Clock</strong>：看 <code>(访问位A, 修改位M)</code>，最优先扔 <code>(0,0)</code>（既没用过又没改过，不用写盘），其次 <code>(0,1)</code>；如果全被访问过就转一圈把 <code>A</code> 全清 0 再扫。</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch06.jpg" alt="乐奈：真的毫无品味" loading="lazy">
+    <figcaption>给 FIFO 多分了一块内存结果缺页次数反而暴涨（Belady 异常）时的评价</figcaption>
+  </figure>
 </div>
 <div class="table-wrap">
   <table>

@@ -113,8 +113,8 @@
 
 <h2 id="s1">核心概念与三大作用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：操作系统 = 侯国玉（otto）直播间的超级房管！</div>
-  <p>把一台电脑想成<strong>电棍 otto 的直播间</strong>：CPU 是疯狂操作的电棍本人，外设是麦/键盘/外卖，刚买来的裸机啥规矩没有。<strong>操作系统（OS）就是超级房管</strong>：对外给水友提供发弹幕点歌的入口（<strong>用户接口</strong>），对内统筹带宽、麦序和电脑内存（<strong>资源管理</strong>），让你点一下鼠标就能看直播不用自己焊电路板（<strong>硬件抽象</strong>）。</p>
+  <div class="callout-title">说人话</div>
+  <p>刚装好的电脑硬件就是一块“裸机”，连开机后先读哪段代码都不知道。<strong>操作系统</strong>就是夹在硬件和微信/游戏之间的管家：对下管着 CPU、内存、硬盘和外设怎么分（资源管理），对上给你桌面图标和编程接口（用户接口），让你点一下鼠标就能用，不用操心底层电路怎么跑（硬件抽象）。</p>
 </div>
 <p><strong>操作系统（OS）</strong>是紧贴在<strong>裸机</strong>（没有任何软件支持的计算机）之上的最底层<strong>系统软件</strong>。计算机软件自底向上层次为：<code>裸机 → 操作系统 → 编译/编辑/装配等系统工具 → 各类应用软件</code>。</p>
 <ul>
@@ -125,17 +125,13 @@
 
 <h2 id="s2">发展历程与四大类型</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：四种操作系统 = 电棍（otto）直播日常（附梗图）</div>
+  <div class="callout-title">说人话：四种系统怎么区分</div>
   <ul>
-    <li><strong>单道批处理</strong>：棍哥打完一把 LOL 必须关麦死等外卖送到（I/O）才开下一把，等外卖那半小时啥也不干，<strong>CPU 闲出屁（利用率极低）</strong>。</li>
-    <li><strong>多道批处理</strong>：等外卖骑手送餐（I/O）的工夫，顺手切屏开一把斗地主（CPU 计算）！虽然<strong>只有一个侯国玉，同一秒只能操作一个游戏（微观串行）</strong>，但一晚上俩游戏都推完了（<strong>宏观并行、吞吐量大</strong>），缺点是水友没法中途发弹幕指挥（<strong>无交互</strong>）。</li>
-    <li><strong>分时系统</strong>：直播间 100 位水友发弹幕，棍哥每人轮流念 <strong>20ms（时间片）</strong>，手速快到每个水友都以为“棍哥在专心跟我单聊”（<strong>强交互性</strong>）。</li>
-    <li><strong>实时系统</strong>：残血按金身/闪现，<strong>必须在死线（截止时间）前触发</strong>，晚 1ms 直接黑白屏（硬实时），赛后甩锅全赖孙笑川！</li>
+    <li><strong>单道批处理</strong>：一次只放 1 个任务进内存。程序等硬盘读数据时，CPU 就在旁边干坐着，白白浪费。</li>
+    <li><strong>多道批处理</strong>：内存里同时放好几个任务。A 在等 I/O 的时候，CPU 立刻切过去算 B——就像等外卖爬楼的工夫顺手打把斗地主。注意：<strong>单核 CPU 同一瞬间还是只能算 1 个任务（微观串行）</strong>，只不过一段时间里好几个都在推进（宏观并行）。缺点是交上去就不能中途插话（无交互）。</li>
+    <li><strong>分时系统</strong>：把 CPU 切成很短的<strong>时间片</strong>（比如 20ms），轮流给每个终端用一下。切得足够快，每个人都会觉得电脑在专心响应自己。</li>
+    <li><strong>实时系统</strong>：必须在规定的<strong>截止时间</strong>前出结果。像汽车防抱死刹车、打游戏丝血按金身，晚 1 毫秒直接寄，这就是硬实时；订票网站卡半秒顶多挨骂，叫软实时。</li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch01.jpg" alt="CPU电棍轮椅冲刺与龟速I/O对比梗图" loading="lazy">
-    <figcaption>配图 · 极速冲刺的 CPU vs 龟速爬行的 I/O，以及拦在用户态/内核态之间的防弹玻璃窗</figcaption>
-  </figure>
 </div>
 <p>手工阶段存在两大根本矛盾：<strong>人机矛盾</strong>（人工装卸纸带使 CPU 长期空等）和 <strong>CPU 与 I/O 速度不匹配矛盾</strong>（由此催生了脱机 I/O、通道技术与缓冲技术；注意脱机 I/O 在外围控制机控制下完成，脱离主机控制）。</p>
 
@@ -220,12 +216,12 @@
 
 <h2 id="s3">操作系统的四大基本特征</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：并发/并行、共享、虚拟、异步（电棍双排视角）</div>
+  <div class="callout-title">说人话：四大特征</div>
   <ul>
-    <li><strong>并发 vs 并行</strong>：侯国玉<strong>一个人</strong>边补刀边喷弹幕（这一秒按 Q、下一秒喊“说的道理”，微观轮流交替）= <strong>并发</strong>；侯国玉和山泥若双排<strong>同一瞬间一起开大</strong> = <strong>并行</strong>！单核 CPU 只能让多进程“并发”，多核才能真“并行”。</li>
-    <li><strong>共享</strong>：直播间连麦位一次只能上一个人 = <strong>互斥共享</strong>（打印机）；十万水友同时看同一块直播画面 = <strong>同时访问</strong>（磁盘、只读文件）。</li>
-    <li><strong>虚拟</strong>：明明只有 1 个棍哥，靠极速切换让 100 个水友产生“我独享主播”的幻觉 = <strong>时分复用（虚拟 CPU）</strong>；桌子小但把不用的挪书柜让你以为桌面无限大 = <strong>空分复用（虚拟内存）</strong>。</li>
-    <li><strong>异步</strong>：打着排位一会儿拿外卖、一会儿回私信、一会儿看集锦，走走停停谁也不知道几点推基地 = <strong>异步性</strong>。</li>
+    <li><strong>并发 vs 并行</strong>：一个人边吃面边回消息，这一秒夹面、下一秒打字，叫<strong>并发</strong>；两个人各干各的，同一毫秒真的一起动，才叫<strong>并行</strong>。单核 CPU 跑多个程序只能叫并发。</li>
+    <li><strong>共享</strong>：打印机一次只能打一份文档，必须排队，叫<strong>互斥共享</strong>；硬盘和只读文件大家都能轮流读，叫<strong>同时访问</strong>。</li>
+    <li><strong>虚拟</strong>：实际只有 1 颗 CPU，轮流切得飞快让你以为有好几颗（时分复用）；内存不够用硬盘顶着让你以为内存很大（空分复用）。</li>
+    <li><strong>异步</strong>：程序运行中随时可能被抢占、等 I/O，走走停停，谁也没法提前算准它具体几点几分跑到哪一行。</li>
   </ul>
 </div>
 <ul>
@@ -242,12 +238,16 @@
 
 <h2 id="s4">运行环境、引导顺序与系统调用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：用户态/内核态 = 观众 vs 超管；原语 = 开大「不可阻挡」</div>
+  <div class="callout-title">说人话：用户态/内核态、系统调用与原语</div>
   <ul>
-    <li><strong>用户态 vs 内核态 &amp; 系统调用 = 直播间权限 + 银行玻璃窗</strong>：普通水友（<strong>用户态</strong>）不能自己封直播间或拔服务器网线（<strong>特权指令</strong>），不然孙笑川早把全网服务器掀了！想办事只能填举报单（把<strong>调用号和参数放寄存器</strong>），点一下举报按钮（<strong>陷入指令 int 0x80</strong>），触发硬件切进超管后台（<strong>内核态</strong>），让超管替你办完再把结果吐回用户态！</li>
-    <li><strong>原语 = 英雄联盟里的「不可阻挡」大招</strong>：一旦放出来就<strong>必须一口气执行完，期间绝对不可被任何中断打断</strong>（哪怕紧急中断甩控制也停不下来！）。</li>
-    <li><strong>开机 4 步引导 = 早上起床开播</strong>：闹钟响睁眼自检（<strong>ROM/BIOS</strong>）→ 找网吧大楼（<strong>磁盘 MBR</strong>）→ 找包厢门牌号（<strong>分区 PBR</strong>）→ 点开电脑加载系统进内存（<strong>OS 进 RAM</strong>）。</li>
+    <li><strong>为什么一定要分用户态和内核态？</strong>要是普通程序能随便关中断、清内存、改磁盘，写个带 bug 的 C 语言就能把整个系统干蓝屏。所以普通程序待在<strong>用户态</strong>，想动硬件必须填好单子（把调用号和参数塞寄存器），执行自陷指令（<code>int 0x80</code>）切进<strong>内核态</strong>，让操作系统替你办完再把结果还给你。</li>
+    <li><strong>原语</strong>：就是开大时的“不可阻挡”——几条指令绑成一整块，执行期间绝不允许被任何中断插队打断。</li>
+    <li><strong>开机引导 4 步</strong>：先跑主板写死的 <strong>ROM(BIOS)</strong> 自检 → 读硬盘开头的 <strong>磁盘引导程序(MBR)</strong> 找活动分区 → 读该分区的 <strong>分区引导程序(PBR)</strong> → 最后把 <strong>OS 内核</strong> 加载进内存初始化。</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch01.jpg" alt="立希：蛤？" loading="lazy">
+    <figcaption>当用户态进程试图绕过系统调用直接执行特权指令时，OS 内核的表情</figcaption>
+  </figure>
 </div>
 
 <h3>1. 内核、原语与 CPU 运行模式</h3>

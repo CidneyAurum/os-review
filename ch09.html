@@ -112,14 +112,17 @@
 
 <h2 id="s1">文件的三种物理结构对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：硬盘存大文件 = 在漫展停车场停一支 25 辆动漫痛车车队！</div>
-  <p>一个大文件被切成 25 块存进硬盘，怎么停这 25 辆痛车有 4 种办法：</p>
+  <div class="callout-title">说人话：四种文件物理结构怎么分</div>
   <ul>
-    <li><strong>连续分配</strong>：找 25 个<strong>紧紧挨在一起的连号车位</strong>。想找第 9 辆直接“首车位 + 8”一步直达，但想加第 26 辆时旁边没空位直接麻爪（<strong>难扩展、有碎片</strong>）。</li>
-    <li><strong>隐式链接</strong>：随便分散停，每辆车贴张纸条写“下一辆在几号位”。想找第 9 辆必须从第 1 辆顺着跑 9 趟（<strong>不能随机访问</strong>），中间谁把纸条撕了后面全失联！</li>
-    <li><strong>显式链接（FAT）</strong>：把所有纸条全抄进保安室电脑的<strong>总表（内存 FAT）</strong>！保安室一秒查出第 9 辆在 77 号位，直接走过去开那 <strong>1 辆车（仅访盘 1 次）</strong>！</li>
-    <li><strong>索引分配</strong>：给车队配一张专属<strong>「车位清单卡（索引块）」</strong>，扫一眼清单卡（第 1 次访盘）直接去开车（第 2 次访盘），<strong>既能随机直达、又能随便加新车！</strong></li>
+    <li><strong>连续分配</strong>：占一排紧挨着的盘块。随机读第 k 块一步就能算出位置，但文件变大时旁边要是被占了就没法扩容，还有外存碎片。</li>
+    <li><strong>隐式链接</strong>：盘块随便分散放，每块尾巴记着下一块的地址。扩容容易，但找第 9 块得从第 1 块一路顺着读过去（不支持随机访问），而且中间坏了一块后面全失联。</li>
+    <li><strong>显式链接（FAT）</strong>：把每块尾巴上的指针全抽出来，集中放在内存的一张 FAT 表里。找第 9 块在内存里顺着表查好位置，直接去读目标那 <strong>1 块硬盘</strong>就行。</li>
+    <li><strong>索引分配</strong>：给文件配一块“索引块”当目录清单，把所有数据块号列在上面。看一眼索引块就能直达任意一块，既方便随机访问又好扩容。</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch09.jpg" alt="丰川祥子：祝你幸福" loading="lazy">
+    <figcaption>采用隐式链接的文件中间损坏了一个盘块指针时，后面的所有数据对你道别</figcaption>
+  </figure>
 </div>
 <div class="table-wrap">
   <table>
@@ -135,14 +138,8 @@
 
 <h2 id="s2">多级索引与 UNIX 混合索引最大文件长度（⭐ 必考公式）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：UNIX 混合索引为什么搞 10 直接 + 一/二/三级间接？</div>
-  <p>电脑里 90% 的文件都很小（几 KB 的笔记/代码），但偶尔也有几 GB 的电影。如果小文件也要先翻一层清单卡就太慢了；如果只用 1 张清单卡又存不下大电影！所以 UNIX 干脆搞了个<strong>「丰俭由人」的组合套餐</strong>：</p>
-  <ul>
-    <li><strong>前 10 项（直接地址）</strong>：直接写着车位号，小文件<strong>一步直达</strong>，连清单卡都不用翻；</li>
-    <li><strong>第 11 项（一级间接）</strong>：文件超过 10 块，就指向 1 张清单卡（可记 <code>k</code> 个车位）；</li>
-    <li><strong>第 12 项（二级间接）</strong>：还不够？指向“清单卡的总目录”（<code>k</code> 张卡 × 每卡 <code>k</code> 格 = <code>k²</code> 块）；</li>
-    <li><strong>第 13 项（三级间接）</strong>：存超大电影！三层套娃能管 <code>k³</code> 个盘块！全部加起来就是 <code>(10 + k + k² + k³) × B</code>！</li>
-  </ul>
+  <div class="callout-title">说人话：UNIX 混合索引为什么这么设计</div>
+  <p>电脑里绝大多数文件都很小，只有少数视频特别大。前 <strong>10 个直接地址</strong>让小文件不用读索引块、一步直达；文件大了再依次动用一级（<code>k</code> 块）、二级（<code>k²</code> 块）、三级间接索引（<code>k³</code> 块），兼顾小文件速度和大文件容量。</p>
 </div>
 <div class="formula">
   <div class="fx">每个索引块可存盘块号数 k = ⌊磁盘块大小 B / 盘块号大小 d⌋<br>两级索引最大长度 = k² × B<br>UNIX 混合索引（10 直接 + 1 一级 + 1 二级 + 1 三级）：最大长度 = (10 + k + k² + k³) × B</div>
@@ -227,20 +224,16 @@
 
 <h2 id="s3">文件存储空间管理（4 大方法）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：位示图 = 漫展选座图；UNIX 成组链接法 = 兜里揣「分组优惠券」！（附梗图）</div>
+  <div class="callout-title">说人话：位示图 &amp; UNIX 成组链接法</div>
   <ul>
-    <li><strong>位示图法</strong>：把全硬盘几万个盘块画成一张<strong>漫展/影院选座图</strong>，<code>0</code> 空座、<code>1</code> 已占。每排 <code>n</code> 座，问第 100 号座在第几排第几个？小学除法搞定（务必看清题干从 0 还是从 1 起算！）。</li>
-    <li><strong>UNIX 成组链接法（全书最劝退概念，30 秒秒杀！）</strong>：硬盘空块太多全塞内存装不下，全放硬盘链表又太慢。UNIX 的绝招是<strong>每 10 个（或 100 个）空块打包成一沓“优惠券”</strong>，只把<strong>第 1 沓揣兜里（内存栈）</strong>随用随抽，快到起飞！
+    <li><strong>位示图</strong>：拿 <code>0/1</code> 表记所有盘块（0 空闲、1 已占），就像影院选座表。算某块号在第几行第几列，注意看清题干从 0 还是从 1 开始编号。</li>
+    <li><strong>UNIX 成组链接法</strong>：空闲块太多全放内存装不下，全串在硬盘上找又太慢，于是每 N 块（如 10 块）编成一组，<strong>只把第 1 组常驻内存栈</strong>，每一组的第 1 块（组长块）里抄着下一组的全部块号：
       <ul>
-        <li><strong>分配时</strong>：平时直接从兜里抽最上面一张。但兜里<strong>只剩最后 1 张“金色组长券”</strong>时千万别盲发！它背面记着<strong>“第 2 沓券藏在哪个木箱里”</strong>——必须<strong>先把第 2 沓全倒进兜里，再把这张组长券发出去</strong>！</li>
-        <li><strong>回收时</strong>：还回一张空券，兜没满直接塞进去；如果<strong>兜已经塞满 10 张了</strong>，就<strong>把兜里这 10 张的号码全抄到新还回来的这张券背面</strong>存进硬盘，清空兜，再只把这张新“组长券”揣兜里！</li>
+        <li><strong>分配</strong>：平时直接弹栈顶；只剩最后 1 块（组长块）时，<strong>先把组长块里记的下一组信息读进内存栈</strong>，再把这块组长块分出去。</li>
+        <li><strong>回收</strong>：栈没满直接压栈；栈已经满了，就<strong>把当前栈里的全部内容写进这个新回收的块</strong>（让它当新组长块），再清空栈只把这块号压进去。</li>
       </ul>
     </li>
   </ul>
-  <figure class="meme-card">
-    <img src="assets/memes/ch09.jpg" alt="戴墨镜熊猫头从兜里掏分组优惠券成组链接法梗图" loading="lazy">
-    <figcaption>配图 · UNIX 成组链接法：兜里只揣第 1 沓优惠券，组长券背面自带藏宝图直指下一箱！</figcaption>
-  </figure>
 </div>
 <p>管理外存空闲盘块的 4 大方法：<strong>空闲区表法、空闲链表法（空闲盘块链 / 空闲盘区链）、位示图法、成组链接法</strong>（以及 FAT 表；注意 <strong>inode 不管理空闲盘块</strong>）。</p>
 

@@ -112,15 +112,19 @@
 
 <h2 id="s1">动态分区分配、回收与算法对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：动态分区 = 抽象合租大通铺拉隔板（FF/BF/WF + 合并）</div>
-  <p>把物理内存想象成一栋<strong>抽象合租大通铺长廊</strong>，每个程序进来按需拉隔板切一间房：</p>
+  <div class="callout-title">说人话：动态分区分配与回收</div>
+  <p>动态分区就是把一整段连续内存按进程要的大小现切一块给它：</p>
   <ul>
-    <li><strong>首次适应（FF）</strong>：从 1 号门往后走，看见<strong>第一间够大的空房</strong>直接拿下，简单好用，还把走廊深处的大厅留给了大客户。</li>
-    <li><strong>最佳适应（BF）</strong>：专找最贴身的那间房切——结果切完留下一堆<strong>连侯国玉轮椅都塞不进去的死胡同（大量微小外部碎片）</strong>。</li>
-    <li><strong>最坏适应（WF）</strong>：专挑全楼最大的客厅切——很快把大厅全霍霍碎了，后面来大团直接傻眼。</li>
-    <li><strong>紧凑 + 重定位</strong>：东边空 10 平、西边空 20 平凑不到一起？大家集体往左边挪床位腾出完整 30 平大房（<strong>紧凑</strong>），只要把各屋门牌基址更新一下（<strong>重定位寄存器</strong>），照样找得到家。</li>
-    <li><strong>回收 4 种合并</strong>：退租时顺手瞄一眼<strong>楼上/楼下邻居</strong>空不空，空着就把隔板一脚踹掉打通成大间！</li>
+    <li><strong>首次适应（FF）</strong>：从头往后找，遇到第一块够大的就切，顺便把高地址的大空区留了下来。</li>
+    <li><strong>最佳适应（BF）</strong>：专找最贴合需求的最小空区切，听起来很省，结果切完满地都是用不上的小碎缝（外部碎片）。</li>
+    <li><strong>最坏适应（WF）</strong>：专挑最大的空区切，大空区很快就被霍霍光，后面来大作业没地儿放。</li>
+    <li><strong>静态重定位 vs 紧凑</strong>：静态重定位装进内存就把地址写死了，装完就<strong>一辈子不能挪窝</strong>；动态运行时装入靠重定位寄存器加基址，内存碎了可以把大家集体往一头挪齐（紧凑）。</li>
+    <li><strong>回收 4 种合并</strong>：释放一块内存时，看看紧挨着它的前一块和后一块是不是也空着，空着就顺手合并成一大块。</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch05.jpg" alt="是一辈子喔？一辈子" loading="lazy">
+    <figcaption>静态重定位（可重定位装入）：一旦装进内存地址就定死了，装入后一辈子都不能移动</figcaption>
+  </figure>
 </div>
 <ul>
   <li><strong>三种装入与重定位</strong>：绝对装入（编译定死）；可重定位装入/静态重定位（装入时一次改完，<strong>装入后不可移动</strong>）；<strong>动态运行时装入</strong>（指令执行访存时由硬件<strong>重定位寄存器 = 基址 + 逻辑地址</strong>转换，<strong>支持紧凑移动</strong>）。</li>
@@ -197,19 +201,15 @@
 
 <h2 id="s2">基本分页存储与地址变换机构（必考大题！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：分页 &amp; 地址变换 = 撕书塞进大祥老师打工的快递驿站货架！（附梗图）</div>
-  <p>动态分区老留缝隙太烦人，<strong>分页</strong>的脑洞极度粗暴：<strong>把内存提前格成一模一样大小的「快递货架格」（物理块，如每格 4KB），把你的程序像教材一样撕成同样 4KB 一页的散页（页面）</strong>，哪有空格随便塞哪格，根本不用连着放！</p>
-  <p>怎么找第 <code>10000</code> 个字在哪？看一眼<strong>「取件码对照表（页表）」</strong>（写着第 0 页在 10 号格、第 1 页在 20 号格、第 2 页在 40 号格…），4 步秒算：</p>
+  <div class="callout-title">说人话：分页 &amp; 地址变换怎么算</div>
+  <p>为了彻底告别外部碎片，<strong>分页</strong>把内存提前切成大小一样的格子（比如每块 <code>4KB = 4096B</code>），把程序也按同样大小切成一页一页，哪有空块放哪，再用一张<strong>页表</strong>记下“第几页放在第几号块”。</p>
+  <p>拿作业原题里的<strong>逻辑地址 <code>10000</code></strong> 走一遍：</p>
   <ol>
-    <li><strong>算页号 &amp; 页内偏移</strong>：<code>10000 ÷ 4096 = 商 2 余 1808</code> → 你要找<strong>第 2 页的第 1808 个字</strong>（<code>P=2, W=1808</code>）；</li>
-    <li><strong>查越界</strong>：总共 8 页（页表长度 <code>M=8</code>，合法 0~7），<code>2 &lt; 8</code> 没越界；</li>
-    <li><strong>查表换货架号</strong>：查页表发现第 2 页塞在<strong> 40 号货架格</strong>里；</li>
-    <li><strong>算真实门牌</strong>：物理地址 = <code>40 × 4096 + 1808 = 165648</code>！就这么简单！</li>
+    <li><strong>整除求页号，取余求页内偏移</strong>：<code>10000 ÷ 4096 = 商 2 余 1808</code> → 说明要找<strong>第 2 页的第 1808 个字节</strong>（<code>P = 2, W = 1808</code>）；</li>
+    <li><strong>先查越界</strong>：页表长度 <code>M = 8</code>（合法页号 0~7），<code>2 &lt; 8</code> 没越界；</li>
+    <li><strong>查页表换块号</strong>：查表看到第 2 页放在 <strong>40 号物理块</strong>；</li>
+    <li><strong>拼出物理地址</strong>：<code>40 × 4096 + 1808 = 165648</code>。就这四步。</li>
   </ol>
-  <figure class="meme-card">
-    <img src="assets/memes/ch05.jpg" alt="熊猫头撕书塞快递格加脑门贴快表便利贴梗图" loading="lazy">
-    <figcaption>配图 · 撕书塞货架（分页）+ 脑门贴高频取件便利贴（快表 TLB），命中直接少跑 1 趟内存！</figcaption>
-  </figure>
 </div>
 <p>分页把物理内存等分为<strong>物理块（页框）</strong>，把进程等分为同样大小的<strong>页面（Page）</strong>，允许离散装入内存，<strong>无外部碎片</strong>（仅最后一页有页内碎片）。分页的逻辑地址空间是<strong>一维</strong>的，页号与页内偏移由硬件自动拆分，对程序员完全透明。</p>
 
@@ -297,13 +297,8 @@
 
 <h2 id="s3">快表（TLB）EAT、两级页表与分段补充</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：快表 TLB 是什么？为什么能省一半时间？</div>
-  <p>页表本来也放在内存里，所以正常找一个字得<strong>跑 2 趟内存</strong>：第 1 趟查页表问“第 2 页在几号格”，第 2 趟再去 40 号格拿真正的字。太慢了！于是工程师在 CPU 旁边贴了一张<strong>超快的小便利贴（快表 TLB）</strong>，专门抄下你刚才最常翻的那几页位置：</p>
-  <ul>
-    <li><strong>便利贴上写着呢（快表命中，概率 a）</strong>：瞄一眼便利贴（耗时 <code>λ</code>），直接跑 <strong>1 趟内存（<code>t</code>）</strong>拿数据，总耗时 <code>λ + t</code>；</li>
-    <li><strong>便利贴上没写（未命中，概率 1-a）</strong>：白看了一眼便利贴（<code>λ</code>），老老实实跑 <strong>2 趟内存（<code>2t</code>）</strong>（查页表 + 拿数据），总耗时 <code>λ + 2t</code>；</li>
-    <li>两项加权平均就是有效访问时间 <strong><code>EAT = a(λ+t) + (1-a)(λ+2t)</code></strong>！</li>
-  </ul>
+  <div class="callout-title">说人话：快表 TLB 为什么能提速</div>
+  <p>页表本身也存在内存里，正常访存要跑 <strong>2 趟内存</strong>（先查页表，再取数据）。<strong>快表（TLB）</strong>就是 CPU 里一块超快的高速缓存，把最近常用的几条页表项记在手边：命中了（概率 <code>a</code>）直接查完快表跑 <strong>1 趟内存</strong>（耗时 <code>λ + t</code>）；没命中（概率 <code>1-a</code>）还是得老实跑 <strong>2 趟内存</strong>（耗时 <code>λ + 2t</code>），加权平均就是 EAT 公式。</p>
 </div>
 <ul>
   <li><strong>快表（TLB）</strong>是位于 CPU/MMU 内的专用<strong>高速联想寄存器（不在内存中！）</strong>，基于局部性原理存放最常用页表项。快表命中仅需 <strong>1 次访存</strong>，未命中需 <strong>2 次访存</strong>。

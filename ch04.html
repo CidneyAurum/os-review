@@ -151,8 +151,8 @@
   <p>写 PV 大题务必按这两步走：<strong>① 第一行先写出所有信号量的初值及物理含义</strong>（互斥锁初值 <code>1</code>、同步前趋初值 <code>0</code>、空缓冲区初值 <code>n</code>）；<strong>② 严格遵守铁律：先 P 同步信号量，后 P 互斥信号量</strong>（颠倒必死锁！V 操作顺序可互换）。</p>
 </div>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：为什么「先 P 互斥再 P 同步」必死锁？（猫猫乐奈抢抹茶芭菲）</div>
-  <p>想象排练室里有个只能进 1 个人的小储藏间（门锁 <code>mutex = 1</code>），里面桌子上现在没有抹茶芭菲（<code>full = 0</code>）。如果乐奈（消费者）<strong>先把门反锁了（先 <code>wait(mutex)</code>）</strong>，进去一看没芭菲直接原地躺平睡觉等投喂（<code>wait(full)</code> 阻塞）——好了，端着抹茶芭菲赶来的爽世（生产者）被反锁在门外敲烂门也进不去，钥匙攥在睡着的乐奈手里，全员永久<strong>死锁</strong>！所以铁律永远是：<strong>先确认有货（先 P 同步 <code>empty/full</code>），再拿钥匙锁门（后 P 互斥 <code>mutex</code>）</strong>！</p>
+  <div class="callout-title">说人话：为什么必须先 P 同步、再 P 互斥</div>
+  <p>想一下单人储藏室：门锁 <code>mutex = 1</code>，现在货架是空的（<code>full = 0</code>）。如果消费者<strong>先把门反锁了（先 <code>wait(mutex)</code>）</strong>，进去一看没货，直接在屋里睡着等货（<code>wait(full)</code> 阻塞）——结果外面送货的生产者拿不到门钥匙根本进不去补货，俩人永久死锁。所以必须先确认有货（先 P 同步），再去锁门拿货（后 P 互斥）。</p>
 </div>
 
 <h3>模板 1：前趋图转 PV（每条边 <code>A → B</code> 设一个初值为 <code>0</code> 的信号量）</h3>
@@ -274,13 +274,9 @@ void writer() {
 
 <h2 id="s3">死锁必要条件、处理策略与最少资源公式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：死锁 = 孙笑川与侯国玉互抓筷子与碗 + 银行家「草稿纸滚雪球」（附梗图）</div>
-  <p><strong>什么叫死锁？</strong>饭桌上只有 1 根筷子和 1 个碗：孙笑川死抓着筷子等侯国玉交碗，侯国玉抱着碗死等孙笑川交筷子，谁都不肯先松手（不可抢占）、碗里看着锅里（请求和保持）、互相死等成闭环（环路等待）——最后俩人全饿死还得互相甩锅！<strong>掐断 4 个条件里的任意 1 个</strong>就破局（比如按编号先拿碗再拿筷子 = 打破环路等待）。</p>
-  <p><strong>为什么绝不死锁的最少资源数 = <code>Σ(k_i - 1) + 1</code>？</strong>用<strong>“最倒霉发牌法”</strong>：假设 3 个人分别要 2、3、4 块零件才能完工。最卡死的极限就是每人偏偏都差最后 1 块（拿了 1、2、3 块，共 6 块），全员卡死！只要系统<strong>再多掏出区区 1 块</strong>（<code>1+2+3+1 = 7</code>），无论塞给谁，那个人立刻凑齐完工把手里零件全吐出来，全员跟着盘活！</p>
-  <figure class="meme-card">
-    <img src="assets/memes/ch04.jpg" alt="熊猫头死抓筷子与拉面碗死锁梗图" loading="lazy">
-    <figcaption>配图 · 经典死锁名场面：一个死抓筷子、一个死抱面碗互不松手，旁边银行家默默掏出了计算器</figcaption>
-  </figure>
+  <div class="callout-title">说人话：死锁 &amp; 最少资源公式怎么记</div>
+  <p><strong>死锁</strong>就是两个人吃面只有 1 根筷子 1 个碗，甲抓着筷子等乙的碗、乙抱着碗等甲的筷子，谁也不松手，最后一起干瞪眼。破坏 4 个必要条件里的任意一个（比如规定必须先拿碗再拿筷子，打破环路等待）就不会死锁。</p>
+  <p><strong>绝不死锁的最少资源数 <code>Σ(k_i - 1) + 1</code></strong>：按最倒霉的情况想——3 个人分别要 2、3、4 个资源才能完工，最卡死就是每人刚好差最后 1 个（手里各拿 1、2、3 个，共 6 个）。这时只要系统<strong>再多给 1 个</strong>（共 7 个），不管分给谁，那个人都能立刻完工并把手里的全还回来，剩下的人跟着全解套。</p>
 </div>
 <ul>
   <li><strong>四个必要条件</strong>：① <strong>互斥条件</strong>（资源固有属性，<strong>不可破坏</strong>）；② <strong>请求和保持</strong>（预防：一次性预先分配全部资源）；③ <strong>不可抢占</strong>（预防：新请求受阻时主动释放已占资源）；④ <strong>环路等待</strong>（预防：按资源编号递增有序申请）。</li>
@@ -346,9 +342,13 @@ void writer() {
 
 <h2 id="s4">银行家算法 4 步填表法（必考送分）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">整活秒懂：银行家算法 = 大祥老师借钱还债的「草稿纸滚雪球测试」</div>
-  <p>你是银行行长，手头现金叫 <code>Available</code>。每个客户总共要借 <code>Max</code>，已借 <code>Allocation</code>，<strong>还差多少钱能把项目干完还本</strong>叫 <code>Need = Max - Allocation</code>。</p>
-  <p>有人伸手要钱时，你先在草稿纸上<strong>假装借给他</strong>，然后看剩的钱（<code>Work</code>）能不能<strong>先救活至少一个“差钱不多（Need ≤ Work）”的客户</strong>：只要救活他，他完工就把之前借的 <code>Allocation</code> 全还你，现金池像<strong>滚雪球</strong>一样越滚越大，接连救活所有人（找到<strong>安全序列</strong>）就放心放贷！如果滚到一半钱不够救任何人了（不安全状态），直接撕掉草稿纸回他一句<strong>“你这个人满脑子都只想着自己呢”</strong>，拒绝放贷让他排队！</p>
+  <div class="callout-title">说人话：银行家算法</div>
+  <p>你手里剩的现金是 <code>Available</code>，每个客户总共想借 <code>Max</code>、已借走 <code>Allocation</code>，还差 <code>Need = Max - Allocation</code> 就能完工还钱。</p>
+  <p>有人来借钱，先在草稿纸上假装借给他，然后拿剩下的钱 <code>Work</code> 看看能不能<strong>至少先救活一个 <code>Need ≤ Work</code> 的客户</strong>。救活他，他就把 <code>Allocation</code> 全还你，手里钱滚雪球变多再去救下一个……全救活了（找到安全序列）就真借；要是算完发现会进入不安全状态，立刻把草稿纸一撕拒绝借钱。</p>
+  <figure class="meme-card">
+    <img src="assets/memes/ch04.jpg" alt="丰川祥子：满脑子都只想到自己呢" loading="lazy">
+    <figcaption>当某进程不管系统剩多少 Available 强行伸手要资源、触发不安全状态时，银行家算法的回复</figcaption>
+  </figure>
 </div>
 <p><strong>安全状态 ⇒ 一定无死锁</strong>；<strong>不安全状态 ⇒ 可能死锁（并非已经死锁）</strong>；<strong>死锁 ⇒ 必不安全</strong>。</p>
 <ol class="steps">

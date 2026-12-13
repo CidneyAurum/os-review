@@ -929,32 +929,33 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface2) 42%, t
 .callout-plain .callout-title { color: var(--amber); font-size: 15px; }
 .callout-plain p, .callout-plain li { color: var(--ink); line-height: 1.9; }
 
-/* 整活梗图配图卡 .meme-card */
+/* 原图配图卡 .meme-card */
 figure.meme-card {
   margin: 14px 0 6px;
   border-radius: 10px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--amber) 34%, var(--line));
-  background: var(--surface);
+  background: var(--surface2);
   box-shadow: 0 8px 22px rgba(16, 32, 29, .06);
   break-inside: avoid;
 }
 figure.meme-card img {
   display: block;
-  width: 100%;
-  max-height: 300px;
-  object-fit: cover;
-  background: #f7f3ea;
+  width: auto;
+  max-width: 100%;
+  max-height: 290px;
+  margin: 0 auto;
+  object-fit: contain;
 }
 html[data-theme="dark"] figure.meme-card img {
-  filter: brightness(.9) contrast(1.04);
+  filter: brightness(.92) contrast(1.03);
 }
 figure.meme-card figcaption {
   padding: 8px 12px;
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--amber);
-  background: color-mix(in srgb, var(--ambersoft) 55%, var(--surface));
+  color: var(--ink2);
+  background: color-mix(in srgb, var(--ambersoft) 45%, var(--surface));
   border-top: 1px dashed var(--line);
   text-align: center;
 }
