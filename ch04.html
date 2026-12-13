@@ -113,15 +113,16 @@
 
 <h2 id="s1">临界区四准则与记录型信号量</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：什么是临界区？PV 信号量根本不是代码，是「门票计数器」！</div>
-  <p><strong>1. 临界资源与临界区 = 单人公厕</strong>：那间只有 1 个坑位的厕所就是<strong>临界资源</strong>；你推门进去上厕所的那几步操作代码叫<strong>临界区</strong>。上厕所必须满足 4 条规矩：① 没人时立刻能进（<strong>空闲让进</strong>）；② 里面有人你在门外等（<strong>忙则等待</strong>）；③ 不能让人等你等到明天（<strong>有限等待</strong>）；④ 等的时候去旁边玩手机坐着歇着，别死扒着门把手原地跺脚耗体力（<strong>让权等待</strong>，不空占 CPU 忙等）。</p>
-  <p><strong>2. 把信号量 S 彻底当成「空位/门票数量」来看，一秒全通</strong>：</p>
+  <div class="callout-title">说人话秒懂：什么是临界区？用「飞八分钱干飞马」+「门票计数器」一秒全通！</div>
+  <p><strong>1. 临界资源与临界区（以「飞八分钱干飞马」为例）</strong>：在「飞八分钱」这个场景里，<strong>一次只能有 1 个人独占“干飞马”</strong>，别人来了必须排队——这个同一时刻只能被 1 个人占用的独占对象就是<strong>临界资源</strong>；每个人上去执行“干飞马”的那几步动作代码就是<strong>临界区</strong>。排队必须满足 4 条规矩：① 没人占着时立刻能上（<strong>空闲让进</strong>）；② 里面正有人在干，后来的人必须老实排队（<strong>忙则等待</strong>）；③ 不能让人等到天荒地老（<strong>有限等待</strong>）；④ 排队时直接歇着等叫号，别死扒着门缝原地空耗 CPU 体力（<strong>让权等待</strong>）。</p>
+  <p><strong>2. 把互斥信号量 <code>S</code>（初值 <code>1</code>）当成「名额/排队计数器」，看甲、乙、丙排队时 <code>S</code> 怎么变</strong>：</p>
   <ul>
-    <li><code>S = 3</code>：场内还有 <strong>3 个空位</strong>，来人直接进；</li>
-    <li><code>S = 0</code>：<strong>刚好坐满</strong>，还没人排队；</li>
-    <li><code>S = -2</code>：没空位了，而且门口正<strong>排着 2 个人在睡觉等位</strong>！</li>
-    <li><strong><code>wait(S)</code>（也叫 P 操作 = 领票/申请）</strong>：进来先喊“票数减 1（<code>S--</code>）”。如果减完变负数（<code>S &lt; 0</code>），说明没票了，乖乖去排队睡觉（<code>block</code>）；</li>
-    <li><strong><code>signal(S)</code>（也叫 V 操作 = 还票/释放）</strong>：用完喊“票数加 1（<code>S++</code>）”。如果加完还是 <code>≤ 0</code>，说明门口刚才肯定有人排着队（因为加 1 前是负数），顺手拍醒队头那个人进去用（<code>wakeup</code>）！</li>
+    <li><strong>初始 <code>S = 1</code></strong>：当前有 <strong>1 个空闲名额</strong>；</li>
+    <li><strong>甲来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>1 → 0</code>（没变负数），名额被甲拿走，<strong>甲直接开始干！</strong></li>
+    <li><strong>乙来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>0 → -1</code>（<code>&lt; 0</code> 没名额了！），<strong>乙去排队睡觉（<code>block</code>）</strong>，<code>|-1| = 1</code> 表示正排着 1 人；</li>
+    <li><strong>丙来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>-1 → -2</code>（<code>&lt; 0</code>），<strong>丙排在乙后面睡觉</strong>，<code>|-2| = 2</code> 表示正排着 2 人；</li>
+    <li><strong>甲干完了执行 <code>signal(S)</code></strong>：<code>S</code> 从 <code>-2 → -1</code>（加完仍 <code>≤ 0</code>，说明门口还有人在等！），<strong>甲顺手拍醒队头的乙（<code>wakeup</code>）进去接班！</strong></li>
+    <li><strong>规律总结</strong>：<code>S &gt; 0</code> = 还有几个空位；<code>S = 0</code> = 刚好坐满没人排队；<code>S &lt; 0</code> = 门口正排着 <code>|S|</code> 个人在等！</li>
   </ul>
 </div>
 <ul>
