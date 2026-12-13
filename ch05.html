@@ -197,13 +197,13 @@
 
 <h2 id="s2">基本分页存储与地址变换机构（必考大题！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：分页 &amp; 地址变换怎么算</div>
-  <p>为了彻底告别外部碎片，<strong>分页</strong>把内存提前切成大小一样的格子（比如每块 <code>4KB = 4096B</code>），把程序也按同样大小切成一页一页，哪有空块放哪，再用一张<strong>页表</strong>记下“第几页放在第几号块”。</p>
-  <p>拿作业原题里的<strong>逻辑地址 <code>10000</code></strong> 走一遍：</p>
+  <div class="callout-title">通俗理解：分页 &amp; 地址变换怎么算（注意全从 0 开始编号！）</div>
+  <p>为了彻底告别外部碎片，<strong>分页</strong>把内存提前切成大小一样的格子（比如每块 <code>4KB = 4096B</code>），把程序也按同样大小切成一页一页，哪有空块放哪，再用一张<strong>页表</strong>记下“几号页放在几号块”。</p>
+  <p>⚠️ <strong>先记住一条铁律</strong>：操作系统里的<strong>页号、物理块号、字节偏移一律从 <code>0</code> 开始编号</strong>（0 号页占字节 <code>0~4095</code>、1 号页占 <code>4096~8191</code>、2 号页占 <code>8192~12287</code>）。拿作业原题里的<strong>逻辑地址 <code>10000</code></strong> 走一遍：</p>
   <ol>
-    <li><strong>整除求页号，取余求页内偏移</strong>：<code>10000 ÷ 4096 = 商 2 余 1808</code> → 说明要找<strong>第 2 页的第 1808 个字节</strong>（<code>P = 2, W = 1808</code>）；</li>
-    <li><strong>先查越界</strong>：页表长度 <code>M = 8</code>（合法页号 0~7），<code>2 &lt; 8</code> 没越界；</li>
-    <li><strong>查页表换块号</strong>：查表看到第 2 页放在 <strong>40 号物理块</strong>；</li>
+    <li><strong>整除求页号，取余求页内偏移</strong>：<code>10000 ÷ 4096 = 商 2 余 1808</code> → <code>10000</code> 落在 <strong>2 号页</strong>（口语里的第 3 页），离该页开头 <code>8192</code> 的偏移是 <code>10000 - 8192 = 1808</code>（即 <code>P = 2, W = 1808</code>）；</li>
+    <li><strong>先查越界</strong>：页表长度 <code>M = 8</code>，因为从 0 编号所以合法页号是 <code>0 ~ 7</code>（<code>P ≥ 8</code> 就越界！），此处 <code>2 &lt; 8</code> 合法；</li>
+    <li><strong>查页表换块号</strong>：查表看到 2 号页放在 <strong>40 号物理块</strong>；</li>
     <li><strong>拼出物理地址</strong>：<code>40 × 4096 + 1808 = 165648</code>。就这四步。</li>
   </ol>
 </div>
@@ -293,8 +293,13 @@
 
 <h2 id="s3">快表（TLB）EAT、两级页表与分段补充</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话：快表 TLB 为什么能提速</div>
-  <p>页表本身也存在内存里，正常访存要跑 <strong>2 趟内存</strong>（先查页表，再取数据）。<strong>快表（TLB）</strong>就是 CPU 里一块超快的高速缓存，把最近常用的几条页表项记在手边：命中了（概率 <code>a</code>）直接查完快表跑 <strong>1 趟内存</strong>（耗时 <code>λ + t</code>）；没命中（概率 <code>1-a</code>）还是得老实跑 <strong>2 趟内存</strong>（耗时 <code>λ + 2t</code>），加权平均就是 EAT 公式。</p>
+  <div class="callout-title">通俗理解：快表 TLB 为什么能提速（先看懂三个符号）</div>
+  <p>页表本身存在内存里，正常访存要跑 <strong>2 趟内存</strong>（先查页表，再取数据）。<strong>快表（TLB）</strong>是 CPU 里一块极快的高速缓存，把常用页表项记在手边。先认清三个符号：<strong><code>a</code> = 快表命中率</strong>（如 0.9）、<strong><code>λ</code> = 查一次快表的时间</strong>（如 10ns，若题干忽略则 λ=0）、<strong><code>t</code> = 访问一次内存的时间</strong>（如 100ns）。</p>
+  <ul>
+    <li><strong>命中（概率 <code>a</code>）</strong>：查完快表直接跑 <strong>1 趟内存</strong>取数据，耗时 <code>λ + t</code>（如 <code>10 + 100 = 110ns</code>）；</li>
+    <li><strong>未命中（概率 <code>1-a</code>）</strong>：白查一次快表后老实跑 <strong>2 趟内存</strong>（查页表 + 取数据），耗时 <code>λ + 2t</code>（如 <code>10 + 200 = 210ns</code>）；</li>
+    <li><strong>加权平均 EAT</strong> = <code>0.9 × 110 + 0.1 × 210 = 120ns</code>（对比没快表固定 200ns 快了一大截！）。</li>
+  </ul>
 </div>
 <ul>
   <li><strong>快表（TLB）</strong>是位于 CPU/MMU 内的专用<strong>高速联想寄存器（不在内存中！）</strong>，基于局部性原理存放最常用页表项。快表命中仅需 <strong>1 次访存</strong>，未命中需 <strong>2 次访存</strong>。
