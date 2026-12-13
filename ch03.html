@@ -111,6 +111,21 @@
 </div>
 
 <h2 id="s1">三级调度与核心计算公式</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：三级调度 &amp; 三个核心公式，全用「上学 + 买奶茶」讲透！</div>
+  <p><strong>1. 三级调度 = 大学管理三层关卡</strong>：</p>
+  <ul>
+    <li><strong>高级（作业）调度</strong> = <strong>高考录取</strong>：把校外考生（外存后备作业）招进校园（内存），一年才办几次（频率最低）。</li>
+    <li><strong>中级（内存）调度</strong> = <strong>休学与复学</strong>：宿舍床位紧张时让部分人先休学回家（换出到外存挂起），空了再复学回校（换入内存）。</li>
+    <li><strong>低级（进程）调度</strong> = <strong>课堂点名</strong>：每节课几十毫秒就要决定让哪个同学上台用黑板（CPU），频率最高！</li>
+  </ul>
+  <p><strong>2. 三个公式 = 去奶茶店排队的心情</strong>：</p>
+  <ul>
+    <li><strong>周转时间 T</strong> = 你拿到奶茶的时刻 − 你进店排队的时刻（总共耗了多久）。</li>
+    <li><strong>带权周转时间 W = T / S</strong> = “总耗时 ÷ 实际做你这杯奶茶的时间”。比如你的纯茶只要 1 分钟做好，却让你傻等 9 分钟（总耗时 10 分钟），<code>W = 10/1 = 10</code>，你肯定气炸；如果做 10 分钟的现熬烧仙草总耗时 12 分钟，<code>W = 12/10 = 1.2</code>，你觉得很合理！所以 <strong>W 越接近 1 体验越好</strong>。</li>
+    <li><strong>响应比 R = 1 + (已等待时间 / 要求服务时间)</strong> = <strong>“委屈值”</strong>。做起来越快（分母小）分数越高，等得越久（分子大）分数也越高——既照顾快单，又不会把慢单拖到天黑！</li>
+  </ul>
+</div>
 <ul>
   <li><strong>高级调度（作业调度 / 长程）</strong>：外存后备队列 → 内存（建进程、分资源；频率<strong>最低</strong>；仅批处理系统有，<strong>分时系统与实时系统无作业调度</strong>；<strong>作业存在唯一标志 = 作业控制块 JCB</strong>；作业调度<strong>不能用时间片轮转法</strong>）。</li>
   <li><strong>中级调度（内存/交换调度）</strong>：外存挂起 ↔ 内存（静止态 ↔ 活动态，提高内存利用率与吞吐量）。</li>
@@ -178,6 +193,16 @@
 </div>
 
 <h2 id="s2">经典调度算法全对比</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：6 种调度算法 = 6 种排队规则</div>
+  <ul>
+    <li><strong>FCFS（先来先服务）</strong>：老老实实排长队。缺点是前面来个大爷慢吞吞办 1 小时业务，后面十个只取 100 块钱的人全被堵死（护航效应）。</li>
+    <li><strong>SJF（短作业优先）</strong>：只买 1 瓶水的人优先结账，大家平均等待时间最短！缺点是如果源源不断来买水的，推一整车货的大哥（长作业）会被插队到<strong>饿死</strong>。</li>
+    <li><strong>HRRN（高响应比优先）</strong>：算“委屈值 R”，小单优先，但大单等久了委屈值涨上去也能排第一，<strong>谁都不饿死</strong>！</li>
+    <li><strong>RR（时间片轮转）</strong>：每人轮流打 10 分钟游戏机，时间一到不管打完没都交手柄排回队尾，人人有份、公平！</li>
+    <li><strong>MFQ（多级反馈队列，最聪明！）</strong>：开三条 VIP 赛道 Q1(1秒)、Q2(2秒)、Q3(4秒)。新人全进最快的 Q1，微信弹窗这种小任务 1 秒搞定立刻走人（响应飞快）；大型游戏 1 秒算不完就自动降级到 Q2、再算不完降到 Q3 慢慢跑——<strong>既不用提前猜它要跑多久，又能自动把短任务和长任务分开！</strong></li>
+  </ul>
+</div>
 <div class="table-wrap">
   <table>
     <thead>

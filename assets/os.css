@@ -919,6 +919,16 @@ tbody tr:nth-child(even) { background: color-mix(in srgb, var(--surface2) 42%, t
 .callout-note { background: var(--ambersoft); border-color: color-mix(in srgb, var(--amber) 32%, transparent); }
 .callout-note::before { content: "📌"; }
 
+/* 说人话秒懂卡片（大白话生活类比） */
+.callout-plain {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--ambersoft) 62%, var(--surface)), color-mix(in srgb, var(--wash) 80%, var(--surface)));
+  border-color: color-mix(in srgb, var(--amber) 42%, transparent);
+  border-left: 4px solid var(--amber);
+}
+.callout-plain::before { content: "💬"; }
+.callout-plain .callout-title { color: var(--amber); font-size: 15px; }
+.callout-plain p, .callout-plain li { color: var(--ink); line-height: 1.9; }
+
 /* 公式卡片 */
 .formula {
   margin: 18px 0 22px;

@@ -113,6 +113,11 @@
 </div>
 
 <h2 id="s1">前趋图与程序的并发执行</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：什么叫「前趋图」？为什么并发会「不可再现」？</div>
+  <p><strong>前趋图</strong>就像<strong>装修流程图</strong>：必须先改水电 → 再刮腻子 → 最后刷漆，箭头指明谁必须先做；而且<strong>绝对不能画成死循环的环</strong>（不可能要求“先有鸡才能有蛋、又先有蛋才能有鸡”）。没有箭头连着的两件事（比如买沙发和订窗帘）就可以<strong>同时并发干</strong>。</p>
+  <p><strong>为什么并发会算错账（失去封闭性、不可再现性）？</strong>假设账本上写着余额 <code>100</code>，财务 A 想加 1 块、财务 B 想减 1 块：正常算完应该还是 <code>100</code>。但如果俩人同时看账本都读到 <code>100</code>，A 算完写 <code>101</code>，B 后写 <code>99</code> 把 A 覆盖了——结果错成了 <code>99</code>！两次运行结果不一样，这就是并发不加控制带来的<strong>不可再现性</strong>。</p>
+</div>
 <ul>
   <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
   <li><strong>顺序执行三大特征</strong>：<strong>顺序性</strong>、<strong>封闭性</strong>（独占全机资源不受外界干扰）、<strong>可再现性</strong>（环境与初始条件相同则结果必相同）。</li>
@@ -165,6 +170,14 @@
 </figure>
 
 <h2 id="s2">进程定义、PCB 与组织方式</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：程序 vs 进程 vs PCB，一秒区分</div>
+  <ul>
+    <li><strong>程序</strong> = 躺在硬盘里的<strong>菜谱</strong>（静态文件，你不点它，它一万年都不动）。</li>
+    <li><strong>进程</strong> = 你照着菜谱<strong>正在厨房炒菜的整个活生生的过程</strong>（动态的，有开始有结束；同一份菜谱可以让两个厨师同时炒两锅菜 = 同一个程序可以创建多个进程！）。</li>
+    <li><strong>PCB（进程控制块）</strong> = 每个学生的<strong>学籍档案卡</strong>。学校系统不靠看你长啥样认人，全靠这张档案卡（记录你的学号 PID、当前状态、走到哪一步了、借了哪些设备）。<strong>有卡 = 进程活着，删卡 = 进程彻底消失</strong>，所以 PCB 是进程存在的<strong>唯一标志</strong>。</li>
+  </ul>
+</div>
 <ul>
   <li><strong>进程实体（进程映像）</strong>由三部分构成：<strong>程序段 + 相关数据段 + 进程控制块（PCB）</strong>。</li>
   <li><strong>PCB 是进程存在的唯一标志</strong>（系统通过 PCB 感知进程存在）；系统最大进程数主要受<strong>内存大小</strong>限制。</li>
@@ -173,6 +186,16 @@
 </ul>
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：用「网红餐厅吃饭」秒懂进程七态模型！</div>
+  <ul>
+    <li><strong>活动就绪</strong> = 你在<strong>店里</strong>拿着号等位（万事俱备，只要有空桌 CPU 就能立刻开吃）。</li>
+    <li><strong>执行态</strong> = 你坐上餐桌<strong>正在吃</strong>（正占用 CPU）。</li>
+    <li><strong>活动阻塞</strong> = 你吃到一半发现菜没上齐/需要等外卖送调料，<strong>只能自己主动离开座位</strong>去旁边等（所以「执行→阻塞」<strong>只能由进程自己决定</strong>，别人逼不了你；而且你让出了空桌，店员一定会立刻叫下一个等位的人上桌 = <strong>必触发调度</strong>）。菜到了店员喊你一声（唤醒），你只能先回<strong>等位区（就绪态）</strong>重新排队，<strong>绝不能直接一屁股坐到正在吃的人桌上（没有阻塞→执行！）</strong>。</li>
+    <li><strong>挂起（静止就绪 / 静止阻塞）</strong> = 店里太挤站不下了（内存紧张），店员请一部分人去<strong>店外广场（外存硬盘）</strong>坐着等。</li>
+    <li><strong>🔥 必考神坑「静止阻塞激活 → 活动阻塞」</strong>：你本来就在等菜没熟（阻塞），又被请到店外广场坐着（静止阻塞）。现在店里不挤了，店员把你请回店里（<strong>激活</strong>）——但你的菜还是没熟呀！所以你回到店里依然得继续等菜（<strong>活动阻塞</strong>），绝对不可能直接上桌开吃！</li>
+  </ul>
+</div>
 <figure class="diagram">
 <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -310,6 +333,11 @@
 </ol>
 
 <h2 id="s5">线程（轻量级进程）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：进程和线程到底啥区别？</div>
+  <p>把<strong>进程</strong>想象成一家<strong>公司</strong>（独立租办公室、有自己的银行账户 = <strong>资源分配的基本单位</strong>），把<strong>线程</strong>想象成公司里的<strong>员工</strong>（共用同一间办公室和白板，自己只带个笔记本和笔 = <strong>CPU 调度的基本单位</strong>）。</p>
+  <p>为什么要有线程？以前办点小事就要重开一家新公司（创建进程、切地址空间），房租和手续费贵死人；现在直接在一个公司里多招几个员工（建线程），切换成本低几十倍！至于 <strong>ULT vs KLT</strong>：ULT 是公司自己内部排班，大老板（OS 内核）压根不知道里面有几个员工，只要一个员工卡在办事大厅（系统调用阻塞），大老板就以为整家公司都停工了；KLT 是大老板直接给每个员工发工牌，一个员工请假完全不影响同事继续干活！</p>
+</div>
 <p>引入线程的目的是<strong>降低进程并发创建与切换的系统开销，提高系统并发度</strong>。<strong>进程是系统资源分配的基本单位，线程是 CPU 调度的基本单位</strong>。线程不拥有独立地址空间，仅持有少量必需资源（TCB、PC、寄存器、栈）。</p>
 <div class="table-wrap">
   <table>

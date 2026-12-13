@@ -111,6 +111,16 @@
 </div>
 
 <h2 id="s1">文件的三种物理结构对比</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：硬盘怎么存一个大文件？想象「在停车场停一支大巴车队」！</div>
+  <p>一个大文件会被切成好多块（比如 25 块）存进硬盘，怎么停这 25 辆车有 4 种办法：</p>
+  <ul>
+    <li><strong>连续分配</strong>：必须找 25 个<strong>紧紧挨在一起的空车位</strong>停成一排。想找第 9 辆车直接“首车位 + 8”一步直达（速度最快），但车队想加第 26 辆车时旁边如果停了别人就彻底卡死（<strong>难扩展、有碎片</strong>）。</li>
+    <li><strong>隐式链接</strong>：随便找空位分散停，每辆车挡风玻璃上贴张纸条写“下一辆车停在几号位”。加新车很容易，但找第 9 辆车必须从第 1 辆顺着纸条跑 9 趟（<strong>不能随机访问</strong>），而且只要中间丢了一张纸条，后面的车全失联！</li>
+    <li><strong>显式链接（FAT）</strong>：升级版！把所有纸条全抄进保安室电脑里的一张<strong>总表格（内存 FAT 表）</strong>。找第 9 辆车不用满场跑，在保安室电脑（内存）里顺着表一秒查出它在 77 号位，直接去开那 <strong>1 辆车（仅访盘 1 次）</strong>！</li>
+    <li><strong>索引分配</strong>：给每个车队发一张专属<strong>「车位清单卡（索引块）」</strong>，卡上清清楚楚写着 0号车→12位、1号车→88位…想开哪辆看一眼清单卡（1 次访盘）直接去开（第 2 次访盘），<strong>既能随机直达、又能随便加新车！</strong></li>
+  </ul>
+</div>
 <div class="table-wrap">
   <table>
     <thead><tr><th>物理结构</th><th>FCB 物理位置信息</th><th>随机访问</th><th>动态扩展</th><th>核心优缺点 / 典型应用</th></tr></thead>
@@ -124,6 +134,16 @@
 </div>
 
 <h2 id="s2">多级索引与 UNIX 混合索引最大文件长度（⭐ 必考公式）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：UNIX 混合索引为什么搞 10 直接 + 一/二/三级间接？</div>
+  <p>电脑里 90% 的文件都很小（几 KB 的笔记/代码），但偶尔也有几 GB 的电影。如果小文件也要先翻一层清单卡就太慢了；如果只用 1 张清单卡又存不下大电影！所以 UNIX 干脆搞了个<strong>「丰俭由人」的组合套餐</strong>：</p>
+  <ul>
+    <li><strong>前 10 项（直接地址）</strong>：直接写着车位号，小文件<strong>一步直达</strong>，连清单卡都不用翻；</li>
+    <li><strong>第 11 项（一级间接）</strong>：文件超过 10 块，就指向 1 张清单卡（可记 <code>k</code> 个车位）；</li>
+    <li><strong>第 12 项（二级间接）</strong>：还不够？指向“清单卡的总目录”（<code>k</code> 张卡 × 每卡 <code>k</code> 格 = <code>k²</code> 块）；</li>
+    <li><strong>第 13 项（三级间接）</strong>：存超大电影！三层套娃能管 <code>k³</code> 个盘块！全部加起来就是 <code>(10 + k + k² + k³) × B</code>！</li>
+  </ul>
+</div>
 <div class="formula">
   <div class="fx">每个索引块可存盘块号数 k = ⌊磁盘块大小 B / 盘块号大小 d⌋<br>两级索引最大长度 = k² × B<br>UNIX 混合索引（10 直接 + 1 一级 + 1 二级 + 1 三级）：最大长度 = (10 + k + k² + k³) × B</div>
   <div class="fx-note">给定字节偏移 A 找二级索引位置：逻辑块号 q = ⌊A / B⌋，块内偏移 r = A mod B；一级索引行号 = ⌊q / k⌋，二级索引行号 = q mod k</div>
@@ -206,6 +226,18 @@
 </figure>
 
 <h2 id="s3">文件存储空间管理（4 大方法）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：位示图 = 「电影院选座图」，UNIX 成组链接法 = 「揣在兜里的分组优惠券」！</div>
+  <ul>
+    <li><strong>位示图法</strong>：把全硬盘几万个盘块画成一张<strong>电影院选座表</strong>，<code>0</code> 是空座、<code>1</code> 是有人坐。每排有 <code>n</code> 个座位，问第 100 号座在第几排第几个？小学除法就行（只需看清题干是从 0 号排还是从 1 号排起算！）。</li>
+    <li><strong>UNIX 成组链接法（最难懂的概念，30 秒讲透！）</strong>：硬盘空盘块太多，全放内存装不下，全放硬盘链表找起来又太慢。UNIX 的绝招是<strong>每 10 个（或 100 个）空块打包成一沓“优惠券”</strong>，只把<strong>第 1 沓揣在兜里（内存栈）</strong>随用随抽，速度快如闪电！
+      <ul>
+        <li><strong>分配时</strong>：平时直接从兜里抽最上面一张发出去。但当兜里<strong>只剩最后 1 张“组长券”</strong>时，千万别急着发！因为这张组长券背面记着<strong>“第 2 沓券藏在硬盘哪个抽屉”</strong>——必须<strong>先把第 2 沓全倒进兜里，再把这张组长券发给用户</strong>！</li>
+        <li><strong>回收时</strong>：用户还回一张空券，兜里没满就直接塞兜里；如果<strong>兜里已经塞满 10 张了</strong>，就<strong>把兜里这 10 张的号码全抄到新还回来的这张券背面</strong>放进硬盘，把兜里清空，再只把这张新“组长券”揣兜里！</li>
+      </ul>
+    </li>
+  </ul>
+</div>
 <p>管理外存空闲盘块的 4 大方法：<strong>空闲区表法、空闲链表法（空闲盘块链 / 空闲盘区链）、位示图法、成组链接法</strong>（以及 FAT 表；注意 <strong>inode 不管理空闲盘块</strong>）。</p>
 
 <h3>1. 位示图法（0 = 空闲，1 = 已分配）</h3>

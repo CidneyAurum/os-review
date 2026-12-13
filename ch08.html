@@ -111,6 +111,14 @@
 </div>
 
 <h2 id="s1">文件目录的两种形式：FCB vs 索引节点（inode）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：为什么要把 FCB 拆成「目录项 + inode」？想一想「查通讯录」！</div>
+  <p>你要在 256 个学生里找“张三的成绩单”：</p>
+  <ul>
+    <li><strong>老办法（直接把完整 FCB 塞进目录）</strong>：相当于把每个人的姓名、身份证、身高体重、体检报告、家庭住址（共 <code>64B</code>）<strong>全印在通讯录里</strong>！结果通讯录厚得要命，每页（盘块）只能印 8 个人，找张三平均要翻 <strong>16.5 页（启动硬盘 16.5 次）</strong>！</li>
+    <li><strong>UNIX 聪明办法（引入索引节点 inode）</strong>：把名字和详细档案拆开！通讯录里<strong>只印「姓名 + 档案编号」</strong>（共 <code>10B</code>），薄得像本小册子，每页能印 51 个人，翻 3 页就找到“张三 → 档案号 60”了！最后再按编号 60 去档案柜<strong>抽 1 次</strong>他的详细档案（读磁盘 inode）——总翻页从 16.5 次暴降到 <strong>4 次</strong>，快了 4 倍！</li>
+  </ul>
+</div>
 <p>文件目录本身以<strong>目录文件</strong>的形式存放在外存上，用于实现<strong>按名存取</strong>、提高检索速度、支持文件共享并允许文件重名。</p>
 <ul>
   <li><strong>基于文件控制块（FCB）的目录</strong>：每个目录项就是一个完整的 FCB（含基本信息、存取控制信息、使用信息；常占 64B）。缺点：目录项太大，单个磁盘块装不了几个目录项，目录占用盘块极多，查找文件启动磁盘次数极高！</li>
@@ -123,6 +131,14 @@
 </div>
 
 <h2 id="s2">文件目录的三种组织方式</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：三种目录结构 + 绝对/相对路径 + 硬/软链接</div>
+  <ul>
+    <li><strong>单级 → 二级 → 多级树形目录</strong>：全班作业全扔桌面一个文件夹里，不能重名（单级）→ 给每个同学建一个个人文件夹，张三和李四都可以交 <code>作业.doc</code>（二级）→ 个人文件夹里还能建“数学/英语/操作系统”子文件夹（多级树形目录）。</li>
+    <li><strong>绝对路径 vs 相对路径</strong>：寄快递写“中国/XX省/XX市/XX路/3号楼/201室”是从头写起的<strong>绝对路径</strong>；你人本来就在 3 号楼门口，直接说“201室”就是<strong>相对路径</strong>（少走好几级目录，目的就是<strong>加快查找速度</strong>！）。</li>
+    <li><strong>硬链接 vs 软链接</strong>：<strong>硬链接</strong>是给同一个人起了两个外号，两张目录名片都指向同一张身份证（同一个 inode），删掉一个外号人还活着，直到所有外号全注销（<code>count=0</code>）才真删；<strong>软链接（符号链）</strong>就是 Windows 桌面的<strong>快捷方式</strong>，里面只写着一串路径文字，原文件删了快捷方式就变死链打不开了！</li>
+  </ul>
+</div>
 <div class="table-wrap">
   <table>
     <thead><tr><th>目录结构</th><th>核心组织方式</th><th>优缺点</th></tr></thead>

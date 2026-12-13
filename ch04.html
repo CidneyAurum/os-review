@@ -112,6 +112,18 @@
 </div>
 
 <h2 id="s1">临界区四准则与记录型信号量</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：什么是临界区？PV 信号量根本不是代码，是「门票计数器」！</div>
+  <p><strong>1. 临界资源与临界区 = 单人公厕</strong>：那间只有 1 个坑位的厕所就是<strong>临界资源</strong>；你推门进去上厕所的那几步操作代码叫<strong>临界区</strong>。上厕所必须满足 4 条规矩：① 没人时立刻能进（<strong>空闲让进</strong>）；② 里面有人你在门外等（<strong>忙则等待</strong>）；③ 不能让人等你等到明天（<strong>有限等待</strong>）；④ 等的时候去旁边玩手机坐着歇着，别死扒着门把手原地跺脚耗体力（<strong>让权等待</strong>，不空占 CPU 忙等）。</p>
+  <p><strong>2. 把信号量 S 彻底当成「空位/门票数量」来看，一秒全通</strong>：</p>
+  <ul>
+    <li><code>S = 3</code>：场内还有 <strong>3 个空位</strong>，来人直接进；</li>
+    <li><code>S = 0</code>：<strong>刚好坐满</strong>，还没人排队；</li>
+    <li><code>S = -2</code>：没空位了，而且门口正<strong>排着 2 个人在睡觉等位</strong>！</li>
+    <li><strong><code>wait(S)</code>（也叫 P 操作 = 领票/申请）</strong>：进来先喊“票数减 1（<code>S--</code>）”。如果减完变负数（<code>S &lt; 0</code>），说明没票了，乖乖去排队睡觉（<code>block</code>）；</li>
+    <li><strong><code>signal(S)</code>（也叫 V 操作 = 还票/释放）</strong>：用完喊“票数加 1（<code>S++</code>）”。如果加完还是 <code>≤ 0</code>，说明门口刚才肯定有人排着队（因为加 1 前是负数），顺手拍醒队头那个人进去用（<code>wakeup</code>）！</li>
+  </ul>
+</div>
 <ul>
   <li><strong>临界资源</strong>：一段时间内只允许一个进程访问的独占资源；<strong>临界区</strong>：每个进程内部<strong>访问临界资源的那段代码</strong>（不要把资源和代码搞混！）。</li>
   <li><strong>进程互斥</strong>是竞争临界资源的<strong>间接制约关系</strong>；<strong>进程同步</strong>是合作进程在关键点互相等待的<strong>直接制约关系</strong>。</li>
@@ -136,6 +148,10 @@
 <div class="callout callout-key">
   <div class="callout-title">PV 综合大题核心评分采分点</div>
   <p>写 PV 大题务必按这两步走：<strong>① 第一行先写出所有信号量的初值及物理含义</strong>（互斥锁初值 <code>1</code>、同步前趋初值 <code>0</code>、空缓冲区初值 <code>n</code>）；<strong>② 严格遵守铁律：先 P 同步信号量，后 P 互斥信号量</strong>（颠倒必死锁！V 操作顺序可互换）。</p>
+</div>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：为什么「先 P 互斥再 P 同步」一定会死锁？</div>
+  <p>想象一个只能进 1 个人的小储藏室（门锁 <code>mutex = 1</code>），里面货架现在是空的（<code>full = 0</code>）。如果消费者<strong>先把门反锁了（先 <code>wait(mutex)</code>）</strong>，进去一看货架空的，结果在里面直接原地睡着等货（<code>wait(full)</code> 阻塞）——好了，送货的生产者拿了一箱货在门外敲门，因为钥匙被睡着的人反锁在屋里了，生产者死活进不去补货，俩人一起凉凉（<strong>死锁</strong>）！所以必须<strong>先确认有货（先 <code>wait(full)</code>），再去拿钥匙进门（后 <code>wait(mutex)</code>）</strong>！</p>
 </div>
 
 <h3>模板 1：前趋图转 PV（每条边 <code>A → B</code> 设一个初值为 <code>0</code> 的信号量）</h3>
@@ -256,6 +272,11 @@ void writer() {
 }</code></pre>
 
 <h2 id="s3">死锁必要条件、处理策略与最少资源公式</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：死锁 &amp; 那个 `n(k-1)+1` 公式根本不用死背！</div>
+  <p><strong>什么叫死锁？</strong>两个人吃面只有 1 双筷子和 1 个碗：甲攥着筷子死等乙的碗，乙抱着碗死等甲的筷子，谁都不肯先松手（不可抢占）、手里都占着东西还想要别的（请求和保持）、你等我我等你形成圈（环路等待）——最后俩人全饿死！只要<strong>掐断这 4 个条件里的任意 1 个</strong>就不会死锁（比如规定必须按编号先拿碗再拿筷子 = 打破环路等待）。</p>
+  <p><strong>为什么绝不死锁的最少资源数 = <code>Σ(k_i - 1) + 1</code>？</strong>用“最倒霉发牌法”想：假设 3 个人分别需要 2、3、4 个零件才能完工。<strong>最卡死的情况</strong>就是每个人偏偏都差最后 1 个零件（分别拿着 1、2、3 个，共 6 个），谁也干不完！这时候只要系统<strong>再多掏出区区 1 个零件</strong>（总计 <code>1+2+3+1 = 7</code> 个），不管塞给谁，那个人立刻就能凑齐完工，干完把手里零件全吐出来，剩下所有人跟着全活！</p>
+</div>
 <ul>
   <li><strong>四个必要条件</strong>：① <strong>互斥条件</strong>（资源固有属性，<strong>不可破坏</strong>）；② <strong>请求和保持</strong>（预防：一次性预先分配全部资源）；③ <strong>不可抢占</strong>（预防：新请求受阻时主动释放已占资源）；④ <strong>环路等待</strong>（预防：按资源编号递增有序申请）。</li>
   <li><strong>重要辨析</strong>：竞争<strong>可抢占资源（如 CPU）不会引发死锁</strong>；参与死锁的进程都正在等待资源，且<strong>至少有 2 个进程</strong>占有不可抢占资源（并非所有死锁进程都占有资源）。</li>
@@ -319,6 +340,11 @@ void writer() {
 </div>
 
 <h2 id="s4">银行家算法 4 步填表法（必考送分）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：银行家算法 = 「放贷前先在草稿纸上玩滚雪球」</div>
+  <p>你是一家银行行长，手头现金叫 <code>Available</code>。每个客户总共想借多少叫 <code>Max</code>，已经借走了多少叫 <code>Allocation</code>，<strong>还差多少钱才能把项目做完还本</strong>叫 <code>Need = Max - Allocation</code>。</p>
+  <p>当客户 A 来伸手要钱时，你绝不傻傻直接给，而是先在草稿纸上<strong>假装借给他</strong>，然后看自己剩下的钱（<code>Work</code>）能不能<strong>先救活至少一个“还差很少钱（Need ≤ Work）”的客户</strong>：只要救活他，他项目完工就会把之前借的钱（<code>Allocation</code>）连本带利全还给你，你的现金池像<strong>滚雪球</strong>一样越来越大，接着救第二个、第三个……如果能把所有人都救活，这条顺序就叫<strong>安全序列</strong>，放心借！如果滚到一半钱不够救任何人了（不安全状态），赶紧把草稿纸撕了拒绝借钱，让他排队去！</p>
+</div>
 <p><strong>安全状态 ⇒ 一定无死锁</strong>；<strong>不安全状态 ⇒ 可能死锁（并非已经死锁）</strong>；<strong>死锁 ⇒ 必不安全</strong>。</p>
 <ol class="steps">
   <li>先算需求矩阵：<code>Need[i] = Max[i] - Allocation[i]</code>。</li>

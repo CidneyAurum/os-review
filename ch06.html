@@ -112,6 +112,11 @@
 </div>
 
 <h2 id="s1">程序的局部性原理与虚拟存储器特征</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：什么是虚拟存储器？用「小书桌 + 大书柜」一秒悟透！</div>
+  <p>你的电脑物理内存就像一张<strong>只能摊开 3 本书的小书桌</strong>，硬盘就像后面装着几百本书的<strong>大书柜</strong>。以前的老办法要求写作业前把 500 页大部头全摊在桌上（<strong>一次性</strong>）且写完前不许收（<strong>驻留性</strong>），桌子根本放不下！</p>
+  <p><strong>虚拟存储器</strong>聪明在哪？它抓住了你写作业的习惯（<strong>局部性原理</strong>）：你刚翻过的公式等 2 秒还会再瞄一眼（<strong>时间局部性</strong>，因为有循环）；你看完第 10 页接下来大概率会翻第 11 页（<strong>空间局部性</strong>，因为代码顺序执行）。所以<strong>根本不用把整本书放桌上，只拿你眼下要看的 3 页放桌上就行（多次性）</strong>！需要看新的一页且桌子满了，就把好久没碰的那页放回书柜腾位置（<strong>对换性</strong>），让你产生“我的书桌无穷大”的错觉（<strong>虚拟性</strong>）！</p>
+</div>
 <ul>
   <li><strong>传统存储两大弊端</strong>：<strong>一次性</strong>（全部装入内存）与<strong>驻留性</strong>（常驻直到运行结束）。</li>
   <li><strong>理论基础 —— 程序的局部性原理</strong>：
@@ -129,6 +134,11 @@
 </div>
 
 <h2 id="s2">请求分页的硬件支持与缺页中断</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：缺页中断 &amp; 为什么特别看重「修改位 M」？</div>
+  <p>你在书桌上找第 3 页，发现页表里写着 <code>状态位 P = 0</code>（书桌上没有，还在书柜里），这时候你必须先停下笔起身去书柜拿——这就是<strong>缺页中断</strong>（所以它发生在一条指令执行到<strong>中间</strong>的时候，拿回来之后再继续把刚才没做完的指令重做一遍）。</p>
+  <p>如果书桌满了要腾走一页旧书，先看它的<strong>修改位 M（脏位）</strong>：如果这页书你在上面写了密密麻麻的新笔记（<code>M = 1</code>），扔之前<strong>必须先拍照/抄回书柜保存（写回外存）</strong>，不然笔记全丢；如果这页书干干净净一笔没改（<code>M = 0</code>），书柜里本来就有原版，直接把桌上这张复印件扔垃圾桶覆盖掉就行，<strong>省了一次极慢的写硬盘操作！</strong></p>
+</div>
 <p>请求分页需要三大硬件支持：<strong>① 请求分页页表机制；② 缺页中断机构；③ 地址变换机构</strong>。</p>
 <div class="table-wrap">
   <table>
@@ -148,6 +158,15 @@
 </ul>
 
 <h2 id="s3">请求分页中的内存分配与回收（考纲特别点名！）</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：这 3 个拗口的名字，其实就是「宿舍分桌位」</div>
+  <ul>
+    <li><strong>固定分配</strong> = 开学给每人固定分 3 格桌位，永远不增不减；<strong>可变分配</strong> = 书多就多给你加桌位，书少就收走多余桌位。</li>
+    <li><strong>局部置换</strong> = 你自己桌子满了，只能把<strong>你自己的旧书</strong>放回书柜；<strong>全局置换</strong> = 你桌子满了，可以顺手把<strong>室友桌上的书</strong>扔回书柜占他的位置！</li>
+    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>你都把室友桌位抢过来了，你的桌位数量就变多了，还怎么叫“固定”呀！</li>
+    <li><strong>什么叫「抖动（Thrashing）」？</strong>你的桌位分太少（少于当前常用页数 = <strong>工作集</strong>），导致你刚把 A 书放回书柜拿 B 书，下一秒又要看 A 书，整天全在书桌和书柜之间来回跑，根本没时间写作业（CPU 利用率暴跌）！</li>
+  </ul>
+</div>
 <h3>1. 最小物理块数</h3>
 <p>保证进程正常运行所需的最小物理块数取决于<strong>计算机硬件体系结构</strong>（指令格式、功能和寻址方式），必须至少能装下<strong>单条指令本身及其涉及的全部操作数/间接地址</strong>所在页面。</p>
 
@@ -171,6 +190,15 @@
 </ul>
 
 <h2 id="s4">考纲点名置换算法：FIFO、LRU 与改进时钟</h2>
+<div class="callout callout-plain">
+  <div class="callout-title">说人话秒懂：桌子满了到底扔哪一页？（4 种扔书哲学）</div>
+  <ul>
+    <li><strong>OPT（上帝视角）</strong>：提前预知未来，扔掉“以后最久才用到”的那本（理论最强，现实做不到，用来当满分标杆）。</li>
+    <li><strong>FIFO（先来先走，最呆）</strong>：谁最早放上桌就扔谁，<strong>哪怕你一秒钟前刚翻过它</strong>！因为太呆，甚至会出现奇葩的 <strong>Belady 异常</strong>（桌子变大了一格，结果找书次数反而变多）。</li>
+    <li><strong>LRU（最久没碰就扔，最合直觉）</strong>：回头看历史记录，哪本书<strong>落灰最久（上次翻它隔得最远）</strong>就扔哪本！考试画表时直接往<strong>左边</strong>倒着找就行。</li>
+    <li><strong>改进型 Clock（省写盘懒人法）</strong>：给每页贴两张贴纸 <code>(最近看过吗 A, 改过字吗 M)</code>。最该扔的肯定是 <code>(0,0)</code>（既没看过又没改过，直接覆盖不用写盘！）；其次是 <code>(0,1)</code>（没看过但改过）；如果全看过 <code>A=1</code>，就顺时针转一圈把大家“看过”标记清 0 再挑一遍！</li>
+  </ul>
+</div>
 <div class="table-wrap">
   <table>
     <thead><tr><th>置换算法</th><th>淘汰规则</th><th>必考特性与硬件支持</th></tr></thead>
