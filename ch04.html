@@ -115,13 +115,14 @@
 <div class="callout callout-plain">
   <div class="callout-title">说人话秒懂：什么是临界区？用「飞八分钱干飞马」+「门票计数器」一秒全通！</div>
   <p><strong>1. 临界资源与临界区（以「飞八分钱干飞马」为例）</strong>：在「飞八分钱」这个场景里，<strong>一次只能有 1 个人独占“干飞马”</strong>，别人来了必须排队——这个同一时刻只能被 1 个人占用的独占对象就是<strong>临界资源</strong>；每个人上去执行“干飞马”的那几步动作代码就是<strong>临界区</strong>。排队必须满足 4 条规矩：① 没人占着时立刻能上（<strong>空闲让进</strong>）；② 里面正有人在干，后来的人必须老实排队（<strong>忙则等待</strong>）；③ 不能让人等到天荒地老（<strong>有限等待</strong>）；④ 排队时直接歇着等叫号，别死扒着门缝原地空耗 CPU 体力（<strong>让权等待</strong>）。</p>
-  <p><strong>2. 把互斥信号量 <code>S</code>（初值 <code>1</code>）当成「名额/排队计数器」，看甲、乙、丙排队时 <code>S</code> 怎么变</strong>：</p>
+  <p><strong>2. 先搞清名字：什么叫「PV 操作」？</strong><strong>P 操作就是 <code>wait(S)</code>，V 操作就是 <code>signal(S)</code></strong>，完全是同一个东西的两种叫法！发明者 Dijkstra 是荷兰人，取了荷兰语首字母：<strong>P</strong>（<em>Proberen</em>，测试/申请 → <code>wait</code>）、<strong>V</strong>（<em>Verhogen</em>，增加/释放 → <code>signal</code>）。考试写 <code>P(S)/V(S)</code> 或 <code>wait(S)/signal(S)</code> 都可以，保持前后统一就行。</p>
+  <p><strong>3. 把互斥信号量 <code>S</code>（初值 <code>1</code>）当成「名额/排队计数器」，看甲、乙、丙排队时 <code>S</code> 怎么变</strong>：</p>
   <ul>
     <li><strong>初始 <code>S = 1</code></strong>：当前有 <strong>1 个空闲名额</strong>；</li>
-    <li><strong>甲来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>1 → 0</code>（没变负数），名额被甲拿走，<strong>甲直接开始干！</strong></li>
-    <li><strong>乙来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>0 → -1</code>（<code>&lt; 0</code> 没名额了！），<strong>乙去排队睡觉（<code>block</code>）</strong>，<code>|-1| = 1</code> 表示正排着 1 人；</li>
-    <li><strong>丙来了执行 <code>wait(S)</code></strong>：<code>S</code> 从 <code>-1 → -2</code>（<code>&lt; 0</code>），<strong>丙排在乙后面睡觉</strong>，<code>|-2| = 2</code> 表示正排着 2 人；</li>
-    <li><strong>甲干完了执行 <code>signal(S)</code></strong>：<code>S</code> 从 <code>-2 → -1</code>（加完仍 <code>≤ 0</code>，说明门口还有人在等！），<strong>甲顺手拍醒队头的乙（<code>wakeup</code>）进去接班！</strong></li>
+    <li><strong>甲来了执行 <code>wait(S)</code> / <code>P(S)</code></strong>：<code>S</code> 从 <code>1 → 0</code>（没变负数），名额被甲拿走，<strong>甲直接开始干！</strong></li>
+    <li><strong>乙来了执行 <code>wait(S)</code> / <code>P(S)</code></strong>：<code>S</code> 从 <code>0 → -1</code>（<code>&lt; 0</code> 没名额了！），<strong>乙去排队睡觉（<code>block</code>）</strong>，<code>|-1| = 1</code> 表示正排着 1 人；</li>
+    <li><strong>丙来了执行 <code>wait(S)</code> / <code>P(S)</code></strong>：<code>S</code> 从 <code>-1 → -2</code>（<code>&lt; 0</code>），<strong>丙排在乙后面睡觉</strong>，<code>|-2| = 2</code> 表示正排着 2 人；</li>
+    <li><strong>甲干完了执行 <code>signal(S)</code> / <code>V(S)</code></strong>：<code>S</code> 从 <code>-2 → -1</code>（加完仍 <code>≤ 0</code>，说明门口还有人在等！），<strong>甲顺手拍醒队头的乙（<code>wakeup</code>）进去接班！</strong></li>
     <li><strong>规律总结</strong>：<code>S &gt; 0</code> = 还有几个空位；<code>S = 0</code> = 刚好坐满没人排队；<code>S &lt; 0</code> = 门口正排着 <code>|S|</code> 个人在等！</li>
   </ul>
 </div>
