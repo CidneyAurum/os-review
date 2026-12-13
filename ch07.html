@@ -126,12 +126,16 @@
 
 <h2 id="s2">单缓冲与双缓冲每块处理时间公式（⭐ 教材 P242–243 必考计算！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：1 个洗菜盆 vs 2 个洗菜盆，永远不再写反这两个公式！</div>
-  <p>把每块数据的处理拆成 3 步：水龙头接满一盆菜（磁盘读入缓冲区 <code>T</code>）→ 小工把盆里的菜端进厨房倒进锅（传送到用户区 <code>M</code>）→ 大厨把锅里的菜炒熟（CPU 计算 <code>C</code>）。</p>
+  <div class="callout-title">整活秒懂：1 个洗菜盆 vs 2 个洗菜盆，焊死这两个公式再也不写反！（附梗图）</div>
+  <p>把每块数据的处理拆成 3 步：水龙头接满一盆菜（磁盘读入缓冲区 <code>T</code>）→ 小工把盆端进厨房倒进锅（传送到用户区 <code>M</code>）→ 大厨颠勺炒熟（CPU 计算 <code>C</code>）。</p>
   <ul>
-    <li><strong>单缓冲（厨房只有 1 个洗菜盆）</strong>：接水（<code>T</code>）和端盆（<code>M</code>）都要抢这唯一一个盆，<strong>绝对不能同时干</strong>！但盆一旦倒进锅腾空了，<strong>水龙头接下一盆（<code>T</code>）</strong>和<strong>大厨炒刚才那锅（<code>C</code>）</strong>就能完美同时干！等慢的那个干完（耗时 <code>max(C, T)</code>），再把新盆端进厨房（<code>+ M</code>）。所以 <strong><code>M</code> 没法被并行藏起来，必须单独加在外面：<code>max(C, T) + M</code></strong>！</li>
-    <li><strong>双缓冲（厨房买了 2 个洗菜盆 Buf1、Buf2）</strong>：太爽了！水龙头往 2 号盆接水（<code>T</code>）的时候，小工同时把 1 号盆端进厨房 + 大厨炒熟（<code>M + C</code>）一条龙全干完了，端菜 <code>M</code> 彻底被藏进并行流水里！两条线谁慢听谁的：<strong><code>max(C + M, T)</code></strong>！</li>
+    <li><strong>单缓冲（只有 1 个盆，大厨急得直跳脚）</strong>：接水（<code>T</code>）和端盆（<code>M</code>）抢这唯一一个盆，<strong>不能同时干</strong>！但盆一倒空，<strong>接下一盆（<code>T</code>）</strong>和<strong>炒刚才那锅（<code>C</code>）</strong>就能完美并行！等慢的那个干完（<code>max(C, T)</code>），再端新盆（<code>+ M</code>）。所以 <strong><code>M</code> 藏不住，永远露在括号外面：<code>max(C, T) + M</code></strong>！</li>
+    <li><strong>双缓冲（买了 2 个盆 Buf1、Buf2，墨镜一戴直接起飞）</strong>：水龙头往 2 号盆接水（<code>T</code>）的同时，小工把 1 号盆端进锅 + 大厨炒完（<code>M + C</code>）一条龙全干完了，端菜 <code>M</code> 彻底藏进并行流水里！两条线谁慢听谁的：<strong><code>max(C + M, T)</code></strong>！</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch07.jpg" alt="单洗菜盆抓狂厨师vs双洗菜盆戴墨镜起飞厨师梗图" loading="lazy">
+    <figcaption>配图 · 单盆被迫干等 M 露在外面 vs 双盆左右开弓把 M+C 彻底塞进并行流水线！</figcaption>
+  </figure>
 </div>
 <p>设从磁盘把一块数据输入到缓冲区所需时间为 <strong><code>T</code></strong>，操作系统把该块数据从缓冲区传送到用户工作区所需时间为 <strong><code>M</code></strong>，CPU 对该块数据进行计算处理的时间为 <strong><code>C</code></strong>：</p>
 
@@ -250,12 +254,12 @@
 
 <h2 id="s4">四种 I/O 控制方式与中断/陷阱精要（配合课件）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：四种 I/O 控制方式 = 「给家里烧 100 壶开水」的进化史</div>
+  <div class="callout-title">整活秒懂：四种 I/O 控制方式 = 让孙笑川烧 100 壶开水的 4 阶进化</div>
   <ul>
-    <li><strong>程序直接控制</strong>：你死盯着水壶啥也不干，每隔 1 秒问一次“开了没？开了没？”（CPU 全程忙等，巨蠢）。</li>
-    <li><strong>中断驱动</strong>：换个会吹哨的水壶，你先去打游戏，每烧开 <strong>1 杯水（1 个字节）</strong>吹哨喊你倒一次。倒 1 万杯得喊你 1 万次，游戏根本没法打。</li>
-    <li><strong>DMA 方式</strong>：请了个小助理，你只告诉他“把这<strong>一整大桶水（一整个数据块）</strong>全倒进水缸里再喊我”，中间你专心打游戏，只在开头和结尾喊你一次！</li>
-    <li><strong>通道方式</strong>：请了个全自动水吧管家（专用 I/O 小处理机），你递给他一张全天日程表（<strong>通道程序</strong>），他自己同时管烧水壶、咖啡机、净水器好几台设备，全干完才向你汇报一次！</li>
+    <li><strong>程序直接控制</strong>：蹲水壶前面啥也不干，每秒问一次“开了没？开了没？”（CPU 全程忙等，纯纯大冤种）。</li>
+    <li><strong>中断驱动</strong>：换个吹哨水壶，先去打游戏，每烧开 <strong>1 杯水（1 字节）</strong>吹一次哨让你倒水。倒 1 万杯吹 1 万次哨直接红温砸键盘。</li>
+    <li><strong>DMA 方式</strong>：雇个小弟，交代一句“把这<strong>一整大桶水（一整个数据块）</strong>全倒进水缸再喊我”，只在开头结尾喊你一次！</li>
+    <li><strong>通道方式</strong>：请个全自动大管家（I/O 专用处理机），递给他一张全天日程表（<strong>通道程序</strong>），他自己同时管烧水壶、咖啡机、净水器好几台外设，全搞定才汇报一次！</li>
   </ul>
 </div>
 <div class="table-wrap">

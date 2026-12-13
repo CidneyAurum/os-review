@@ -112,18 +112,18 @@
 
 <h2 id="s1">三级调度与核心计算公式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：三级调度 &amp; 三个核心公式，全用「上学 + 买奶茶」讲透！</div>
-  <p><strong>1. 三级调度 = 大学管理三层关卡</strong>：</p>
+  <div class="callout-title">整活秒懂：客服小祥（丰川祥子）的一天 = 三级调度 + 红温委屈值公式！</div>
+  <p><strong>1. 三级调度 = 客服小祥的打工日常</strong>：</p>
   <ul>
-    <li><strong>高级（作业）调度</strong> = <strong>高考录取</strong>：把校外考生（外存后备作业）招进校园（内存），一年才办几次（频率最低）。</li>
-    <li><strong>中级（内存）调度</strong> = <strong>休学与复学</strong>：宿舍床位紧张时让部分人先休学回家（换出到外存挂起），空了再复学回校（换入内存）。</li>
-    <li><strong>低级（进程）调度</strong> = <strong>课堂点名</strong>：每节课几十毫秒就要决定让哪个同学上台用黑板（CPU），频率最高！</li>
+    <li><strong>高级（作业）调度</strong> = <strong>公司招工入职</strong>：把校外/外存的待办作业正式招进公司内存，频率最低。</li>
+    <li><strong>中级（内存）调度</strong> = <strong>工位不够先居家待命</strong>：办公室工位爆满时把部分人换出到外存挂起，空了再叫回工位。</li>
+    <li><strong>低级（进程）调度</strong> = <strong>热线毫秒级切电话</strong>：决定此刻耳机里立刻接通哪一位客户（CPU），频率最高！</li>
   </ul>
-  <p><strong>2. 三个公式 = 去奶茶店排队的心情</strong>：</p>
+  <p><strong>2. 三个公式 = 打客服电话的红温程度</strong>：</p>
   <ul>
-    <li><strong>周转时间 T</strong> = 你拿到奶茶的时刻 − 你进店排队的时刻（总共耗了多久）。</li>
-    <li><strong>带权周转时间 W = T / S</strong> = “总耗时 ÷ 实际做你这杯奶茶的时间”。比如你的纯茶只要 1 分钟做好，却让你傻等 9 分钟（总耗时 10 分钟），<code>W = 10/1 = 10</code>，你肯定气炸；如果做 10 分钟的现熬烧仙草总耗时 12 分钟，<code>W = 12/10 = 1.2</code>，你觉得很合理！所以 <strong>W 越接近 1 体验越好</strong>。</li>
-    <li><strong>响应比 R = 1 + (已等待时间 / 要求服务时间)</strong> = <strong>“委屈值”</strong>。做起来越快（分母小）分数越高，等得越久（分子大）分数也越高——既照顾快单，又不会把慢单拖到天黑！</li>
+    <li><strong>周转时间 T</strong> = 挂断解决时刻 − 拨通进线时刻（总共耗了多久）。</li>
+    <li><strong>带权周转时间 W = T / S</strong> = “总耗时 ÷ 实际解决时间”。本来 1 分钟就能查完的快递，硬让人听 9 分钟彩铃（总耗 10m），<code>W = 10/1 = 10</code> 直接红温；办 10 分钟复杂业务总耗 12m，<code>W = 1.2</code> 心平气和！<strong>W 越接近 1 体验越好</strong>。</li>
+    <li><strong>响应比 R = 1 + (已等待 / 需服务)</strong> = <strong>客户的「红温委屈倍数」</strong>，谁被晾着的倍数最离谱就先接谁！</li>
   </ul>
 </div>
 <ul>
@@ -194,14 +194,18 @@
 
 <h2 id="s2">经典调度算法全对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：6 种调度算法 = 6 种排队规则</div>
+  <div class="callout-title">整活秒懂：6 种调度算法 = 客服小祥的 6 种接单流派（附梗图）</div>
   <ul>
-    <li><strong>FCFS（先来先服务）</strong>：老老实实排长队。缺点是前面来个大爷慢吞吞办 1 小时业务，后面十个只取 100 块钱的人全被堵死（护航效应）。</li>
-    <li><strong>SJF（短作业优先）</strong>：只买 1 瓶水的人优先结账，大家平均等待时间最短！缺点是如果源源不断来买水的，推一整车货的大哥（长作业）会被插队到<strong>饿死</strong>。</li>
-    <li><strong>HRRN（高响应比优先）</strong>：不无脑看谁小、也不无脑看谁先来，而是综合比「委屈倍数」<code>R = 1 + 等待/运行</code>：<strong>等得一样久时照顾小单，一样大时照顾早到的</strong>；即使单子大一点，只要等得够久（比如例题中 30m 的 B 反超刚来不久的 20m 小单 D），委屈值涨上去也能排前面，<strong>谁都不饿死</strong>！</li>
-    <li><strong>RR（时间片轮转）</strong>：每人轮流打 10 分钟游戏机，时间一到不管打完没都交手柄排回队尾，人人有份、公平！</li>
-    <li><strong>MFQ（多级反馈队列，最聪明！）</strong>：开三条 VIP 赛道 Q1(1秒)、Q2(2秒)、Q3(4秒)。新人全进最快的 Q1，微信弹窗这种小任务 1 秒搞定立刻走人（响应飞快）；大型游戏 1 秒算不完就自动降级到 Q2、再算不完降到 Q3 慢慢跑——<strong>既不用提前猜它要跑多久，又能自动把短任务和长任务分开！</strong></li>
+    <li><strong>FCFS（先来先服务）</strong>：死板按拨入顺序接。前面排了个孙笑川打进来吹水 1 小时，后面十个只问一句“发货没”的客户全被堵死（护航效应）。</li>
+    <li><strong>SJF（短作业优先）</strong>：专挑 1 分钟问完的小单先接，大家平均等待最短！缺点是源源不断来小单，后面大单客户直接被插队到<strong>饿死</strong>。</li>
+    <li><strong>HRRN（高响应比优先）</strong>：不无脑看谁小、也不无脑看谁先来，而是综合比「红温委屈倍数」<code>R = 1 + 等待/运行</code>：<strong>等得一样久时照顾小单，一样大时照顾早到的</strong>；即使单子大一点，只要等得够久（比如例题中 30m 的 B 反超刚来不久的 20m 小单 D），红温值涨上去照样排前面，<strong>谁都不饿死</strong>！</li>
+    <li><strong>RR（时间片轮转）</strong>：每位客户轮流聊 10 分钟，时间一到礼貌切下一位排回队尾，人人有份！</li>
+    <li><strong>MFQ（多级反馈队列，最强！）</strong>：开三条 VIP 通道 Q1(1m)、Q2(2m)、Q3(4m)。新来电全进最快的 Q1，问一句话的秒解决走人；难缠的 1 小时投诉单 1 分钟搞不定就自动转接降级去 Q2、Q3 慢慢耗——<strong>不用提前猜对方聊多久，短单秒回、长单稳办！</strong></li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch03.jpg" alt="客服小祥多级反馈队列VIP分流梗图" loading="lazy">
+    <figcaption>配图 · 客服小祥的多级反馈队列（MFQ）：快单走绿道 Q1 秒回，长单自动降级，慢道老哥红温值拉满</figcaption>
+  </figure>
 </div>
 <div class="table-wrap">
   <table>

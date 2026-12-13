@@ -112,13 +112,13 @@
 
 <h2 id="s1">文件的三种物理结构对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：硬盘怎么存一个大文件？想象「在停车场停一支大巴车队」！</div>
-  <p>一个大文件会被切成好多块（比如 25 块）存进硬盘，怎么停这 25 辆车有 4 种办法：</p>
+  <div class="callout-title">整活秒懂：硬盘存大文件 = 在漫展停车场停一支 25 辆动漫痛车车队！</div>
+  <p>一个大文件被切成 25 块存进硬盘，怎么停这 25 辆痛车有 4 种办法：</p>
   <ul>
-    <li><strong>连续分配</strong>：必须找 25 个<strong>紧紧挨在一起的空车位</strong>停成一排。想找第 9 辆车直接“首车位 + 8”一步直达（速度最快），但车队想加第 26 辆车时旁边如果停了别人就彻底卡死（<strong>难扩展、有碎片</strong>）。</li>
-    <li><strong>隐式链接</strong>：随便找空位分散停，每辆车挡风玻璃上贴张纸条写“下一辆车停在几号位”。加新车很容易，但找第 9 辆车必须从第 1 辆顺着纸条跑 9 趟（<strong>不能随机访问</strong>），而且只要中间丢了一张纸条，后面的车全失联！</li>
-    <li><strong>显式链接（FAT）</strong>：升级版！把所有纸条全抄进保安室电脑里的一张<strong>总表格（内存 FAT 表）</strong>。找第 9 辆车不用满场跑，在保安室电脑（内存）里顺着表一秒查出它在 77 号位，直接去开那 <strong>1 辆车（仅访盘 1 次）</strong>！</li>
-    <li><strong>索引分配</strong>：给每个车队发一张专属<strong>「车位清单卡（索引块）」</strong>，卡上清清楚楚写着 0号车→12位、1号车→88位…想开哪辆看一眼清单卡（1 次访盘）直接去开（第 2 次访盘），<strong>既能随机直达、又能随便加新车！</strong></li>
+    <li><strong>连续分配</strong>：找 25 个<strong>紧紧挨在一起的连号车位</strong>。想找第 9 辆直接“首车位 + 8”一步直达，但想加第 26 辆时旁边没空位直接麻爪（<strong>难扩展、有碎片</strong>）。</li>
+    <li><strong>隐式链接</strong>：随便分散停，每辆车贴张纸条写“下一辆在几号位”。想找第 9 辆必须从第 1 辆顺着跑 9 趟（<strong>不能随机访问</strong>），中间谁把纸条撕了后面全失联！</li>
+    <li><strong>显式链接（FAT）</strong>：把所有纸条全抄进保安室电脑的<strong>总表（内存 FAT）</strong>！保安室一秒查出第 9 辆在 77 号位，直接走过去开那 <strong>1 辆车（仅访盘 1 次）</strong>！</li>
+    <li><strong>索引分配</strong>：给车队配一张专属<strong>「车位清单卡（索引块）」</strong>，扫一眼清单卡（第 1 次访盘）直接去开车（第 2 次访盘），<strong>既能随机直达、又能随便加新车！</strong></li>
   </ul>
 </div>
 <div class="table-wrap">
@@ -227,16 +227,20 @@
 
 <h2 id="s3">文件存储空间管理（4 大方法）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：位示图 = 「电影院选座图」，UNIX 成组链接法 = 「揣在兜里的分组优惠券」！</div>
+  <div class="callout-title">整活秒懂：位示图 = 漫展选座图；UNIX 成组链接法 = 兜里揣「分组优惠券」！（附梗图）</div>
   <ul>
-    <li><strong>位示图法</strong>：把全硬盘几万个盘块画成一张<strong>电影院选座表</strong>，<code>0</code> 是空座、<code>1</code> 是有人坐。每排有 <code>n</code> 个座位，问第 100 号座在第几排第几个？小学除法就行（只需看清题干是从 0 号排还是从 1 号排起算！）。</li>
-    <li><strong>UNIX 成组链接法（最难懂的概念，30 秒讲透！）</strong>：硬盘空盘块太多，全放内存装不下，全放硬盘链表找起来又太慢。UNIX 的绝招是<strong>每 10 个（或 100 个）空块打包成一沓“优惠券”</strong>，只把<strong>第 1 沓揣在兜里（内存栈）</strong>随用随抽，速度快如闪电！
+    <li><strong>位示图法</strong>：把全硬盘几万个盘块画成一张<strong>漫展/影院选座图</strong>，<code>0</code> 空座、<code>1</code> 已占。每排 <code>n</code> 座，问第 100 号座在第几排第几个？小学除法搞定（务必看清题干从 0 还是从 1 起算！）。</li>
+    <li><strong>UNIX 成组链接法（全书最劝退概念，30 秒秒杀！）</strong>：硬盘空块太多全塞内存装不下，全放硬盘链表又太慢。UNIX 的绝招是<strong>每 10 个（或 100 个）空块打包成一沓“优惠券”</strong>，只把<strong>第 1 沓揣兜里（内存栈）</strong>随用随抽，快到起飞！
       <ul>
-        <li><strong>分配时</strong>：平时直接从兜里抽最上面一张发出去。但当兜里<strong>只剩最后 1 张“组长券”</strong>时，千万别急着发！因为这张组长券背面记着<strong>“第 2 沓券藏在硬盘哪个抽屉”</strong>——必须<strong>先把第 2 沓全倒进兜里，再把这张组长券发给用户</strong>！</li>
-        <li><strong>回收时</strong>：用户还回一张空券，兜里没满就直接塞兜里；如果<strong>兜里已经塞满 10 张了</strong>，就<strong>把兜里这 10 张的号码全抄到新还回来的这张券背面</strong>放进硬盘，把兜里清空，再只把这张新“组长券”揣兜里！</li>
+        <li><strong>分配时</strong>：平时直接从兜里抽最上面一张。但兜里<strong>只剩最后 1 张“金色组长券”</strong>时千万别盲发！它背面记着<strong>“第 2 沓券藏在哪个木箱里”</strong>——必须<strong>先把第 2 沓全倒进兜里，再把这张组长券发出去</strong>！</li>
+        <li><strong>回收时</strong>：还回一张空券，兜没满直接塞进去；如果<strong>兜已经塞满 10 张了</strong>，就<strong>把兜里这 10 张的号码全抄到新还回来的这张券背面</strong>存进硬盘，清空兜，再只把这张新“组长券”揣兜里！</li>
       </ul>
     </li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch09.jpg" alt="戴墨镜熊猫头从兜里掏分组优惠券成组链接法梗图" loading="lazy">
+    <figcaption>配图 · UNIX 成组链接法：兜里只揣第 1 沓优惠券，组长券背面自带藏宝图直指下一箱！</figcaption>
+  </figure>
 </div>
 <p>管理外存空闲盘块的 4 大方法：<strong>空闲区表法、空闲链表法（空闲盘块链 / 空闲盘区链）、位示图法、成组链接法</strong>（以及 FAT 表；注意 <strong>inode 不管理空闲盘块</strong>）。</p>
 

@@ -112,12 +112,16 @@
 
 <h2 id="s1">文件目录的两种形式：FCB vs 索引节点（inode）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：为什么要把 FCB 拆成「目录项 + inode」？想一想「查通讯录」！</div>
-  <p>你要在 256 个学生里找“张三的成绩单”：</p>
+  <div class="callout-title">整活秒懂：查「孙笑川的背锅档案」—— 砖头通讯录 vs 薄卡片 inode！（附梗图）</div>
+  <p>要在 256 个人里找“孙笑川的背锅记录”：</p>
   <ul>
-    <li><strong>老办法（直接把完整 FCB 塞进目录）</strong>：相当于把每个人的姓名、身份证、身高体重、体检报告、家庭住址（共 <code>64B</code>）<strong>全印在通讯录里</strong>！结果通讯录厚得要命，每页（盘块）只能印 8 个人，找张三平均要翻 <strong>16.5 页（启动硬盘 16.5 次）</strong>！</li>
-    <li><strong>UNIX 聪明办法（引入索引节点 inode）</strong>：把名字和详细档案拆开！通讯录里<strong>只印「姓名 + 档案编号」</strong>（共 <code>10B</code>），薄得像本小册子，每页能印 51 个人，翻 3 页就找到“张三 → 档案号 60”了！最后再按编号 60 去档案柜<strong>抽 1 次</strong>他的详细档案（读磁盘 inode）——总翻页从 16.5 次暴降到 <strong>4 次</strong>，快了 4 倍！</li>
+    <li><strong>老办法（完整 FCB 塞进目录）</strong>：把每个人的姓名、体检报告、全套黑历史（<code>64B</code>）<strong>全印在通讯录里</strong>！结果通讯录厚成十吨砖头，每页（盘块）只印 8 人，查一次平均要翻 <strong>16.5 页硬盘</strong>，翻到怀疑人生！</li>
+    <li><strong>UNIX 聪明办法（引入 inode）</strong>：把名字和档案拆开！通讯录<strong>只印「姓名 + 档案编号」</strong>（<code>10B</code>），薄如一张传单，每页印 51 人，翻 3 页就找到“孙笑川 → 60 号”！最后再按 60 号去档案柜<strong>抽 1 次</strong>详细档案（读磁盘 inode）——总访盘从 16.5 次暴降到 <strong>4 次</strong>！</li>
   </ul>
+  <figure class="meme-card">
+    <img src="assets/memes/ch08.jpg" alt="熊猫头被十吨砖头FCB通讯录压哭vs戴墨镜优雅掏inode小卡片梗图" loading="lazy">
+    <figcaption>配图 · 传统 FCB 目录（十吨砖头翻到哭）vs UNIX inode 目录（小卡片直指档案柜，访盘暴降 4 倍）</figcaption>
+  </figure>
 </div>
 <p>文件目录本身以<strong>目录文件</strong>的形式存放在外存上，用于实现<strong>按名存取</strong>、提高检索速度、支持文件共享并允许文件重名。</p>
 <ul>
@@ -132,11 +136,11 @@
 
 <h2 id="s2">文件目录的三种组织方式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：三种目录结构 + 绝对/相对路径 + 硬/软链接</div>
+  <div class="callout-title">整活秒懂：多级目录 + 绝对/相对路径 + 侯国玉外号（硬链接 vs 软链接）</div>
   <ul>
-    <li><strong>单级 → 二级 → 多级树形目录</strong>：全班作业全扔桌面一个文件夹里，不能重名（单级）→ 给每个同学建一个个人文件夹，张三和李四都可以交 <code>作业.doc</code>（二级）→ 个人文件夹里还能建“数学/英语/操作系统”子文件夹（多级树形目录）。</li>
-    <li><strong>绝对路径 vs 相对路径</strong>：寄快递写“中国/XX省/XX市/XX路/3号楼/201室”是从头写起的<strong>绝对路径</strong>；你人本来就在 3 号楼门口，直接说“201室”就是<strong>相对路径</strong>（少走好几级目录，目的就是<strong>加快查找速度</strong>！）。</li>
-    <li><strong>硬链接 vs 软链接</strong>：<strong>硬链接</strong>是给同一个人起了两个外号，两张目录名片都指向同一张身份证（同一个 inode），删掉一个外号人还活着，直到所有外号全注销（<code>count=0</code>）才真删；<strong>软链接（符号链）</strong>就是 Windows 桌面的<strong>快捷方式</strong>，里面只写着一串路径文字，原文件删了快捷方式就变死链打不开了！</li>
+    <li><strong>单级 → 二级 → 多级树形目录</strong>：全班作业全扔桌面（单级，不能重名）→ 每人建一个文件夹（二级）→ 文件夹里套子文件夹（多级树形目录）。</li>
+    <li><strong>绝对路径 vs 相对路径</strong>：写“中国/XX省/XX市/3号楼/201”是从根开始的<strong>绝对路径</strong>；你人就在 3 号楼门口直接说“201”是<strong>相对路径</strong>（少走几级，<strong>加快查找速度</strong>！）。</li>
+    <li><strong>硬链接 vs 软链接</strong>：<strong>硬链接</strong>就像侯国玉同时拥有“电棍 / otto / 稳健棍”三个外号，全指向<strong>同一张身份证（同一个 inode）</strong>，注销一个外号人照样直播，直到所有外号全注销（<code>count=0</code>）才真删；<strong>软链接（符号链）</strong>就是桌面的<strong>快捷方式</strong>，原文件一删直接 404 报废！</li>
   </ul>
 </div>
 <div class="table-wrap">

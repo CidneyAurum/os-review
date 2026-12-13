@@ -112,14 +112,14 @@
 
 <h2 id="s1">动态分区分配、回收与算法对比</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：动态分区、FF/BF/WF、紧凑、回收合并到底是啥？</div>
-  <p>把物理内存想象成一栋<strong>没有固定墙的大通铺长廊</strong>，每个程序进来就按它要多大临时拉隔板切出一间房：</p>
+  <div class="callout-title">整活秒懂：动态分区 = 抽象合租大通铺拉隔板（FF/BF/WF + 合并）</div>
+  <p>把物理内存想象成一栋<strong>抽象合租大通铺长廊</strong>，每个程序进来按需拉隔板切一间房：</p>
   <ul>
-    <li><strong>首次适应（FF）</strong>：从 1 号门往后走，看见<strong>第一间够大的空房</strong>就切下来住，简单好用，而且把大楼末尾的大厅留给了大客户。</li>
-    <li><strong>最佳适应（BF）</strong>：专找和自己体型<strong>最贴身（刚好够住、最不浪费）</strong>的那间房——听起来很省，结果切完老是剩下 1 米宽住不了人的“死胡同”（<strong>大量微小外部碎片</strong>）。</li>
-    <li><strong>最坏适应（WF）</strong>：专挑<strong>全楼最大</strong>的厅切——结果很快把所有大厅全切碎了，后面来大团队根本住不下。</li>
-    <li><strong>紧凑 + 重定位</strong>：楼里东边空 10 平、西边空 20 平，加起来够 30 平但凑不到一起，于是让住客集体往左边搬家挪齐，腾出一块完整 30 平大房间（这就叫<strong>紧凑</strong>；只要更新每个程序门牌上的基准门号 = <strong>重定位寄存器</strong>，搬家后照样找得到家）。</li>
-    <li><strong>回收 4 种合并</strong>：退房时顺手瞄一眼<strong>楼上/楼下（前后）邻居</strong>是不是也空着，空着就把隔板拆掉打通成一间大空房！</li>
+    <li><strong>首次适应（FF）</strong>：从 1 号门往后走，看见<strong>第一间够大的空房</strong>直接拿下，简单好用，还把走廊深处的大厅留给了大客户。</li>
+    <li><strong>最佳适应（BF）</strong>：专找最贴身的那间房切——结果切完留下一堆<strong>连侯国玉轮椅都塞不进去的死胡同（大量微小外部碎片）</strong>。</li>
+    <li><strong>最坏适应（WF）</strong>：专挑全楼最大的客厅切——很快把大厅全霍霍碎了，后面来大团直接傻眼。</li>
+    <li><strong>紧凑 + 重定位</strong>：东边空 10 平、西边空 20 平凑不到一起？大家集体往左边挪床位腾出完整 30 平大房（<strong>紧凑</strong>），只要把各屋门牌基址更新一下（<strong>重定位寄存器</strong>），照样找得到家。</li>
+    <li><strong>回收 4 种合并</strong>：退租时顺手瞄一眼<strong>楼上/楼下邻居</strong>空不空，空着就把隔板一脚踹掉打通成大间！</li>
   </ul>
 </div>
 <ul>
@@ -197,15 +197,19 @@
 
 <h2 id="s2">基本分页存储与地址变换机构（必考大题！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">说人话秒懂：分页 &amp; 地址变换，用「撕书插书架」30 秒彻底学会！</div>
-  <p>动态分区老产生缝隙碎片太烦人，<strong>分页</strong>的脑洞特别直接：<strong>把物理内存预先切成一模一样大小的“书架格子”（物理块，比如每格 4KB），把你的程序也像一本书一样撕成同样 4KB 一页的散页（页面）</strong>，哪有空格就随便插哪一格，根本不需要连在一起！</p>
-  <p>那程序怎么找到自己的第 <code>10000</code> 个字在哪？系统给你配了一张<strong>「目录对照表（页表）」</strong>，写着“书的第 0 页插在 10 号格，第 1 页插在 20 号格，第 2 页插在 40 号格…”。手把手算一次：</p>
+  <div class="callout-title">整活秒懂：分页 &amp; 地址变换 = 撕书塞进大祥老师打工的快递驿站货架！（附梗图）</div>
+  <p>动态分区老留缝隙太烦人，<strong>分页</strong>的脑洞极度粗暴：<strong>把内存提前格成一模一样大小的「快递货架格」（物理块，如每格 4KB），把你的程序像教材一样撕成同样 4KB 一页的散页（页面）</strong>，哪有空格随便塞哪格，根本不用连着放！</p>
+  <p>怎么找第 <code>10000</code> 个字在哪？看一眼<strong>「取件码对照表（页表）」</strong>（写着第 0 页在 10 号格、第 1 页在 20 号格、第 2 页在 40 号格…），4 步秒算：</p>
   <ol>
-    <li><strong>先算在第几页、页内第几个字</strong>：每页 <code>4096</code> 字，<code>10000 ÷ 4096 = 商 2 余 1808</code> → 你要找的是<strong>第 2 页的第 1808 个字</strong>（页号 <code>P=2</code>，偏移 <code>W=1808</code>）；</li>
-    <li><strong>检查越界</strong>：你的书总共 8 页（页表长度 <code>M=8</code>，合法页号 0~7），<code>2 &lt; 8</code> 没越界；</li>
-    <li><strong>查对照表换书架号</strong>：查页表看到第 2 页插在<strong> 40 号格子</strong>里；</li>
-    <li><strong>算最终门牌号</strong>：前 40 个格子每个 4096 字，再加上页内第 1808 字 → 物理地址 = <code>40 × 4096 + 1808 = 165648</code>！就这么简单！</li>
+    <li><strong>算页号 &amp; 页内偏移</strong>：<code>10000 ÷ 4096 = 商 2 余 1808</code> → 你要找<strong>第 2 页的第 1808 个字</strong>（<code>P=2, W=1808</code>）；</li>
+    <li><strong>查越界</strong>：总共 8 页（页表长度 <code>M=8</code>，合法 0~7），<code>2 &lt; 8</code> 没越界；</li>
+    <li><strong>查表换货架号</strong>：查页表发现第 2 页塞在<strong> 40 号货架格</strong>里；</li>
+    <li><strong>算真实门牌</strong>：物理地址 = <code>40 × 4096 + 1808 = 165648</code>！就这么简单！</li>
   </ol>
+  <figure class="meme-card">
+    <img src="assets/memes/ch05.jpg" alt="熊猫头撕书塞快递格加脑门贴快表便利贴梗图" loading="lazy">
+    <figcaption>配图 · 撕书塞货架（分页）+ 脑门贴高频取件便利贴（快表 TLB），命中直接少跑 1 趟内存！</figcaption>
+  </figure>
 </div>
 <p>分页把物理内存等分为<strong>物理块（页框）</strong>，把进程等分为同样大小的<strong>页面（Page）</strong>，允许离散装入内存，<strong>无外部碎片</strong>（仅最后一页有页内碎片）。分页的逻辑地址空间是<strong>一维</strong>的，页号与页内偏移由硬件自动拆分，对程序员完全透明。</p>
 
