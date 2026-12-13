@@ -159,12 +159,12 @@
 
 <h2 id="s3">请求分页中的内存分配与回收（考纲特别点名！）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：三种分配策略 &amp; 抖动</div>
+  <div class="callout-title">通俗例子：宿舍分桌位（三种分配策略 &amp; 抖动）</div>
   <ul>
-    <li><strong>固定 vs 可变</strong>：给进程分的物理块总数是否固定不变。</li>
-    <li><strong>局部 vs 全局</strong>：缺页时只能淘汰本进程自己的页面（局部），还是可以淘汰系统里其他进程的页面（全局）。</li>
-    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>全局置换会从其他进程抢走物理块，导致本进程所占块数增加，与“固定分配”矛盾。</li>
-    <li><strong>抖动</strong>：分配给进程的物理块少于它的工作集（当前频繁使用的页面数），导致刚换出去的页马上又缺页调回来，系统时间全花在来回换页上，CPU 利用率暴跌。</li>
+    <li><strong>固定 vs 可变</strong>：给每个学生分固定的 3 格桌位（固定），还是书多加桌位、书少收回（可变）。</li>
+    <li><strong>局部 vs 全局</strong>：自己桌子满了只能把自己的旧书放回书柜（局部），还是可以顺手把别人桌上的书放回书柜占他的格（全局）。</li>
+    <li><strong>为什么没有「固定分配 + 全局置换」？</strong>既然能从别人那里抢桌位过来，你占的格数就变多了，与“固定分配”自相矛盾。</li>
+    <li><strong>抖动</strong>：桌子分得太小（少于当前常用书本数 = 工作集），刚把 A 放回书柜拿 B，下一秒又要看 A，全把时间耗在书桌和书柜来回换书上，作业一题没写出来。</li>
   </ul>
 </div>
 <h3>1. 最小物理块数</h3>
@@ -191,12 +191,12 @@
 
 <h2 id="s4">考纲点名置换算法：FIFO、LRU 与改进时钟</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：4 种置换算法怎么选淘汰页</div>
+  <div class="callout-title">通俗例子：桌子满了放回哪本书？（4 种置换算法）</div>
   <ul>
-    <li><strong>OPT</strong>：往右看未来，淘汰以后最久才用的页（理论最优，现实无法预知未来）。</li>
-    <li><strong>FIFO</strong>：谁最早调入内存就淘汰谁，哪怕刚刚才访问过照样淘汰；因此唯一会出现 <strong>Belady 异常</strong>（分给的物理块增多，缺页次数反而增加）。</li>
-    <li><strong>LRU</strong>：往左看历史，淘汰过去最长时间没被访问过的页，符合局部性原理，无 Belady 异常。</li>
-    <li><strong>改进型 Clock</strong>：看 <code>(访问位A, 修改位M)</code>，第 1 轮优先淘汰 <code>(0,0)</code>（未访问且未修改，无需写盘），第 2 轮找 <code>(0,1)</code> 并把扫过的页置 <code>A=0</code>，再重复扫。</li>
+    <li><strong>OPT（最佳）</strong>：假设能预知未来，放回“以后最久才用到”的那本（理论最优，现实无法实现）。</li>
+    <li><strong>FIFO（先进先出）</strong>：谁最早放上桌就收走谁，哪怕 1 秒前刚翻过它；因此唯一会出现 <strong>Belady 异常</strong>（桌位变多，找书次数反而增加）。</li>
+    <li><strong>LRU（最近最久未使用）</strong>：回头看历史记录，哪本书落灰最久（上次翻隔得最远）就收走哪本，符合局部性且无 Belady 异常。</li>
+    <li><strong>改进型 Clock</strong>：给每页贴两张标签 <code>(访问位A, 修改位M)</code>，第 1 轮优先收走 <code>(0,0)</code>（既没看过也没写笔记，直接覆盖省写盘），第 2 轮找 <code>(0,1)</code> 并把扫过的页置 <code>A=0</code>，再重复扫。</li>
   </ul>
 </div>
 <div class="table-wrap">

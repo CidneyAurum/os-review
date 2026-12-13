@@ -112,9 +112,9 @@
 
 <h2 id="s1">文件目录的两种形式：FCB vs 索引节点（inode）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：为什么引入 inode 能大幅减少访盘次数</div>
-  <p>举例（作业原题数字）：盘块 <code>512B</code>，共 <code>256</code> 个文件。老办法把 <code>64B</code> 完整 FCB 全塞进目录，每块只能存 <code>512/64 = 8</code> 项，目录占 <code>32</code> 块，顺序查找平均要读 <code>(1+32)/2 = 16.5</code> 块硬盘。</p>
-  <p>引入 <strong>inode</strong> 后，目录项只放<strong>「文件名(8B) + inode 编号(2B) = 10B」</strong>，每块能存 <code>51</code> 项，目录缩成 <code>6</code> 块！查目录平均只读 ~3 块，找到编号后再额外读 1 次磁盘 inode 即可，总访盘从 16.5 次骤降到 ~4 次。</p>
+  <div class="callout-title">通俗例子：查通讯录（为什么引入 inode 能省这么多访盘）</div>
+  <p>拿作业原题数字算：盘块 <code>512B</code>，共 <code>256</code> 个文件。老办法相当于把每个人的姓名、体检报告、全套档案（<code>64B</code> 完整 FCB）全印在通讯录里，每页（块）只能印 <code>512/64 = 8</code> 人，目录厚达 <code>32</code> 页，找人平均翻 <code>(1+32)/2 = 16.5</code> 页硬盘。</p>
+  <p>引入 <strong>inode</strong> 后，通讯录里<strong>只印「姓名(8B) + 档案号(2B) = 10B」</strong>，每页能印 <code>51</code> 人，薄成 <code>6</code> 页！翻 ~3 页找到档案号，再去档案柜抽 1 次详细档案（读磁盘 inode），总访盘从 16.5 次降到 ~4 次。</p>
 </div>
 <p>文件目录本身以<strong>目录文件</strong>的形式存放在外存上，用于实现<strong>按名存取</strong>、提高检索速度、支持文件共享并允许文件重名。</p>
 <ul>

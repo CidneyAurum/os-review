@@ -114,9 +114,9 @@
 
 <h2 id="s1">前趋图与程序的并发执行</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：前趋图 &amp; 并发为什么会算错数</div>
-  <p><strong>前趋图</strong>就是任务先后依赖图，箭头表示“做完前面才能做后面”，<strong>绝不能出现环</strong>（否则互相等待谁都无法开始）。没有箭头连接的节点可以并发执行。</p>
-  <p><strong>为什么并发会不可再现？</strong>假如共享变量 <code>counter = 100</code>，进程 A 要做 <code>+1</code>、进程 B 要做 <code>-1</code>。若无同步，俩人同时读到 <code>100</code>，A 写回 <code>101</code>，B 后写回 <code>99</code> 覆盖了 A——明明一加一减，结果错成 <code>99</code>，运行结果随调度顺序变化。</p>
+  <div class="callout-title">通俗例子：装修流程图（前趋图）&amp; 两个财务改同一张账本（不可再现）</div>
+  <p><strong>前趋图</strong>就像装修流程图：必须先改水电 → 再刮腻子 → 最后刷漆，<strong>绝不能画成环</strong>（不可能要求先刷漆再改水电）。没有箭头连在一起的两件事（如订沙发和买窗帘）可以并发干。</p>
+  <p><strong>为什么并发会不可再现？</strong>假如账本余额本来是 <code>100</code>，财务 A 想加 1 块、财务 B 想减 1 块。若无同步，俩人同时看账本都读到 <code>100</code>，A 写回 <code>101</code>，B 后写回 <code>99</code> 把 A 覆盖了——明明一加一减，账本变成了 <code>99</code>，结果随调度顺序变化。</p>
 </div>
 <ul>
   <li><strong>前趋图</strong>：是一个<strong>有向无环图（DAG）</strong>，绝对不能有环；节点表示程序段/进程，有向边 <code>→</code> 表示先后依赖约束。</li>
@@ -171,10 +171,11 @@
 
 <h2 id="s2">进程定义、PCB 与组织方式</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：程序、进程和 PCB 的区别</div>
+  <div class="callout-title">通俗例子：菜谱、炒菜过程与学籍档案卡（程序 / 进程 / PCB）</div>
   <ul>
-    <li><strong>程序</strong>是存在硬盘里的静态代码文件（如 <code>WeChat.exe</code>）；<strong>进程</strong>是双击打开后正在内存里跑起来的动态运行过程。同一个程序双击开两个窗口，就能同时创建两个独立的进程。</li>
-    <li><strong>PCB（进程控制块）</strong>是操作系统给每个进程建的档案卡，记着它的 PID、当前状态、跑到哪行指令、占用了哪些资源。系统只认 PCB——建 PCB 进程才诞生，删 PCB 进程就彻底消失。</li>
+    <li><strong>程序</strong> = 躺在硬盘里的<strong>菜谱</strong>（静态文件，你不点它它不会动）；</li>
+    <li><strong>进程</strong> = 照着菜谱<strong>正在厨房炒菜的动态过程</strong>（同一份菜谱可以让两个厨师同时炒两锅菜 = 同一个程序能创建多个进程）；</li>
+    <li><strong>PCB（进程控制块）</strong> = 学生的<strong>学籍档案卡</strong>，记着学号 PID、当前状态、跑到哪一步、占了哪些设备。系统只认这张卡——建卡进程才诞生，删卡进程就彻底消失。</li>
   </ul>
 </div>
 <ul>
@@ -186,11 +187,12 @@
 
 <h2 id="s3">进程状态转换（三态 / 五态 / 七态挂起）</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：七态模型 &amp; 最易错的「静止阻塞激活」</div>
+  <div class="callout-title">通俗例子：用「餐厅等位吃饭」看懂七态模型</div>
   <ul>
-    <li><strong>就绪 / 执行 / 阻塞</strong>：就绪 = 万事俱备只等 CPU；执行 = 正占着 CPU 跑；阻塞 = 运行中自己发起 I/O 或等资源卡住了，只能<strong>主动交出 CPU</strong>（所以「执行→阻塞」仅由进程自身决定，且必定触发调度）。等事件完成被唤醒，必须先回<strong>就绪态</strong>排队，绝不能直接跳进执行态。</li>
-    <li><strong>挂起（静止态）</strong>：内存空间紧张，系统把部分进程暂时调出到外存硬盘里歇着。</li>
-    <li><strong>高频陷阱「静止阻塞激活 → 活动阻塞」</strong>：进程本来就在等某个 I/O 事件（阻塞），同时又被调出到了外存（静止阻塞）。现在系统把它调回内存（激活），但它等的那件 I/O 还没完成，所以回到内存后依然只能处于<strong>活动阻塞</strong>，绝不会直接进入执行态。</li>
+    <li><strong>活动就绪</strong> = 在<strong>店里</strong>拿号等空桌（万事俱备只欠 CPU）；<strong>执行态</strong> = 坐上餐桌正在吃；</li>
+    <li><strong>活动阻塞</strong> = 吃到一半菜还没上齐，只能<strong>自己主动离座</strong>去旁边等（所以「执行→阻塞」仅由进程自身决定，让出座位必触发调度）。菜好了店员喊你（唤醒），你也得先回<strong>等位区（就绪态）</strong>排队，不能直接挤到别人桌上（无阻塞→执行）。</li>
+    <li><strong>挂起（静止态）</strong> = 店里太挤站不下了（内存紧张），店员请你去<strong>店外广场（外存硬盘）</strong>坐着等。</li>
+    <li><strong>必考坑点「静止阻塞激活 → 活动阻塞」</strong>：你本来就在等菜没熟（阻塞），又被请到店外坐着（静止阻塞）。现在店里空了请你回屋里（激活）——<strong>但你的菜还是没熟</strong>，所以回屋依然只能继续等菜（<strong>活动阻塞</strong>），绝不会直接上桌开吃。</li>
   </ul>
 </div>
 <figure class="diagram">

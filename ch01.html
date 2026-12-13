@@ -113,8 +113,8 @@
 
 <h2 id="s1">核心概念与三大作用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解</div>
-  <p>刚装好的电脑硬件就是裸机，连开机后先运行哪段代码都不知道。<strong>操作系统</strong>就是夹在硬件和应用软件之间的大管家：对下管理 CPU、内存、硬盘和外设怎么分配（资源管理），对上提供桌面、命令行和系统调用（用户接口），让你点图标就能用，不用操心底层硬件怎么操作（硬件抽象）。</p>
+  <div class="callout-title">通俗例子：把电脑看成一家大餐厅</div>
+  <p>CPU 是大厨，内存是操作台，硬盘是冷库，键盘显示器是点菜窗口。刚买来的裸机只是空壳硬件，<strong>操作系统</strong>就是餐厅总管：对内统筹安排大厨、操作台和食材（资源管理），对外提供菜单和点菜方式（用户接口），让你点一下图标就能用，不必关心底层电路怎么运作（硬件抽象）。</p>
 </div>
 <p><strong>操作系统（OS）</strong>是紧贴在<strong>裸机</strong>（没有任何软件支持的计算机）之上的最底层<strong>系统软件</strong>。计算机软件自底向上层次为：<code>裸机 → 操作系统 → 编译/编辑/装配等系统工具 → 各类应用软件</code>。</p>
 <ul>
@@ -125,12 +125,12 @@
 
 <h2 id="s2">发展历程与四大类型</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：四种系统怎么区分</div>
+  <div class="callout-title">通俗例子：用「厨房大厨」分清四种操作系统</div>
   <ul>
-    <li><strong>单道批处理</strong>：内存一次只装 1 个作业。作业等硬盘读写（I/O）时，CPU 就在旁边闲等，资源利用率很低。</li>
-    <li><strong>多道批处理</strong>：内存同时装多个作业。A 在做 I/O 时，CPU 马上切去算 B。注意<strong>单核 CPU 同一瞬间只能算 1 个作业（微观串行）</strong>，但在一段时间里多个作业交替推进（宏观并行），吞吐量大；缺点是提交后不能中途干预（无交互）。</li>
-    <li><strong>分时系统</strong>：把 CPU 切成很短的<strong>时间片</strong>（如 20ms），轮流分给每个用户终端。切换极快，每个人都感觉独占一台电脑，交互性强。</li>
-    <li><strong>实时系统</strong>：必须在严格的<strong>截止时间</strong>前完成响应。错过截止时间会出严重事故的叫硬实时（如工业控制、飞控）；偶尔慢一点只影响体验的叫软实时（如订票系统）。</li>
+    <li><strong>单道批处理</strong>：厨房一次只接 1 单。菜炖在锅里等水开（I/O）时，大厨站在旁边干瞪眼，CPU 利用率很低。</li>
+    <li><strong>多道批处理</strong>：一次接好几单。A 菜在炖汤（I/O）时，大厨立刻去切 B 菜（CPU 计算）。注意<strong>单核大厨同一秒还是只能干一件事（微观串行）</strong>，但一小时内好几盘菜交替推进（宏观并行），吞吐量大；缺点是顾客下单后不能中途喊停或改口味（无交互）。</li>
+    <li><strong>分时系统</strong>：像服务员按<strong>时间片（如 20ms）</strong>轮流照顾每桌顾客，手脚足够快，100 桌客人都感觉有专人随时响应自己（强交互性）。</li>
+    <li><strong>实时系统</strong>：像医院急诊或汽车安全气囊，必须在<strong>截止时间</strong>前响应，晚 1ms 会出严重事故（硬实时）；订票系统稍慢一点只影响体验（软实时）。</li>
   </ul>
 </div>
 <p>手工阶段存在两大根本矛盾：<strong>人机矛盾</strong>（人工装卸纸带使 CPU 长期空等）和 <strong>CPU 与 I/O 速度不匹配矛盾</strong>（由此催生了脱机 I/O、通道技术与缓冲技术；注意脱机 I/O 在外围控制机控制下完成，脱离主机控制）。</p>
@@ -216,12 +216,12 @@
 
 <h2 id="s3">操作系统的四大基本特征</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：四大基本特征</div>
+  <div class="callout-title">通俗例子：四大基本特征</div>
   <ul>
-    <li><strong>并发 vs 并行</strong>：一个人轮流交替干两件事（这一毫秒跑 A，下一毫秒跑 B）= <strong>并发</strong>；两个核心同一时刻真正同时干两件事 = <strong>并行</strong>。单核 CPU 上多个进程只能并发。</li>
-    <li><strong>共享</strong>：打印机一次只能供一个进程使用 = <strong>互斥共享</strong>；磁盘、只读文件多个进程可交替访问 = <strong>同时访问</strong>。</li>
-    <li><strong>虚拟</strong>：把 1 颗物理 CPU 通过时间片轮转变成看似多颗逻辑 CPU（时分复用）；把小内存配外存变成看似很大的逻辑内存（空分复用）。</li>
-    <li><strong>异步</strong>：进程运行中随时会等 I/O 或被抢占，走走停停，推进速度不可预知。</li>
+    <li><strong>并发 vs 并行</strong>：你一个人边吃面边回微信（这一秒夹面、下一秒打字，宏观都在干、微观轮流交替）= <strong>并发</strong>；左手拿勺喝汤、右手拿筷夹菜（同一瞬间真同时干）= <strong>并行</strong>。单核 CPU 上多进程只能并发。</li>
+    <li><strong>共享</strong>：单人公厕一次只能进 1 个人 = <strong>互斥共享</strong>（打印机）；电影院一块大银幕全场观众一起看 = <strong>同时访问</strong>（磁盘、只读文件）。</li>
+    <li><strong>虚拟</strong>：只有 1 个大厨但轮流切换快到让你觉得独享（时分复用 = 虚拟 CPU）；书桌不大但把不用的书放回书柜让你觉得桌子很大（空分复用 = 虚拟内存）。</li>
+    <li><strong>异步</strong>：写作业时一会儿拿外卖、一会儿取快递，走走停停，谁也没法提前算准几点几分写完第 3 题。</li>
   </ul>
 </div>
 <ul>
@@ -238,11 +238,11 @@
 
 <h2 id="s4">运行环境、引导顺序与系统调用</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：用户态/内核态、系统调用与原语</div>
+  <div class="callout-title">通俗例子：银行玻璃窗（系统调用）、转账（原语）与起床找教室（开机引导）</div>
   <ul>
-    <li><strong>为什么分用户态和内核态？</strong>如果普通应用程序能直接关中断、清内存、操作磁盘，一个写错的程序就能把整台机器弄崩。所以普通程序运行在<strong>用户态</strong>，想让硬件干活必须把调用号和参数放进寄存器，执行自陷指令（<code>int 0x80</code>）切换到<strong>内核态</strong>，由操作系统代为执行再返回结果。</li>
-    <li><strong>原语</strong>：把几条关键指令捆成不可分割的一整块，在内核态执行，期间<strong>绝对不允许被任何中断打断</strong>（比如修改进程队列指针做到一半绝不能停）。</li>
-    <li><strong>开机引导 4 步</strong>：先执行主板固化的 <strong>ROM(BIOS)</strong> 自检 → 读硬盘第 1 扇区 <strong>磁盘引导程序(MBR)</strong> 找活动分区 → 读该分区第 1 扇区 <strong>分区引导程序(PBR)</strong> → 把 <strong>OS 内核</strong> 加载到内存初始化。</li>
+    <li><strong>用户态 vs 内核态 &amp; 系统调用 = 银行防弹玻璃窗</strong>：普通程序就像玻璃窗外的顾客（<strong>用户态</strong>），不能自己翻进金库拿钱或拉总闸（<strong>特权指令</strong>）。想读硬盘/建文件时，只能填好业务单（把调用号和参数放进寄存器），按叫号键触发陷入指令（<code>int 0x80</code>），切换进柜台里面（<strong>内核态</strong>）由柜员办完再把结果递出来。</li>
+    <li><strong>原语 = 银行转账的原子操作</strong>：“A 扣 100 元 + B 加 100 元”必须一口气做完，执行期间<strong>绝不允许被任何中断打断</strong>，否则钱会凭空消失。</li>
+    <li><strong>开机引导 4 步 = 早上起床去上课</strong>：闹钟响睁眼自检（<strong>ROM/BIOS</strong>）→ 看导览图找到教学楼（<strong>磁盘引导程序 MBR</strong>）→ 找到教室门牌（<strong>分区引导程序 PBR</strong>）→ 进教室开始上课（<strong>OS 内核加载到内存 RAM 初始化</strong>）。</li>
   </ul>
 </div>
 

@@ -293,13 +293,14 @@
 
 <h2 id="s3">快表（TLB）EAT、两级页表与分段补充</h2>
 <div class="callout callout-plain">
-  <div class="callout-title">通俗理解：快表 TLB 为什么能提速（先看懂三个符号）</div>
-  <p>页表本身存在内存里，正常访存要跑 <strong>2 趟内存</strong>（先查页表，再取数据）。<strong>快表（TLB）</strong>是 CPU 里一块极快的高速缓存，把常用页表项记在手边。先认清三个符号：<strong><code>a</code> = 快表命中率</strong>（如 0.9）、<strong><code>λ</code> = 查一次快表的时间</strong>（如 10ns，若题干忽略则 λ=0）、<strong><code>t</code> = 访问一次内存的时间</strong>（如 100ns）。</p>
+  <div class="callout-title">通俗例子：快表 TLB（手边便利贴）&amp; 两级页表（厚字典总目录→分目录）</div>
+  <p><strong>1. 快表 TLB（手边便利贴）</strong>：页表本身存在内存里，正常访存要跑 <strong>2 趟内存</strong>（查页表 + 取数据）。快表是 CPU 里一块极快的高速缓存，把常用页表项记在手边。先看清三个符号：<strong><code>a</code> = 快表命中率</strong>（如 0.9）、<strong><code>λ</code> = 查一次快表时间</strong>（如 10ns，若题干忽略则 λ=0）、<strong><code>t</code> = 访问一次内存时间</strong>（如 100ns）：</p>
   <ul>
-    <li><strong>命中（概率 <code>a</code>）</strong>：查完快表直接跑 <strong>1 趟内存</strong>取数据，耗时 <code>λ + t</code>（如 <code>10 + 100 = 110ns</code>）；</li>
-    <li><strong>未命中（概率 <code>1-a</code>）</strong>：白查一次快表后老实跑 <strong>2 趟内存</strong>（查页表 + 取数据），耗时 <code>λ + 2t</code>（如 <code>10 + 200 = 210ns</code>）；</li>
-    <li><strong>加权平均 EAT</strong> = <code>0.9 × 110 + 0.1 × 210 = 120ns</code>（对比没快表固定 200ns 快了一大截！）。</li>
+    <li><strong>命中（概率 <code>a</code>）</strong>：查完快表直接跑 <strong>1 趟内存</strong>，耗时 <code>λ + t = 110ns</code>；</li>
+    <li><strong>未命中（概率 <code>1-a</code>）</strong>：查完快表老实跑 <strong>2 趟内存</strong>，耗时 <code>λ + 2t = 210ns</code>；</li>
+    <li><strong>平均耗时 EAT</strong> = <code>0.9 × 110 + 0.1 × 210 = 120ns</code>（比没快表固定 200ns 快了一大截）。</li>
   </ul>
+  <p><strong>2. 两级页表 = 厚字典的「总目录 → 分目录 → 正文」</strong>：32 位系统按 4KB 分页有 100 万页，单级页表要占 4MB 连续内存太浪费；于是把大页表切碎成 <code>1024</code> 张小页表（每张占 1 块、装 <code>1024</code> 行），桌上只放 1 块<strong>外层页表（总目录）</strong>。举例：逻辑地址 <code>8409188</code> 先除以 <code>4096</code> 得总页号 <code>2053</code>、偏移 <code>d=100</code>；再把 <code>2053</code> 除以 <code>1024</code> 得外层页号 <code>P1=2</code>、内层页号 <code>P2=5</code> → 第 1 趟查外层页表第 2 项找到小页表所在块 → 第 2 趟查小页表第 5 项找到数据块 <code>40</code> → 第 3 趟拼 <code>40×4096+100 = 163940</code> 取数据（无快表共访存 <strong>3 次</strong>）。</p>
 </div>
 <ul>
   <li><strong>快表（TLB）</strong>是位于 CPU/MMU 内的专用<strong>高速联想寄存器（不在内存中！）</strong>，基于局部性原理存放最常用页表项。快表命中仅需 <strong>1 次访存</strong>，未命中需 <strong>2 次访存</strong>。
